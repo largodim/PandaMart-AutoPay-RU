@@ -1,0 +1,12 @@
+[package]
+name = "phonemod-loader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../../crates/phonemod-loader/src/lib.rs"
+
+[dependencies]
+iced-x86.workspace = true

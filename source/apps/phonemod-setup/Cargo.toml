@@ -1,0 +1,18 @@
+[package]
+name = "phonemod-setup"
+description = "Checks a player's own game exe for the phone mod (read only) and puts the mod's DLL into, or takes it out of, a LARP mods folder."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "phonemod-setup"
+path = "src/main.rs"
+
+[dependencies]
+modsig = { path = "../../crates/modsig" }
+
+[lints]
+workspace = true

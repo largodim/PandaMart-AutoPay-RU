@@ -1,0 +1,4 @@
+name = "PandaMart"
+version = "@VERSION@"
+description = "Shop from your in-game phone for vehicles, homes, businesses and more."
+library = "libphonemod.so"

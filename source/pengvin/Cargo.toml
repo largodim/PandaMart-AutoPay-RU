@@ -1,0 +1,25 @@
+# PandaMart as a native mod for PengVIn (Linux), in a workspace of its own: the
+# Windows build neither downloads nor locks anything listed here. The packages
+# have the same names and source files as the ones in apps and crates.
+[workspace]
+resolver = "3"
+members = ["loader", "gpu", "hle", "phonemod"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+larp-i18n = { path = "../crates/larp-i18n" }
+# The shop page's text (Apache-2.0).
+ab_glyph = "0.2.32"
+iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "instr_info"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+zlib-rs = { version = "0.6.8", default-features = false, features = ["std"] }
+
+[profile.release]
+debug = "line-tables-only"
+lto = "fat"

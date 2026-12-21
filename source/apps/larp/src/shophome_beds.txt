@@ -1,0 +1,64 @@
+# Beds the player can sleep in (shophome.rs): model names from the public object-name list (26,533 names), picked by
+# eye from every name with bed, mattress, bunk, cot, futon, hammock, gurney or sleeping bag in it (2026-12-11).
+# Left out: bedside tables, bed heads, pillows, trays, cribs, dog and animal beds, loungers and sunbeds, truck and
+# scrap "beds", hammocks, a mission's flip mattress, every "_batch_slod" (distant copies) and the bunker clutter.
+# One name per line.
+mint_bed_love_hotel_01a
+mint_bed_prison_01a
+mint_bed_prison_01b
+mint_bed_prison_01c
+prefab_am_rubbish_bed_queen_01
+prefab_am_rubbish_bed_queen_02
+prefab_am_rubbish_bed_single_01
+prefab_am_rubbish_bed_single_02
+prefab_am_rubbish_mattress_b_queen_01
+prefab_am_rubbish_mattress_b_queen_02
+prefab_am_rubbish_mattress_b_single_01
+prefab_am_rubbish_mattress_b_single_02
+prefab_am_rubbish_mattress_queen_01
+prefab_am_rubbish_mattress_queen_02
+prefab_am_rubbish_mattress_single_01
+prefab_am_rubbish_mattress_single_02
+prop_am_bed_bk04_apt_1_01a
+prop_am_bed_bunker_01a
+prop_am_bed_double_02a
+prop_am_bed_double_02b
+prop_am_bed_double_04a
+prop_am_bed_double_05a
+prop_am_bed_double_ds08_apt_1_hotel_01a
+prop_am_bed_double_int101_mot1_01a
+prop_am_bed_double_int101_mot1_01b
+prop_am_bed_double_int101_mot1_01c
+prop_am_bed_double_nb15b_hotel_01a
+prop_am_bed_double_nm16_apt_1_01a
+prop_am_bed_double_nm16_apt_1_02a
+prop_am_bed_double_ornate_01a
+prop_am_bed_double_ornate_01b
+prop_am_bed_double_ornate_01c
+prop_am_bed_fold_01a
+prop_am_bed_fold_02a
+prop_am_bed_fold_02b
+prop_am_bed_king_02a
+prop_am_bed_ky35_hse1b_01a
+prop_am_bed_medical_01a
+prop_am_bed_medical_01b
+prop_am_bed_medical_01c
+prop_am_bed_medical_01d
+prop_am_bed_medical_sn34_hsp_1_01b
+prop_am_bed_queen_01a
+prop_am_bed_queen_02a
+prop_am_bed_queen_03a
+prop_am_bed_queen_04a
+prop_am_bed_queen_nb13b_01a
+prop_am_bed_twin_02a
+prop_am_bed_twin_03a
+prop_am_furnset02_bed_queen_01a
+prop_am_gurney_01a
+prop_am_homeless_bed_01a
+prop_am_homeless_bed_02a
+prop_am_homeless_bed_03a
+prop_am_homeless_bed_04a
+prop_am_homeless_bed_04b
+prop_am_mattress_double_02a
+prop_am_mattress_queen_megarig_01a
+prop_am_rub_mattress_01a

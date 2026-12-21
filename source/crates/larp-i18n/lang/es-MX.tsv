@@ -1,0 +1,287 @@
+# PandaMart — Español (Latinoamérica) (es-MX)
+# One row a line: the English line <TAB> this language's line.
+# `\n` is a line break, `#` starts a comment. A row holding
+# `one|few|many` forms is a plural row; fill the forms this language uses.
+
+Vehicles	Vehículos
+Homes	Viviendas
+Businesses	Negocios
+Drugs	Droga
+Bribes	Sobornos
+Guards	Guardias
+Cars	Carros
+Motorcycles & bicycles	Motos y bicis
+Trucks, vans & service	Camiones, furgonetas y servicio
+Boats	Barcos
+Helicopters	Helicópteros
+Planes	Aviones
+Private transport	Transporte privado
+Other	Otros
+Garages	Garajes
+Empire	Imperio
+Bodyguards	Guardaespaldas
+Private Clients	Clientes privados
+PandaMart Private Clients. Discretion is included in the price.	PandaMart, clientes privados. La discreción va incluida en el precio.
+Sort	Ordenar
+By price	Por precio
+A to Z	De la A a la Z
+Price	Precio
+The full list	La lista completa
+Every listing on one plain page	Todo en una página
+Nothing on offer here at present.	Nada en venta por ahora.
+These are offered to business owners only. Buy a business first, and the operations show here.	Solo para dueños de negocios. Compra un negocio y las operaciones aparecerán aquí.
+Press A to switch	Pulsa A para cambiar
+Free	Gratis
+Game's price	Precio del juego
+Prices are final. So is everything else.	Los precios no se negocian. Lo demás tampoco.
+No photograph on file.	Sin foto disponible.
+{0} of {1}	{0} de {1}
+1 listing	{0} anuncio|{0} anuncios
+{0} listings	{0} anuncios
+Listing {0} of {1} · {2}	Anuncio {0} de {1} · {2}
+Back	Atrás
+Phone	Teléfono
+Previous owner	Propietario anterior
+Unavailable for comment	No disponible para comentar
+Status	Estado
+On the payroll	En nómina
+Buy	Comprar
+Get it free	Obtener gratis
+Owned	Adquirido
+Yours	Tuyo
+Yours x{0}	Tuyo ×{0}
+Price at checkout	Precio al pagar
+No charge	Sin cargo
+Inside	Interior
+{0} listed. {1}	{0} anuncio. {1}|{0} anuncios. {1}
+Vehicle and house shop	Vehículos y viviendas
+free (where the game allows it)	gratis (si el juego lo permite)
+the game's price	el precio del juego
+A again buys it	A vuelve a comprar
+{0}: asked for.	{0}: solicitado.
+Up/Down move   A buy or change   B close	Arriba/Abajo mover   A comprar o cambiar   B cerrar
+Your driver is discreet.	Tu chófer es discreto.
+Clean papers, unclear history.	Papeles limpios, historial turbio.
+Light, quick, forgettable.	Ligero, rápido, olvidable.
+Nobody looks twice at a van.	Nadie mira dos veces una furgoneta.
+The sea keeps no records.	El mar no guarda registros.
+Airspace by arrangement.	Espacio aéreo por acuerdo.
+Flight plans are optional.	Los planes de vuelo son opcionales.
+Roller doors. No questions.	Puertas enrollables. Sin preguntas.
+The neighbours do not ask questions.	Los vecinos no hacen preguntas.
+Every one of them legitimate.	Todas perfectamente legales.
+The less said, the better.	Cuanto menos se diga, mejor.
+They do not discuss their work.	No hablan de su trabajo.
+Strictly donations.	Estrictamente donaciones.
+Available on request.	Disponible a petición.
+Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.	Los vehículos que compres se aparcan en tus garajes. Cada vivienda tiene su icono en el mapa; mantén Y en la puerta para entrar.
+Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.	Locales con ingresos constantes. Mantén Y en la puerta de uno tuyo para cobrarlos. Tener uno abre la pestaña Droga.
+Operations make stock as game time passes. Load it at the door and sell it to a buyer.	Las operaciones producen mercancía con el tiempo de juego. Carga en la puerta y véndela a un comprador.
+Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.	Acuerdos con la policía, pagados por servicio. Algunos precios dependen de tu nivel de búsqueda o de la distancia a tu marcador.
+Armed people who follow you and fight anyone who attacks you. Up to three at a time.	Gente armada que te sigue y ataca a quien te ataque. Hasta tres a la vez.
+Buying {0}.	Comprando {0}.
+Paid. Buying {0}.	Pagado. Comprando {0}.
+Paying {0} for {1}.	{0} por {1}.
+Paying {0} for the {1}.	{0} por el {1}.
+Paying {0} for the {1} at {2}.	{0} por el {1} en {2}.
+Paying {0} for the {1} in {2}.	{0} por el {1} en {2}.
+Paying {0} for the {1} on your {2}.	{0} por el {1} de tu {2}.
+Paying {0} for the cruise ship.	{0} por el crucero.
+The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.	El crucero es tuyo, por {0}. Espera al sur de Fisher Island. Pulsa Sube a bordo en esta página para ir.
+The {0} not bought. {1}	El {0} no comprado. {1}
+The {0} not bought. {1}.	El {0} no comprado. {1}.
+Bought the {0} for {1}.	{0} comprado por {1}.
+Bought the {0} for {1} for {2}. {3}	{0} comprado por {1} en {2}. {3}
+Added the {0} for free.	{0} añadido gratis.
+{0} is now yours, for {1}.	{0} es tuyo, por {1}.
+{0} is now yours, for {1}.{2}	{0} es tuyo, por {1}.{2}
+{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.	{0} es tuyo, por {1}. Rentan {2} al día, hasta {3}. Mantén Y {4} para cobrar.
+{0} not bought. {1}	{0} no comprado. {1}
+{0} not bought. {1}{2}	{0} no comprado. {1}{2}
+{0} not bought: {1}. Nothing was taken.	{0} no comprado: {1}. No se ha cobrado nada.
+{0} not bought. The game refused the home.{1}	{0} no comprado. El juego rechazó la casa.{1}
+You already own {0}.	Ya tienes {0}.
+Guard {0} is not hired.	El guardia {0} no está contratado.
+Hiring a {0} for {1}.	Contratando un {0} por {1}.
+Not hired. You have {0} bodyguards, the most you can have.	No contratado. Tienes {0} guardaespaldas, el máximo.
+Not hired. {0}	No contratado. {0}
+Not hired: {0}. Nothing was taken.	No contratado: {0}. No se ha cobrado nada.
+Not bought. {0}	No comprado. {0}
+Not bought: {0}. Nothing was taken.	No comprado: {0}. No se ha cobrado nada.
+Not paid. {0}	No pagado. {0}
+Not paid: {0}. Nothing was taken.	No pagado: {0}. No se ha cobrado nada.
+Parking lot. {0}.	Estacionamiento. {0}.
+Adding 50 bays. {0}.	Añadiendo 50 plazas. {0}.
+You own the parking lot: {0} of {1} bays used.	El estacionamiento es tuyo: {0} de {1} plazas ocupadas.
+Your parking lot has {0} bays, the most it can have.	Tu estacionamiento tiene {0} plazas, el máximo.
+Buy {0} first.	Primero compra {0}.
+{0}: {1}.	{0}: {1}.
+{0} {1} for your {2} for {3}.{4}	{0} {1} para tu {2} por {3}.{4}
+Enter	Entrar
+Leave	Salir
+Collect takings	Cobrar
+Stash cash	Guardar dinero
+Take cash	Tomar dinero
+Sleep and save	Dormir y guardar
+Sleep	Dormir
+Shower	Ducharse
+Tidy up	Cambiarse
+Work out	Entrenar
+Eat	Comer
+Have a coffee	Tomar un café
+Have a drink	Tomar algo
+Have a meal	Comer algo
+Get ready	Prepararse
+Go ashore	Ir a tierra
+Go below	Bajar
+Go to your terrace	Ir a tu terraza
+Take the helm	Tomar el timón
+Board the helicopter	Subir al helicóptero
+Park this vehicle here	Estacionar aquí
+Ride to your waypoint	Ir al punto de ruta
+Up to your ship's deck	Subir a cubierta
+A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.	A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.
+A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.	A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.
+A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.	A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.
+A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.	A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.
+A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.	A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.
+A shower. Hold Y in it to get clean: {shower} pass.	A shower. Hold Y in it to get clean: {shower} pass.
+A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.	A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.
+A 53 lb kettlebell beside the first. Press Y at it for heavier swings.	A 53 lb kettlebell beside the first. Press Y at it for heavier swings.
+A treadmill. Press Y at it to run.	A treadmill. Press Y at it to run.
+A weight bench with a barbell. Press Y at it to bench press.	A weight bench with a barbell. Press Y at it to bench press.
+The gym's WORK BAR machine, with the game's own menu.	The gym's WORK BAR machine, with the game's own menu.
+A wardrobe for the bedroom.	A wardrobe for the bedroom.
+Rugs and plants for the rooms. No charge.	Rugs and plants for the rooms. No charge.
+A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.	A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.
+A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.	A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.
+A vice and a bench grinder on the workbench.	A vice and a bench grinder on the workbench.
+A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.	A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.	A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.
+Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.	Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.
+A poster above the shelf corner. No charge.	A poster above the shelf corner. No charge.
+Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.	Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.	A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.
+A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.	A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.
+A steward on the after deck, aboard whenever you are near the yacht, at sea too.	A steward on the after deck, aboard whenever you are near the yacht, at sea too.
+Sunbeds for the decks.	Sunbeds for the decks.
+A dining table on the after deck.	A dining table on the after deck.
+A low table for the lounge seats.	A low table for the lounge seats.
+Pay {0}	Pagar {0}
+Buy {0}	Comprar {0}
+Hire {0}	Contratar {0}
+Dismiss guard {0}	Despedir al guardia {0}
+Time left: {0}:{1}.	Tiempo restante: {0}:{1}.
+Takings waiting: {0}.	Ganancias pendientes: {0}.
+at its door	en su puerta
+at the bar inside	en la barra de adentro
+not enough money	no hay dinero suficiente
+the game did not answer	el juego no respondió
+the game refused the payment	el juego rechazó el pago
+You can make it private from this page once you own it.	Podrás hacerlo privado desde esta página cuando sea tuyo.
+You already own {0}. Hold Y {1} to collect its takings.	Ya tienes {0}. Mantén Y {1} para cobrar sus ganancias.
+{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.	{0} es tuyo, gratis. Renta {1} al día, hasta {2}. Mantén Y {3} para cobrar.
+A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}	Un {0}. Renta {1} al día y se paga solo en {2} días. Las ganancias esperan hasta {3}; mantén Y {4} para cobrarlas.{5}
+Hold Y {0} to collect them.	Mantén Y {0} para cobrarlos.
+A home with its own map blip. Hold Y at its door to go in.	Una casa con su propio punto en el mapa. Mantén Y en su puerta para entrar.
+A garage with its own map blip and roller door. Vehicles you buy park in your garages.	Un garaje con su propio punto en el mapa y puerta enrollable. Los vehículos que compras se estacionan en tus garajes.
+bar	bar
+car tuning shop	taller de tuneo
+car wash	lavado de autos
+coffee shop	cafetería
+nightclub	antro
+strip club	club de striptease
+1 day	1 día
+{0} days	{0} días
+Wanted level: none.	Nivel de búsqueda: ninguno.
+Wanted level: 1 star.	Nivel de búsqueda: 1 estrella.
+Wanted level: {0} stars.	Nivel de búsqueda: {0} estrellas.
+To your marker: {0}.	A tu marca: {0}.
+You are on the promenade.	You are on the promenade.
+You are on the deck 4 lobby.	You are on the deck 4 lobby.
+You are on the cabin corridor.	You are on the cabin corridor.
+You are {0}.	You are {0}.
+in the cabin corridor	in the cabin corridor
+on deck 4	on deck 4
+on the helipad	on the helipad
+on the stairs deck	on the stairs deck
+on the sun deck	on the sun deck
+Its lifts go up to the top deck.	Its lifts go up to the top deck.
+The captain sets course: {0}.	The captain sets course: {0}.
+We have arrived: {0}.	We have arrived: {0}.
+Your {0} is here.	Your {0} is here.
+Your {0} is at {1}.	Your {0} is at {1}.
+Not now: {0}.	Not now: {0}.
+A harbour pilot takes her in.	A harbour pilot takes her in.
+A harbour pilot takes her out.	A harbour pilot takes her out.
+Press Y to stop and go back on deck.	Press Y to stop and go back on deck.
+The captain cannot go on this way. The ship has stopped.	The captain cannot go on this way. The ship has stopped.
+The captain stopped the ship. Choose a destination again to sail without walking.	The captain stopped the ship. Choose a destination again to sail without walking.
+The lift did not come. Try again.	The lift did not come. Try again.
+The lift is unavailable.	The lift is unavailable.
+You are on the Dalton Island jetties. Your cruise ship waits where you left her.	You are on the Dalton Island jetties. Your cruise ship waits where you left her.
+You are on the top deck of your cruise ship.	You are on the top deck of your cruise ship.
+You are on the top deck of your cruise ship. Hold Y here to take the helm.	You are on the top deck of your cruise ship. Hold Y here to take the helm.
+You left your cruise ship. She waits where you left her.	You left your cruise ship. She waits where you left her.
+Hold Y   Lift to the promenade	Hold Y   Lift to the promenade
+Hold Y   Lift to the deck 4 lobby	Hold Y   Lift to the deck 4 lobby
+Hold Y   Lift to the cabin corridor	Hold Y   Lift to the cabin corridor
+Lift	Lift
+Pets	Mascotas
+Medical cover	Asistencia médica
+Predators	Depredadores
+Cats	Gatos
+Dogs	Perros
+Birds	Aves
+Reptiles	Reptiles
+Exotics	Exóticos
+My Vehicles	Mis vehículos
+Active	Activo
+Loading	Cargando
+Payment pending	Pago pendiente
+Close	Cerrar
+Edit furniture	Editar muebles
+Confirm purchase	Confirmar compra
+Set waypoint	Marcar destino
+Request	Solicitar
+Request aircraft	Solicitar aeronave
+Go aboard	Embarcar
+Recovery address	Lugar de recuperación
+for {0}	por {0}
+at no charge	sin costo
+Welcome back, Chairman.	Te damos la bienvenida, presidente.
+Up/Down move   A / Enter select   B / R / Backspace close	↑/↓ Mover   A / Enter Elegir   B / R / Retroceso Cerrar
+Your businesses paid {0} into BuckMe.	Tus negocios depositaron {0} en BuckMe.
+Your businesses paid {0} into your bank account.	Tus negocios depositaron {0} en tu cuenta bancaria.
+{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.	{0} ya es tuyo, {1}. Ingresa {2} al día en BuckMe. Mantén Y {3} para cobrar antes.
+Back to collection	Volver a la colección
+Retrieve from storage	Sacar del almacén
+Move my piece	Mover mi mueble
+Preview another	Probar otro
+Preview in room	Ver en la habitación
+Make room	Hacer espacio
+My furniture	Mis muebles
+Shop by department	Comprar por sección
+Departments	Secciones
+Your home	Tu casa
+{0} items	Artículos · {0}
+{0} owned	En propiedad · {0}
+{0}  ·  {1} free slots	{0}  ·  Espacios libres · {1}
+Visit your home to preview and place items.	Ve a tu casa para ver y colocar los muebles.
+Open Pandakea inside a home you own.	Abre Pandakea en una casa de tu propiedad.
+Store furniture to free space for a new piece.	Guarda muebles para hacer sitio.
+Pay only when you confirm placement.	Solo pagas al confirmar la colocación.
+Room needed   ·   {0}	Espacio necesario   ·   {0}
+{0}   ·   {1} bought   ·   {2} stored	{0}   ·   Comprados {1}   ·   Guardados {2}
+1 slot	1 espacio
+{0} slots	Espacios · {0}
+Base earnings are disabled.	Los ingresos base están desactivados.
+Base earnings of {0} a day cover the price in {1}.	Con {0} al día, recuperas la inversión en {1}.
+The venue stays open to the public.	El local sigue abierto al público.
+A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}	{0}. {1} La caja básica guarda los ingresos de {2}. Se abonan en BuckMe cada día completo del juego. Mantén Y {3} para cobrar antes.{4}
+Buy PandaMart outright? The sale is final. Press Back to cancel.	¿Comprar PandaMart? La venta es definitiva. Presiona Atrás para cancelar.
+Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.	Pago único. A pie, con un 35 % de salud o menos, otro golpe llama a cuatro sanitarios armados. Vuelve a casa en helicóptero o en blindado si no se puede aterrizar. Disponible cada 90 s.

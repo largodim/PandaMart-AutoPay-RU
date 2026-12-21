@@ -1,0 +1,287 @@
+# PandaMart — 한국어 (ko-KR)
+# One row a line: the English line <TAB> this language's line.
+# `\n` is a line break, `#` starts a comment. A row holding
+# `one|few|many` forms is a plural row; fill the forms this language uses.
+
+Vehicles	탈것
+Homes	부동산
+Businesses	사업체
+Drugs	마약
+Bribes	뇌물
+Guards	경호
+Cars	자동차
+Motorcycles & bicycles	오토바이·자전거
+Trucks, vans & service	트럭·밴·서비스 차량
+Boats	보트
+Helicopters	헬리콥터
+Planes	비행기
+Private transport	전용 차량
+Other	기타
+Garages	차고
+Empire	제국
+Bodyguards	경호원
+Private Clients	프라이빗 클라이언트
+PandaMart Private Clients. Discretion is included in the price.	PandaMart 프라이빗 클라이언트. 비밀 유지 비용은 가격에 포함됩니다.
+Sort	정렬
+By price	가격순
+A to Z	가나다순
+Price	가격
+The full list	전체 목록
+Every listing on one plain page	모든 항목을 한 페이지에
+Nothing on offer here at present.	지금은 판매 중인 항목이 없습니다.
+These are offered to business owners only. Buy a business first, and the operations show here.	사업체 소유자 전용입니다. 먼저 사업체를 구매하면 운영 항목이 여기에 표시됩니다.
+Press A to switch	A를 눌러 전환
+Free	무료
+Game's price	게임 가격
+Prices are final. So is everything else.	가격은 최종입니다. 나머지도 마찬가지입니다.
+No photograph on file.	사진 없음
+{0} of {1}	{0} / {1}
+1 listing	{0}개 항목
+{0} listings	{0}개 항목
+Listing {0} of {1} · {2}	항목 {0} / {1} · {2}
+Back	뒤로
+Phone	휴대폰
+Previous owner	이전 소유자
+Unavailable for comment	논평 거부
+Status	상태
+On the payroll	급여 명부
+Buy	구매
+Get it free	무료로 받기
+Owned	보유 중
+Yours	내 소유
+Yours x{0}	내 소유 ×{0}
+Price at checkout	결제 시 가격
+No charge	무료
+Inside	내부
+{0} listed. {1}	{0}개 항목. {1}
+Vehicle and house shop	탈것 및 부동산
+free (where the game allows it)	무료 (게임이 허용하는 경우)
+the game's price	게임 가격
+A again buys it	A 다시 누르면 구매
+{0}: asked for.	{0}: 요청했습니다.
+Up/Down move   A buy or change   B close	위/아래 이동   A 구매 또는 변경   B 닫기
+Your driver is discreet.	기사는 입이 무겁습니다.
+Clean papers, unclear history.	서류는 깨끗, 내력은 불명.
+Light, quick, forgettable.	가볍고 빠르고 잊히기 좋습니다.
+Nobody looks twice at a van.	밴은 아무도 두 번 보지 않습니다.
+The sea keeps no records.	바다는 기록을 남기지 않습니다.
+Airspace by arrangement.	공역은 협의 가능.
+Flight plans are optional.	비행 계획은 선택 사항.
+Roller doors. No questions.	셔터문. 묻지 않습니다.
+The neighbours do not ask questions.	이웃은 묻지 않습니다.
+Every one of them legitimate.	모두 합법입니다.
+The less said, the better.	말이 적을수록 좋습니다.
+They do not discuss their work.	그들은 일을 말하지 않습니다.
+Strictly donations.	엄연히 기부입니다.
+Available on request.	요청 시 안내.
+Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.	구매한 탈것은 차고에 주차됩니다. 각 부동산은 지도에 표시가 있으며, 문 앞에서 Y를 길게 누르면 들어갑니다.
+Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.	꾸준한 수익이 나오는 매장입니다. 소유한 매장 문 앞에서 Y를 길게 눌러 수익을 받으세요. 사업체를 소유하면 마약 탭이 열립니다.
+Operations make stock as game time passes. Load it at the door and sell it to a buyer.	운영 항목은 게임 시간이 지나면 재고를 생산합니다. 문 앞에서 싣고 구매자에게 파세요.
+Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.	경찰과의 거래입니다. 건당 지불합니다. 일부 가격은 수배 등급이나 지도 표시까지의 거리에 따라 달라집니다.
+Armed people who follow you and fight anyone who attacks you. Up to three at a time.	당신을 따라다니며 공격자를 막아내는 무장 인력입니다. 최대 세 명까지.
+Buying {0}.	{0} 구매 중.
+Paid. Buying {0}.	결제 완료. {0} 구매 중.
+Paying {0} for {1}.	{1} 구매가 {0}.
+Paying {0} for the {1}.	{1} 구매가 {0}.
+Paying {0} for the {1} at {2}.	{2}의 {1} 구매가 {0}.
+Paying {0} for the {1} in {2}.	{2}의 {1} 구매가 {0}.
+Paying {0} for the {1} on your {2}.	{2}의 {1} 구매가 {0}.
+Paying {0} for the cruise ship.	유람선 구매가 {0}.
+The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.	유람선이 {0}에 당신 것이 되었습니다. 피셔 아일랜드 남쪽에서 기다립니다. 이 화면에서 승선을 누르세요.
+The {0} not bought. {1}	{0} 구매하지 못했습니다. {1}
+The {0} not bought. {1}.	{0} 구매하지 못했습니다. {1}
+Bought the {0} for {1}.	{0}을(를) {1}에 구매했습니다.
+Bought the {0} for {1} for {2}. {3}	{2}에서 {0}을(를) {1}에 구매했습니다. {3}
+Added the {0} for free.	{0}을(를) 무료로 추가했습니다.
+{0} is now yours, for {1}.	{0}이(가) {1}에 당신 것이 되었습니다.
+{0} is now yours, for {1}.{2}	{0}이(가) {1}에 당신 것이 되었습니다.{2}
+{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.	{0}이(가) {1}에 당신 것이 되었습니다. 하루 {2}, 최대 {3}을 법니다. Y를 {4} 누르고 있으면 받습니다.
+{0} not bought. {1}	{0} 구매하지 못했습니다. {1}
+{0} not bought. {1}{2}	{0} 구매하지 못했습니다. {1}{2}
+{0} not bought: {1}. Nothing was taken.	{0} 구매하지 못했습니다: {1}. 결제된 금액은 없습니다.
+{0} not bought. The game refused the home.{1}	{0} 구매하지 못했습니다. 게임이 집을 거부했습니다.{1}
+You already own {0}.	{0}은(는) 이미 보유 중입니다.
+Guard {0} is not hired.	경비원 {0}은(는) 고용되지 않았습니다.
+Hiring a {0} for {1}.	{0} 고용가 {1}.
+Not hired. You have {0} bodyguards, the most you can have.	고용하지 못했습니다. 경호원 {0}명이 최대입니다.
+Not hired. {0}	고용하지 못했습니다. {0}
+Not hired: {0}. Nothing was taken.	고용하지 못했습니다: {0}. 결제된 금액은 없습니다.
+Not bought. {0}	구매하지 못했습니다. {0}
+Not bought: {0}. Nothing was taken.	구매하지 못했습니다: {0}. 결제된 금액은 없습니다.
+Not paid. {0}	결제하지 못했습니다. {0}
+Not paid: {0}. Nothing was taken.	결제하지 못했습니다: {0}. 결제된 금액은 없습니다.
+Parking lot. {0}.	주차장. {0}.
+Adding 50 bays. {0}.	주차 자리 50개 추가. {0}.
+You own the parking lot: {0} of {1} bays used.	주차장은 당신 것입니다: {1}자리 중 {0}자리 사용 중.
+Your parking lot has {0} bays, the most it can have.	주차장이 {0}자리로 최대입니다.
+Buy {0} first.	먼저 {0}을(를) 구매하세요.
+{0}: {1}.	{0}: {1}.
+{0} {1} for your {2} for {3}.{4}	{2}에 {0} {1}, {3}.{4}
+Enter	들어가기
+Leave	나가기
+Collect takings	수익금 받기
+Stash cash	현금 보관
+Take cash	현금 가져가기
+Sleep and save	자고 저장
+Sleep	자기
+Shower	샤워
+Tidy up	옷 갈아입기
+Work out	운동
+Eat	식사
+Have a coffee	커피 마시기
+Have a drink	한잔하기
+Have a meal	식사하기
+Get ready	준비하기
+Go ashore	육지로
+Go below	아래층으로
+Go to your terrace	테라스로
+Take the helm	조타
+Board the helicopter	헬리콥터 탑승
+Park this vehicle here	여기에 주차
+Ride to your waypoint	웨이포인트로 이동
+Up to your ship's deck	갑판으로
+A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.	A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.
+A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.	A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.
+A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.	A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.
+A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.	A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.
+A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.	A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.
+A shower. Hold Y in it to get clean: {shower} pass.	A shower. Hold Y in it to get clean: {shower} pass.
+A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.	A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.
+A 53 lb kettlebell beside the first. Press Y at it for heavier swings.	A 53 lb kettlebell beside the first. Press Y at it for heavier swings.
+A treadmill. Press Y at it to run.	A treadmill. Press Y at it to run.
+A weight bench with a barbell. Press Y at it to bench press.	A weight bench with a barbell. Press Y at it to bench press.
+The gym's WORK BAR machine, with the game's own menu.	The gym's WORK BAR machine, with the game's own menu.
+A wardrobe for the bedroom.	A wardrobe for the bedroom.
+Rugs and plants for the rooms. No charge.	Rugs and plants for the rooms. No charge.
+A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.	A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.
+A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.	A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.
+A vice and a bench grinder on the workbench.	A vice and a bench grinder on the workbench.
+A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.	A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.	A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.
+Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.	Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.
+A poster above the shelf corner. No charge.	A poster above the shelf corner. No charge.
+Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.	Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.	A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.
+A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.	A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.
+A steward on the after deck, aboard whenever you are near the yacht, at sea too.	A steward on the after deck, aboard whenever you are near the yacht, at sea too.
+Sunbeds for the decks.	Sunbeds for the decks.
+A dining table on the after deck.	A dining table on the after deck.
+A low table for the lounge seats.	A low table for the lounge seats.
+Pay {0}	{0} 결제
+Buy {0}	{0} 구매
+Hire {0}	{0} 고용
+Dismiss guard {0}	경비원 {0} 해고
+Time left: {0}:{1}.	남은 시간: {0}:{1}.
+Takings waiting: {0}.	대기 중인 수익: {0}.
+at its door	문 앞에서
+at the bar inside	안쪽 바에서
+not enough money	돈이 부족합니다
+the game did not answer	게임이 응답하지 않았습니다
+the game refused the payment	게임이 결제를 거부했습니다
+You can make it private from this page once you own it.	소유하게 되면 이 화면에서 비공개로 바꿀 수 있습니다.
+You already own {0}. Hold Y {1} to collect its takings.	{0}은(는) 이미 보유 중입니다. Y를 {1} 누르고 있으면 수익금을 받습니다.
+{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.	{0}이(가) 무료로 당신 것이 되었습니다. 하루 {1}, 최대 {2}을 법니다. Y를 {3} 누르고 있으면 받습니다.
+A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}	{0}. 하루 {1}을 벌고 {2}일이면 본전입니다. 수익금은 최대 {3}까지 기다립니다. Y를 {4} 누르고 있으면 받습니다.{5}
+Hold Y {0} to collect them.	Y를 {0} 누르고 있으면 받습니다.
+A home with its own map blip. Hold Y at its door to go in.	지도에 표시가 있는 집입니다. 문 앞에서 Y를 누르고 있으면 들어갑니다.
+A garage with its own map blip and roller door. Vehicles you buy park in your garages.	지도에 표시와 셔터가 있는 차고입니다. 구매한 차량은 내 차고에 주차됩니다.
+bar	바
+car tuning shop	튜닝숍
+car wash	세차장
+coffee shop	커피숍
+nightclub	나이트클럽
+strip club	스트립 클럽
+1 day	1일
+{0} days	{0}일
+Wanted level: none.	수배 수준: 없음.
+Wanted level: 1 star.	수배 수준: 별 1개.
+Wanted level: {0} stars.	수배 수준: 별 {0}개.
+To your marker: {0}.	내 표시까지: {0}.
+You are on the promenade.	You are on the promenade.
+You are on the deck 4 lobby.	You are on the deck 4 lobby.
+You are on the cabin corridor.	You are on the cabin corridor.
+You are {0}.	You are {0}.
+in the cabin corridor	in the cabin corridor
+on deck 4	on deck 4
+on the helipad	on the helipad
+on the stairs deck	on the stairs deck
+on the sun deck	on the sun deck
+Its lifts go up to the top deck.	Its lifts go up to the top deck.
+The captain sets course: {0}.	The captain sets course: {0}.
+We have arrived: {0}.	We have arrived: {0}.
+Your {0} is here.	Your {0} is here.
+Your {0} is at {1}.	Your {0} is at {1}.
+Not now: {0}.	Not now: {0}.
+A harbour pilot takes her in.	A harbour pilot takes her in.
+A harbour pilot takes her out.	A harbour pilot takes her out.
+Press Y to stop and go back on deck.	Press Y to stop and go back on deck.
+The captain cannot go on this way. The ship has stopped.	The captain cannot go on this way. The ship has stopped.
+The captain stopped the ship. Choose a destination again to sail without walking.	The captain stopped the ship. Choose a destination again to sail without walking.
+The lift did not come. Try again.	The lift did not come. Try again.
+The lift is unavailable.	The lift is unavailable.
+You are on the Dalton Island jetties. Your cruise ship waits where you left her.	You are on the Dalton Island jetties. Your cruise ship waits where you left her.
+You are on the top deck of your cruise ship.	You are on the top deck of your cruise ship.
+You are on the top deck of your cruise ship. Hold Y here to take the helm.	You are on the top deck of your cruise ship. Hold Y here to take the helm.
+You left your cruise ship. She waits where you left her.	You left your cruise ship. She waits where you left her.
+Hold Y   Lift to the promenade	Hold Y   Lift to the promenade
+Hold Y   Lift to the deck 4 lobby	Hold Y   Lift to the deck 4 lobby
+Hold Y   Lift to the cabin corridor	Hold Y   Lift to the cabin corridor
+Lift	Lift
+Pets	반려동물
+Medical cover	의료 서비스
+Predators	맹수
+Cats	고양이
+Dogs	개
+Birds	새
+Reptiles	파충류
+Exotics	이색 동물
+My Vehicles	내 이동 수단
+Active	활성
+Loading	불러오는 중
+Payment pending	결제 대기 중
+Close	닫기
+Edit furniture	가구 편집
+Confirm purchase	구매 확인
+Set waypoint	목적지 설정
+Request	요청
+Request aircraft	항공기 요청
+Go aboard	승선
+Recovery address	회복 장소
+for {0}	{0}에
+at no charge	무료
+Welcome back, Chairman.	회장님, 어서 오세요.
+Up/Down move   A / Enter select   B / R / Backspace close	↑/↓ 이동   A / Enter 선택   B / R / Backspace 닫기
+Your businesses paid {0} into BuckMe.	사업체 수익 {0}이 BuckMe에 입금됐습니다.
+Your businesses paid {0} into your bank account.	사업체 수익 {0}이 은행 계좌에 입금됐습니다.
+{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.	{0} 구매 완료, {1}. 매일 {2}이 BuckMe에 입금됩니다. 미리 받으려면 {3} Y를 길게 누르세요.
+Back to collection	컬렉션으로 돌아가기
+Retrieve from storage	보관함에서 꺼내기
+Move my piece	내 가구 이동
+Preview another	다른 가구 미리 보기
+Preview in room	방에서 미리 보기
+Make room	공간 확보
+My furniture	내 가구
+Shop by department	분류별 쇼핑
+Departments	분류
+Your home	내 집
+{0} items	상품 {0}개
+{0} owned	보유 {0}개
+{0}  ·  {1} free slots	{0}  ·  빈칸 {1}개
+Visit your home to preview and place items.	집에서 가구를 미리 보고 배치하세요.
+Open Pandakea inside a home you own.	소유한 집 안에서 Pandakea를 여세요.
+Store furniture to free space for a new piece.	가구를 보관해 공간을 확보하세요.
+Pay only when you confirm placement.	배치를 확정할 때만 결제됩니다.
+Room needed   ·   {0}	필요 공간   ·   {0}
+{0}   ·   {1} bought   ·   {2} stored	{0}   ·   구매 {1}   ·   보관 {2}
+1 slot	1칸
+{0} slots	{0}칸
+Base earnings are disabled.	기본 수익이 비활성화되었습니다.
+Base earnings of {0} a day cover the price in {1}.	하루 기본 수익 {0}으로 {1} 만에 투자금을 회수합니다.
+The venue stays open to the public.	일반 고객도 계속 이용할 수 있습니다.
+A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}	{0}. {1} 기본 금고에는 {2} 치 수익이 보관됩니다. 게임에서 하루가 지날 때마다 BuckMe에 입금됩니다. 미리 받으려면 {3} Y를 길게 누르세요.{4}
+Buy PandaMart outright? The sale is final. Press Back to cancel.	PandaMart를 인수하시겠습니까? 구매 후 취소할 수 없습니다. 뒤로 가면 취소됩니다.
+Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.	한 번만 결제하세요. 도보 중 체력이 35% 이하일 때 추가 피해를 입으면 무장 구급대원 4명이 출동합니다. 헬기로 귀가하며 착륙이 위험하면 장갑차를 이용합니다. 재출동 대기 시간은 90초입니다.

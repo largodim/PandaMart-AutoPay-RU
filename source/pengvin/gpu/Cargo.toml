@@ -1,0 +1,15 @@
+[package]
+name = "phonemod-gpu"
+build = "../../crates/phonemod-gpu/build.rs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../../crates/phonemod-gpu/src/lib.rs"
+
+[dependencies]
+larp-i18n.workspace = true
+ab_glyph.workspace = true
+zlib-rs.workspace = true

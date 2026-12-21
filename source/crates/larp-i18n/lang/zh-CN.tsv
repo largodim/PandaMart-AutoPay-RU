@@ -1,0 +1,287 @@
+# PandaMart — 简体中文 (zh-CN)
+# One row a line: the English line <TAB> this language's line.
+# `\n` is a line break, `#` starts a comment. A row holding
+# `one|few|many` forms is a plural row; fill the forms this language uses.
+
+Vehicles	载具
+Homes	房产
+Businesses	生意
+Drugs	毒品
+Bribes	打点
+Guards	护卫
+Cars	汽车
+Motorcycles & bicycles	摩托与自行车
+Trucks, vans & service	卡车、厢货与工程车
+Boats	船艇
+Helicopters	直升机
+Planes	飞机
+Private transport	专车接送
+Other	其他
+Garages	车库
+Empire	帝国
+Bodyguards	保镖
+Private Clients	私人客户
+PandaMart Private Clients. Discretion is included in the price.	PandaMart 私人客户。价格里已含保密费。
+Sort	排序
+By price	按价格
+A to Z	按名称
+Price	价格
+The full list	完整清单
+Every listing on one plain page	全部货品，一页看完
+Nothing on offer here at present.	目前没有在售的货品。
+These are offered to business owners only. Buy a business first, and the operations show here.	这些只向店主开放。先买下一门生意，经营项目就会显示在这里。
+Press A to switch	按 A 切换
+Free	免费
+Game's price	游戏原价
+Prices are final. So is everything else.	价格不二价，其他也一样。
+No photograph on file.	暂无照片。
+{0} of {1}	{0} / {1}
+1 listing	{0} 项在售
+{0} listings	{0} 项在售
+Listing {0} of {1} · {2}	第 {0} 项，共 {1} 项 · {2}
+Back	返回
+Phone	手机
+Previous owner	前任房主
+Unavailable for comment	拒绝置评
+Status	状态
+On the payroll	在编
+Buy	购买
+Get it free	免费领取
+Owned	已拥有
+Yours	归你所有
+Yours x{0}	归你所有 ×{0}
+Price at checkout	结账时定价
+No charge	免单
+Inside	室内
+{0} listed. {1}	{0} 项在售。{1}
+Vehicle and house shop	载具与房产商店
+free (where the game allows it)	免费（游戏允许时）
+the game's price	游戏原价
+A again buys it	再按 A 购买
+{0}: asked for.	{0}：已发出请求。
+Up/Down move   A buy or change   B close	上下移动    A 购买或切换    B 关闭
+Your driver is discreet.	司机嘴很严。
+Clean papers, unclear history.	手续干净，来历不明。
+Light, quick, forgettable.	轻巧、快、不起眼。
+Nobody looks twice at a van.	没人会多看一眼厢货。
+The sea keeps no records.	大海不留记录。
+Airspace by arrangement.	空域，可以安排。
+Flight plans are optional.	飞行计划，可有可无。
+Roller doors. No questions.	卷帘门，不问话。
+The neighbours do not ask questions.	邻居不问问题。
+Every one of them legitimate.	每一家都合法。
+The less said, the better.	少说为妙。
+They do not discuss their work.	他们不谈工作。
+Strictly donations.	纯属捐赠。
+Available on request.	欢迎垂询。
+Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.	买下的载具会停进你的车库。每处房产在地图上都有自己的标记；在门口长按 Y 进入。
+Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.	有稳定进账的铺面。在自己店铺门口长按 Y 收钱。拥有生意后会解锁毒品页。
+Operations make stock as game time passes. Load it at the door and sell it to a buyer.	经营项目会随游戏时间产出货。在门口装货，再卖给买家。
+Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.	和警察打交道，按次付费。有些价格取决于你的通缉等级或到地图标记的距离。
+Armed people who follow you and fight anyone who attacks you. Up to three at a time.	跟着你的持枪人员，谁敢动你他就打谁。最多同时带三个。
+Buying {0}.	正在购买{0}。
+Paid. Buying {0}.	已付款，正在购买{0}。
+Paying {0} for {1}.	支付{0}买下{1}。
+Paying {0} for the {1}.	支付{0}买下{1}。
+Paying {0} for the {1} at {2}.	在{2}支付{0}买下{1}。
+Paying {0} for the {1} in {2}.	在{2}支付{0}买下{1}。
+Paying {0} for the {1} on your {2}.	在你的{2}上支付{0}买下{1}。
+Paying {0} for the cruise ship.	支付{0}买下这艘游轮。
+The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.	这艘游轮归你了，{0}。它停在费舍尔岛以南。在本页按“登船”即可过去。
+The {0} not bought. {1}	{0}没有买成。{1}
+The {0} not bought. {1}.	{0}没有买成。{1}
+Bought the {0} for {1}.	{0}已买下，{1}。
+Bought the {0} for {1} for {2}. {3}	在{2}以{1}买下{0}。{3}
+Added the {0} for free.	免费加装了{0}。
+{0} is now yours, for {1}.	{0}归你了，{1}。
+{0} is now yours, for {1}.{2}	{0}归你了，{1}。{2}
+{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.	{0}归你了，{1}。每天进账{2}，最多{3}。在门口按住 Y {4}收钱。
+{0} not bought. {1}	{0}没有买成。{1}
+{0} not bought. {1}{2}	{0}没有买成。{1}{2}
+{0} not bought: {1}. Nothing was taken.	{0}没有买成：{1}。没有扣钱。
+{0} not bought. The game refused the home.{1}	{0}没有买成。游戏拒绝了这套房子。{1}
+You already own {0}.	你已经有{0}了。
+Guard {0} is not hired.	编号{0}的保镖没雇成。
+Hiring a {0} for {1}.	以{1}雇一名{0}。
+Not hired. You have {0} bodyguards, the most you can have.	没雇成。你已经有{0}名保镖，这是上限。
+Not hired. {0}	没雇成。{0}
+Not hired: {0}. Nothing was taken.	没雇成：{0}。没有扣钱。
+Not bought. {0}	没买成。{0}
+Not bought: {0}. Nothing was taken.	没买成：{0}。没有扣钱。
+Not paid. {0}	没付成。{0}
+Not paid: {0}. Nothing was taken.	没付成：{0}。没有扣钱。
+Parking lot. {0}.	停车场。{0}。
+Adding 50 bays. {0}.	加50个车位。{0}。
+You own the parking lot: {0} of {1} bays used.	停车场是你的：{1}个车位用了{0}个。
+Your parking lot has {0} bays, the most it can have.	你的停车场有{0}个车位，已经到顶了。
+Buy {0} first.	先买下{0}。
+{0}: {1}.	{0}：{1}。
+{0} {1} for your {2} for {3}.{4}	为你的{2}{0}{1}，{3}。{4}
+Enter	进入
+Leave	离开
+Collect takings	收钱
+Stash cash	存钱
+Take cash	取钱
+Sleep and save	睡觉并保存
+Sleep	睡觉
+Shower	洗澡
+Tidy up	换身衣服
+Work out	锻炼
+Eat	吃饭
+Have a coffee	喝杯咖啡
+Have a drink	喝一杯
+Have a meal	吃一顿
+Get ready	准备一下
+Go ashore	上岸
+Go below	下舱
+Go to your terrace	去露台
+Take the helm	掌舵
+Board the helicopter	上直升机
+Park this vehicle here	把车停这里
+Ride to your waypoint	骑到标记点
+Up to your ship's deck	上甲板
+A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.	阳光甲板上的一处私人露台：遮阳伞下一张大床和一张沙发，两张躺椅，一个迷你吧，还有一个热水浴缸。
+A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.	阳光甲板上的跑步机、卧推凳和壶铃。站在器械旁按 Y，用游戏自带的锻炼。
+A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.	阳光甲板上的调酒师，舱内走廊的服务员，4 层甲板的前台，还有你露台上的管家。
+A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.	一名带手枪的门卫。他跟着你走，坐你的车，有人打你就还手，不用你开口。
+A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	一名带冲锋枪的保镖，血量是门卫的一倍半。他跟着你，坐你的车，有人动手就还击。
+A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	一名带卡宾枪的雇佣兵，血量是门卫的两倍半。他跟着你，坐你的车，有人动手就还击。
+A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.	一台装满食物的冰箱。在旁边按住 Y 就能吃：过去{meal}，血量回满。
+A shower. Hold Y in it to get clean: {shower} pass.	一个淋浴间。站在里面按住 Y 就能洗：过去{shower}。
+A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.	35 磅的壶铃。在旁边按 Y，做游戏里的壶铃摆举。
+A 53 lb kettlebell beside the first. Press Y at it for heavier swings.	第一个旁边那支 53 磅的壶铃。按 Y 做更重的摆举。
+A treadmill. Press Y at it to run.	一台跑步机。在旁边按 Y 就能跑。
+A weight bench with a barbell. Press Y at it to bench press.	一张带杠铃的卧推凳。在旁边按 Y 就能卧推。
+The gym's WORK BAR machine, with the game's own menu.	健身房的力量训练架，带游戏自己的菜单。
+A wardrobe for the bedroom.	卧室用的衣柜。
+Rugs and plants for the rooms. No charge.	房间用的地毯和绿植。不收费。
+A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.	角落里五层的钢架。能把纸箱和散落的工具箱清走。
+A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.	一个红色工具柜，配一套套筒；一块挂手工具的板；还有一台卧式千斤顶。
+A vice and a bench grinder on the workbench.	工作台上的台钳和砂轮机。
+A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.	一名管家，你在家时随叫随到。在她旁边按住 Y 吃一顿：过去{meal}，血量回满。
+A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.	一名厨师，你在家时就在厨房。在他旁边按住 Y 吃一顿：过去{meal}，血量回满。
+Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.	在健身房他旁边按住 Y，吃一顿再洗漱。过去{meal}，血量体力回满，他还会报上等你来收的钱。
+A poster above the shelf corner. No charge.	货架角落上方的一张海报。不收费。
+Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.	客房送餐，你在家时由管家送来。在她旁边按住 Y 吃一顿：过去{meal}，血量回满。
+A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	一艘 28 米长的游艇，甲板可以走。在手机上打开“我的载具”，选“召唤”：它会停在最近的泊位，你也一起过去。买下之后，船员和甲板家具都能在这一页买。
+A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	一艘 26 米长的游艇，带飞桥，甲板可以走。在手机上打开“我的载具”，选“召唤”：它会停在最近的泊位，你也一起过去。买下之后，船员和甲板家具都能在这一页买。
+A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.	一名后甲板水手，你在游艇附近时就在船上，出海也在。
+A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.	休息室的调酒师。他只倒酒，不听你说话。在他旁边按住 Y 喝一杯：过去{meal}，血量回满。
+A steward on the after deck, aboard whenever you are near the yacht, at sea too.	一名后甲板服务员，你在游艇附近时就在船上，出海也在。
+Sunbeds for the decks.	甲板上的躺椅。
+A dining table on the after deck.	后甲板上的一张餐桌。
+A low table for the lounge seats.	休息座椅配的一张矮桌。
+Pay {0}	支付{0}
+Buy {0}	买下{0}
+Hire {0}	雇用{0}
+Dismiss guard {0}	解雇保镖 {0}
+Time left: {0}:{1}.	剩余 {0}:{1}。
+Takings waiting: {0}.	待收的钱：{0}。
+at its door	在门口
+at the bar inside	在里面的吧台
+not enough money	钱不够
+the game did not answer	游戏没有回应
+the game refused the payment	游戏拒绝了这笔付款
+You can make it private from this page once you own it.	买下之后可以在本页把它设为私人经营。
+You already own {0}. Hold Y {1} to collect its takings.	你已经有{0}了。按住 Y {1}收钱。
+{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.	{0}免费归你了。每天进账{1}，最多{2}。按住 Y {3}收钱。
+A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}	一间{0}。每天进账{1}，{2}天回本。收益最多等{3}；按住 Y {4}收钱。{5}
+Hold Y {0} to collect them.	按住 Y {0}收钱。
+A home with its own map blip. Hold Y at its door to go in.	带地图标记的房子。在门口按住 Y 就能进去。
+A garage with its own map blip and roller door. Vehicles you buy park in your garages.	带地图标记和卷帘门的车库。买下的车会停进你的车库。
+bar	酒吧
+car tuning shop	改装店
+car wash	洗车店
+coffee shop	咖啡店
+nightclub	夜店
+strip club	脱衣舞俱乐部
+1 day	1 天
+{0} days	{0} 天
+Wanted level: none.	通缉等级：无。
+Wanted level: 1 star.	通缉等级：1 星。
+Wanted level: {0} stars.	通缉等级：{0} 星。
+To your marker: {0}.	到标记点：{0}。
+You are on the promenade.	你在步甲板上。
+You are on the deck 4 lobby.	你在 4 层甲板的前厅。
+You are on the cabin corridor.	你在船舱走廊里。
+You are {0}.	你在{0}。
+in the cabin corridor	船舱走廊
+on deck 4	4 层甲板
+on the helipad	直升机坪
+on the stairs deck	楼梯甲板
+on the sun deck	日光甲板
+Its lifts go up to the top deck.	它的电梯通到顶层甲板。
+The captain sets course: {0}.	船长定下航向：{0}。
+We have arrived: {0}.	我们到了：{0}。
+Your {0} is here.	你的{0}到了。
+Your {0} is at {1}.	你的{0}停在{1}。
+Not now: {0}.	现在不行：{0}。
+A harbour pilot takes her in.	引航员把它带进港。
+A harbour pilot takes her out.	引航员把它带出港。
+Press Y to stop and go back on deck.	按 Y 停下，回到甲板。
+The captain cannot go on this way. The ship has stopped.	船长没法再往前开了，船已经停下。
+The captain stopped the ship. Choose a destination again to sail without walking.	船长把船停下了。重新选个目的地，就能不用走直接开过去。
+The lift did not come. Try again.	电梯没来，再试一次。
+The lift is unavailable.	电梯现在用不了。
+You are on the Dalton Island jetties. Your cruise ship waits where you left her.	你在道尔顿岛的栈桥上。你的游轮停在你离开的地方。
+You are on the top deck of your cruise ship.	你在游轮的顶层甲板上。
+You are on the top deck of your cruise ship. Hold Y here to take the helm.	你在游轮的顶层甲板上。在这里按住 Y 接手掌舵。
+You left your cruise ship. She waits where you left her.	你离开了游轮，它停在你离开的地方。
+Hold Y   Lift to the promenade	按住 Y   电梯到步甲板
+Hold Y   Lift to the deck 4 lobby	按住 Y   电梯到 4 层前厅
+Hold Y   Lift to the cabin corridor	按住 Y   电梯到船舱走廊
+Lift	电梯
+Pets	宠物
+Medical cover	医疗保障
+Predators	猛兽
+Cats	猫
+Dogs	狗
+Birds	鸟
+Reptiles	爬行动物
+Exotics	异宠
+My Vehicles	我的载具
+Active	已启用
+Loading	加载中
+Payment pending	等待付款
+Close	关闭
+Edit furniture	编辑家具
+Confirm purchase	确认购买
+Set waypoint	设置导航点
+Request	请求送达
+Request aircraft	请求飞机
+Go aboard	登船
+Recovery address	救援目的地
+for {0}	价格 {0}
+at no charge	免费
+Welcome back, Chairman.	董事长，欢迎回来。
+Up/Down move   A / Enter select   B / R / Backspace close	↑/↓ 移动   A / Enter 选择   B / R / Backspace 关闭
+Your businesses paid {0} into BuckMe.	你的企业已向 BuckMe 存入 {0}。
+Your businesses paid {0} into your bank account.	你的企业已将 {0} 存入你的银行账户。
+{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.	你已拥有 {0}，{1}。每天向 BuckMe 存入 {2}。在{3}按住 Y 可提前收款。
+Back to collection	返回系列
+Retrieve from storage	从仓库取出
+Move my piece	移动我的家具
+Preview another	预览另一件
+Preview in room	在房间预览
+Make room	腾出空间
+My furniture	我的家具
+Shop by department	按分类选购
+Departments	分类
+Your home	你的家
+{0} items	{0} 件商品
+{0} owned	已拥有 {0} 件
+{0}  ·  {1} free slots	{0}  ·  空位 {1}
+Visit your home to preview and place items.	回家即可预览并摆放家具。
+Open Pandakea inside a home you own.	在你拥有的房屋内打开 Pandakea。
+Store furniture to free space for a new piece.	收起家具，为新家具腾出空间。
+Pay only when you confirm placement.	确认摆放时才会扣款。
+Room needed   ·   {0}	所需空间   ·   {0}
+{0}   ·   {1} bought   ·   {2} stored	{0}   ·   已购 {1}   ·   已存 {2}
+1 slot	1 格
+{0} slots	{0} 格
+Base earnings are disabled.	基础收益已停用。
+Base earnings of {0} a day cover the price in {1}.	每天基础收益 {0}，{1}回本。
+The venue stays open to the public.	场所继续对外开放。
+A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}	{0}。{1}标准保险箱可存放{2}的收入。每满一个游戏日便存入 BuckMe。在{3}按住 Y 可提前收款。{4}
+Buy PandaMart outright? The sale is final. Press Back to cancel.	要收购 PandaMart 吗？交易不可撤销。按返回取消。
+Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.	一次付费。步行时生命值不高于 35%，再次受伤会呼叫四名武装医护人员。乘直升机回家，无法安全降落则改乘装甲车。冷却 90 秒。

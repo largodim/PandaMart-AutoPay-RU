@@ -1,0 +1,287 @@
+# PandaMart — English (en-US)
+# One row a line: the English line <TAB> this language's line.
+# `\n` is a line break, `#` starts a comment. A row holding
+# `one|few|many` forms is a plural row; fill the forms this language uses.
+
+Vehicles	Vehicles
+Homes	Homes
+Businesses	Businesses
+Drugs	Drugs
+Bribes	Bribes
+Guards	Guards
+Cars	Cars
+Motorcycles & bicycles	Motorcycles & bicycles
+Trucks, vans & service	Trucks, vans & service
+Boats	Boats
+Helicopters	Helicopters
+Planes	Planes
+Private transport	Private transport
+Other	Other
+Garages	Garages
+Empire	Empire
+Bodyguards	Bodyguards
+Private Clients	Private Clients
+PandaMart Private Clients. Discretion is included in the price.	PandaMart Private Clients. Discretion is included in the price.
+Sort	Sort
+By price	By price
+A to Z	A to Z
+Price	Price
+The full list	The full list
+Every listing on one plain page	Every listing on one plain page
+Nothing on offer here at present.	Nothing on offer here at present.
+These are offered to business owners only. Buy a business first, and the operations show here.	These are offered to business owners only. Buy a business first, and the operations show here.
+Press A to switch	Press A to switch
+Free	Free
+Game's price	Game's price
+Prices are final. So is everything else.	Prices are final. So is everything else.
+No photograph on file.	No photograph on file.
+{0} of {1}	{0} of {1}
+1 listing	1 listing
+{0} listings	{0} listings
+Listing {0} of {1} · {2}	Listing {0} of {1} · {2}
+Back	Back
+Phone	Phone
+Previous owner	Previous owner
+Unavailable for comment	Unavailable for comment
+Status	Status
+On the payroll	On the payroll
+Buy	Buy
+Get it free	Get it free
+Owned	Owned
+Yours	Yours
+Yours x{0}	Yours x{0}
+Price at checkout	Price at checkout
+No charge	No charge
+Inside	Inside
+{0} listed. {1}	{0} listed. {1}
+Vehicle and house shop	Vehicle and house shop
+free (where the game allows it)	free (where the game allows it)
+the game's price	the game's price
+A again buys it	A again buys it
+{0}: asked for.	{0}: asked for.
+Up/Down move   A buy or change   B close	Up/Down move   A buy or change   B close
+Your driver is discreet.	Your driver is discreet.
+Clean papers, unclear history.	Clean papers, unclear history.
+Light, quick, forgettable.	Light, quick, forgettable.
+Nobody looks twice at a van.	Nobody looks twice at a van.
+The sea keeps no records.	The sea keeps no records.
+Airspace by arrangement.	Airspace by arrangement.
+Flight plans are optional.	Flight plans are optional.
+Roller doors. No questions.	Roller doors. No questions.
+The neighbours do not ask questions.	The neighbours do not ask questions.
+Every one of them legitimate.	Every one of them legitimate.
+The less said, the better.	The less said, the better.
+They do not discuss their work.	They do not discuss their work.
+Strictly donations.	Strictly donations.
+Available on request.	Available on request.
+Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.	Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.
+Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.	Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.
+Operations make stock as game time passes. Load it at the door and sell it to a buyer.	Operations make stock as game time passes. Load it at the door and sell it to a buyer.
+Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.	Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.
+Armed people who follow you and fight anyone who attacks you. Up to three at a time.	Armed people who follow you and fight anyone who attacks you. Up to three at a time.
+Buying {0}.	Buying {0}.
+Paid. Buying {0}.	Paid. Buying {0}.
+Paying {0} for {1}.	Paying {0} for {1}.
+Paying {0} for the {1}.	Paying {0} for the {1}.
+Paying {0} for the {1} at {2}.	Paying {0} for the {1} at {2}.
+Paying {0} for the {1} in {2}.	Paying {0} for the {1} in {2}.
+Paying {0} for the {1} on your {2}.	Paying {0} for the {1} on your {2}.
+Paying {0} for the cruise ship.	Paying {0} for the cruise ship.
+The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.	The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.
+The {0} not bought. {1}	The {0} not bought. {1}
+The {0} not bought. {1}.	The {0} not bought. {1}.
+Bought the {0} for {1}.	Bought the {0} for {1}.
+Bought the {0} for {1} for {2}. {3}	Bought the {0} for {1} for {2}. {3}
+Added the {0} for free.	Added the {0} for free.
+{0} is now yours, for {1}.	{0} is now yours, for {1}.
+{0} is now yours, for {1}.{2}	{0} is now yours, for {1}.{2}
+{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.	{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.
+{0} not bought. {1}	{0} not bought. {1}
+{0} not bought. {1}{2}	{0} not bought. {1}{2}
+{0} not bought: {1}. Nothing was taken.	{0} not bought: {1}. Nothing was taken.
+{0} not bought. The game refused the home.{1}	{0} not bought. The game refused the home.{1}
+You already own {0}.	You already own {0}.
+Guard {0} is not hired.	Guard {0} is not hired.
+Hiring a {0} for {1}.	Hiring a {0} for {1}.
+Not hired. You have {0} bodyguards, the most you can have.	Not hired. You have {0} bodyguards, the most you can have.
+Not hired. {0}	Not hired. {0}
+Not hired: {0}. Nothing was taken.	Not hired: {0}. Nothing was taken.
+Not bought. {0}	Not bought. {0}
+Not bought: {0}. Nothing was taken.	Not bought: {0}. Nothing was taken.
+Not paid. {0}	Not paid. {0}
+Not paid: {0}. Nothing was taken.	Not paid: {0}. Nothing was taken.
+Parking lot. {0}.	Parking lot. {0}.
+Adding 50 bays. {0}.	Adding 50 bays. {0}.
+You own the parking lot: {0} of {1} bays used.	You own the parking lot: {0} of {1} bays used.
+Your parking lot has {0} bays, the most it can have.	Your parking lot has {0} bays, the most it can have.
+Buy {0} first.	Buy {0} first.
+{0}: {1}.	{0}: {1}.
+{0} {1} for your {2} for {3}.{4}	{0} {1} for your {2} for {3}.{4}
+Enter	Enter
+Leave	Leave
+Collect takings	Collect takings
+Stash cash	Stash cash
+Take cash	Take cash
+Sleep and save	Sleep and save
+Sleep	Sleep
+Shower	Shower
+Tidy up	Tidy up
+Work out	Work out
+Eat	Eat
+Have a coffee	Have a coffee
+Have a drink	Have a drink
+Have a meal	Have a meal
+Get ready	Get ready
+Go ashore	Go ashore
+Go below	Go below
+Go to your terrace	Go to your terrace
+Take the helm	Take the helm
+Board the helicopter	Board the helicopter
+Park this vehicle here	Park this vehicle here
+Ride to your waypoint	Ride to your waypoint
+Up to your ship's deck	Up to your ship's deck
+A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.	A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.
+A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.	A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.
+A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.	A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.
+A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.	A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.
+A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.
+A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.	A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.
+A shower. Hold Y in it to get clean: {shower} pass.	A shower. Hold Y in it to get clean: {shower} pass.
+A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.	A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.
+A 53 lb kettlebell beside the first. Press Y at it for heavier swings.	A 53 lb kettlebell beside the first. Press Y at it for heavier swings.
+A treadmill. Press Y at it to run.	A treadmill. Press Y at it to run.
+A weight bench with a barbell. Press Y at it to bench press.	A weight bench with a barbell. Press Y at it to bench press.
+The gym's WORK BAR machine, with the game's own menu.	The gym's WORK BAR machine, with the game's own menu.
+A wardrobe for the bedroom.	A wardrobe for the bedroom.
+Rugs and plants for the rooms. No charge.	Rugs and plants for the rooms. No charge.
+A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.	A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.
+A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.	A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.
+A vice and a bench grinder on the workbench.	A vice and a bench grinder on the workbench.
+A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.	A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.	A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.
+Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.	Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.
+A poster above the shelf corner. No charge.	A poster above the shelf corner. No charge.
+Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.	Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.
+A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.
+A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.	A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.
+A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.	A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.
+A steward on the after deck, aboard whenever you are near the yacht, at sea too.	A steward on the after deck, aboard whenever you are near the yacht, at sea too.
+Sunbeds for the decks.	Sunbeds for the decks.
+A dining table on the after deck.	A dining table on the after deck.
+A low table for the lounge seats.	A low table for the lounge seats.
+Pay {0}	Pay {0}
+Buy {0}	Buy {0}
+Hire {0}	Hire {0}
+Dismiss guard {0}	Dismiss guard {0}
+Time left: {0}:{1}.	Time left: {0}:{1}.
+Takings waiting: {0}.	Takings waiting: {0}.
+at its door	at its door
+at the bar inside	at the bar inside
+not enough money	not enough money
+the game did not answer	the game did not answer
+the game refused the payment	the game refused the payment
+You can make it private from this page once you own it.	You can make it private from this page once you own it.
+You already own {0}. Hold Y {1} to collect its takings.	You already own {0}. Hold Y {1} to collect its takings.
+{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.	{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.
+A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}	A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}
+Hold Y {0} to collect them.	Hold Y {0} to collect them.
+A home with its own map blip. Hold Y at its door to go in.	A home with its own map blip. Hold Y at its door to go in.
+A garage with its own map blip and roller door. Vehicles you buy park in your garages.	A garage with its own map blip and roller door. Vehicles you buy park in your garages.
+bar	bar
+car tuning shop	car tuning shop
+car wash	car wash
+coffee shop	coffee shop
+nightclub	nightclub
+strip club	strip club
+1 day	1 day
+{0} days	{0} days
+Wanted level: none.	Wanted level: none.
+Wanted level: 1 star.	Wanted level: 1 star.
+Wanted level: {0} stars.	Wanted level: {0} stars.
+To your marker: {0}.	To your marker: {0}.
+You are on the promenade.	You are on the promenade.
+You are on the deck 4 lobby.	You are on the deck 4 lobby.
+You are on the cabin corridor.	You are on the cabin corridor.
+You are {0}.	You are {0}.
+in the cabin corridor	in the cabin corridor
+on deck 4	on deck 4
+on the helipad	on the helipad
+on the stairs deck	on the stairs deck
+on the sun deck	on the sun deck
+Its lifts go up to the top deck.	Its lifts go up to the top deck.
+The captain sets course: {0}.	The captain sets course: {0}.
+We have arrived: {0}.	We have arrived: {0}.
+Your {0} is here.	Your {0} is here.
+Your {0} is at {1}.	Your {0} is at {1}.
+Not now: {0}.	Not now: {0}.
+A harbour pilot takes her in.	A harbour pilot takes her in.
+A harbour pilot takes her out.	A harbour pilot takes her out.
+Press Y to stop and go back on deck.	Press Y to stop and go back on deck.
+The captain cannot go on this way. The ship has stopped.	The captain cannot go on this way. The ship has stopped.
+The captain stopped the ship. Choose a destination again to sail without walking.	The captain stopped the ship. Choose a destination again to sail without walking.
+The lift did not come. Try again.	The lift did not come. Try again.
+The lift is unavailable.	The lift is unavailable.
+You are on the Dalton Island jetties. Your cruise ship waits where you left her.	You are on the Dalton Island jetties. Your cruise ship waits where you left her.
+You are on the top deck of your cruise ship.	You are on the top deck of your cruise ship.
+You are on the top deck of your cruise ship. Hold Y here to take the helm.	You are on the top deck of your cruise ship. Hold Y here to take the helm.
+You left your cruise ship. She waits where you left her.	You left your cruise ship. She waits where you left her.
+Hold Y   Lift to the promenade	Hold Y   Lift to the promenade
+Hold Y   Lift to the deck 4 lobby	Hold Y   Lift to the deck 4 lobby
+Hold Y   Lift to the cabin corridor	Hold Y   Lift to the cabin corridor
+Lift	Lift
+Pets	Pets
+Medical cover	Medical cover
+Predators	Predators
+Cats	Cats
+Dogs	Dogs
+Birds	Birds
+Reptiles	Reptiles
+Exotics	Exotics
+My Vehicles	My Vehicles
+Active	Active
+Loading	Loading
+Payment pending	Payment pending
+Close	Close
+Edit furniture	Edit furniture
+Confirm purchase	Confirm purchase
+Set waypoint	Set waypoint
+Request	Request
+Request aircraft	Request aircraft
+Go aboard	Go aboard
+Recovery address	Recovery address
+for {0}	for {0}
+at no charge	at no charge
+Welcome back, Chairman.	Welcome back, Chairman.
+Up/Down move   A / Enter select   B / R / Backspace close	Up/Down move   A / Enter select   B / R / Backspace close
+Your businesses paid {0} into BuckMe.	Your businesses paid {0} into BuckMe.
+Your businesses paid {0} into your bank account.	Your businesses paid {0} into your bank account.
+{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.	{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.
+Back to collection	Back to collection
+Retrieve from storage	Retrieve from storage
+Move my piece	Move my piece
+Preview another	Preview another
+Preview in room	Preview in room
+Make room	Make room
+My furniture	My furniture
+Shop by department	Shop by department
+Departments	Departments
+Your home	Your home
+{0} items	{0} items
+{0} owned	{0} owned
+{0}  ·  {1} free slots	{0}  ·  {1} free slots
+Visit your home to preview and place items.	Visit your home to preview and place items.
+Open Pandakea inside a home you own.	Open Pandakea inside a home you own.
+Store furniture to free space for a new piece.	Store furniture to free space for a new piece.
+Pay only when you confirm placement.	Pay only when you confirm placement.
+Room needed   ·   {0}	Room needed   ·   {0}
+{0}   ·   {1} bought   ·   {2} stored	{0}   ·   {1} bought   ·   {2} stored
+1 slot	1 slot
+{0} slots	{0} slots
+Base earnings are disabled.	Base earnings are disabled.
+Base earnings of {0} a day cover the price in {1}.	Base earnings of {0} a day cover the price in {1}.
+The venue stays open to the public.	The venue stays open to the public.
+A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}	A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}
+Buy PandaMart outright? The sale is final. Press Back to cancel.	Buy PandaMart outright? The sale is final. Press Back to cancel.
+Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.	Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.

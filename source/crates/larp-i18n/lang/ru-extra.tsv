@@ -1,0 +1,168 @@
+Longer opening hours	Продлённый график
+Opens two hours longer.	Кофейня работает на два часа дольше.
+Pastry counter	Витрина с выпечкой
+Sells pastries with the coffee.	К кофе теперь предлагают свежую выпечку.
+Second wash bay	Второй бокс
+Washes two cars at once.	Теперь можно мыть две машины одновременно.
+Detailing service	Детейлинг
+Cleans cars inside as well.	Клиентам предлагают и чистку салона.
+Terrace seating	Столики на террасе
+Tables on the waterside terrace.	Гости могут посидеть на террасе у воды.
+Happy hour	Счастливый час
+Cheap drinks at six, more guests all night.	Скидки на напитки в шесть вечера привлекают гостей на всю ночь.
+Live music nights	Живая музыка
+A band on Friday and Saturday.	По пятницам и субботам в баре выступает группа.
+Seafood kitchen	Блюда из морепродуктов
+Serves food from the catch.	На кухне готовят блюда из свежего улова.
+Second lift	Второй подъёмник
+Works on two cars at once.	Теперь можно обслуживать две машины одновременно.
+Paint booth	Покрасочная камера
+Paints cars in house.	Машины красят прямо в мастерской.
+Guest DJs	Приглашённые диджеи
+A known DJ every weekend.	Каждые выходные за пультом известный диджей.
+VIP tables	VIP-столики
+Bottle service at reserved tables.	К забронированным столикам подают напитки в бутылках.
+Second stage	Вторая сцена
+A second stage in the back room.	В дальнем зале появляется ещё одна сцена.
+Champagne room	Зал шампанского
+A private room for big spenders.	Отдельная комната для щедрых гостей.
+Group classes	Групповые занятия
+Sell passes for group classes.	Клуб продаёт абонементы на групповые занятия.
+Personal training	Персональные тренировки
+Offer one-on-one coaching.	Клиенты могут заниматься с тренером индивидуально.
+Coffee refills	Абонемент на кофе
+Sell refill passes for morning coffee.	Покупатели с абонементом могут бесплатно долить утренний кофе.
+Lunch specials	Комплексные обеды
+Pair sandwiches with a cold drink.	К сэндвичу предлагают холодный напиток.
+Accessory bundles	Наборы аксессуаров
+Sell cases and chargers together.	Чехлы и зарядные устройства продаются комплектом.
+Repair contracts	Договоры на ремонт
+Take on repairs for local businesses.	Мастерская ремонтирует технику для местных компаний.
+Trade-ins	Обмен техники
+Resell refurbished electronics.	Магазин перепродаёт восстановленную электронику.
+Home installation	Установка на дому
+Offer delivery and home setup.	Магазин доставляет и настраивает технику на дому.
+Cold storage	Холодильная камера
+Keep more stock chilled.	В магазине можно хранить больше охлаждённых напитков.
+Special orders	Индивидуальные заказы
+Source rare bottles on request.	Для клиентов привозят редкие напитки под заказ.
+Breakfast specials	Завтраки
+Pair breakfast sandwiches with coffee.	К утренним сэндвичам подают кофе.
+Catering orders	Обеды с доставкой
+Supply lunches for local offices.	Закусочная доставляет обеды в местные офисы.
+Hair care products	Средства для волос
+Sell shampoo and conditioner to regulars.	Постоянным клиентам предлагают шампуни и кондиционеры.
+Bridal packages	Свадебные причёски
+Book styling appointments for wedding parties.	Салон принимает заказы на укладку для невест и гостей свадьбы.
+Night safe	Вместительный сейф
+Keys bar	бар на островах Кис
+gym partnership	доля в спортзале
+convenience store partnership	доля в продуктовом магазине
+retail partnership	доля в магазине
+liquor store partnership	доля в магазине алкоголя
+diner partnership	доля в закусочной
+salon partnership	доля в салоне красоты
+at the sidewalk marker	у метки на тротуаре
+The {0} partnership	доля в {0}
+Upgrades	Улучшения
+Installed	Установлено
+{0} of 3 installed	Установлено {0} из 3
+{0} installed	{0} (установлено)
+{0}: upgrades	{0} — улучшения
+{0} Takings rise to {1} a day.	{0} Доход вырастет до {1} в день.
+Your takings wait up to {0} instead of {1}.	Новый сейф вмещает выручку за {0}. Обычный — за {1}.
+With its upgrades it earns {0} a day. Takings wait up to {1} days.	С улучшениями доход составляет {0} в день. Сейф рассчитан на {1} дн.
+Upgrades for {0}. What you buy works at once and stays with it.	Улучшения для {0} действуют сразу после покупки и остаются у предприятия.
+Buy {0} first	Сначала купите улучшение «{0}»
+The {0} needs the {1} first.	Для улучшения «{0}» сначала купите «{1}».
+{0} already has the {1}.	В {0} уже есть улучшение «{1}».
+Not bought. {0}.	Покупка не состоялась. {0}.
+Another purchase is in progress. Try again in a moment.	Ещё идёт оплата предыдущей покупки. Попробуйте чуть позже.
+Collection paused until BuckMe confirms the last deposit.	Сбор выручки приостановлен до подтверждения последнего перевода банком.
+Collecting from {0}.	Забираем выручку из {0}.
+Collecting {0} from {1}.	Забираем {0} из {1}.
+Not collected from {0}. {1}	Не удалось забрать выручку из {0}. {1}
+Hold Y   Collect {0} from {1}	Удерживайте Y   Забрать {0} из {1}
+{0} has no takings yet. It earns {1} a day.	В сейфе {0} пока пусто. Доход — {1} в день.
+Collected {0} from {1}	Получено {0} от {1}
+Collected {0} from {1}. Your bank is full: collect the other {2} later.	Получено {0} от {1}. Достигнут лимит счёта. Остаток в сейфе — {2}.
+Not collected from {0}: the game refused the payment. If your bank is full, spend some first.	Игра отклонила выплату от {0}. Если достигнут лимит счёта, сначала потратьте часть денег.
+{0} is for sale for {1}. Buy it in PandaMart on your phone.	Продаётся {0} за {1}. Купить можно в PandaMart на телефоне.
+Welcome back, Chairman. You already own PandaMart.	С возвращением, председатель! Компания PandaMart уже принадлежит вам.
+Welcome back, Chairman. PandaMart is yours {0}.	С возвращением, председатель! Вы приобрели PandaMart {0}.
+PandaMart payment is already processing. Please wait.	Покупка PandaMart уже оплачивается. Подождите.
+{0} not bought. Wait until the game has loaded.	Не удалось купить {0}. Дождитесь загрузки игры.
+{0} not bought. Another payment is in progress. Try again in a moment.	Не удалось купить {0}. Дождитесь завершения другого платежа.
+{0} not bought. Wait until you are in the game world.	Не удалось купить {0}. Дождитесь появления персонажа в игре.
+Buying {0} for {1}.	Покупка {0} за {1}.
+Businesses are not ready yet. Try again in a moment.	Данные предприятий ещё загружаются. Попробуйте чуть позже.
+Startup check failed. Close the game and restart with only PandaMart enabled. Check phonemod.log.	Ошибка проверки при запуске. Перезапустите игру только с PandaMart. Подробности в phonemod.log.
+PandaMart not bought. Check your balance before retrying. Net charge {0}.	Не удалось купить PandaMart. Списано {0}. Проверьте баланс перед повторной попыткой.
+Processing: {0}%	Оплата — {0}%
+Verifying payment.	Проверяем платёж.
+Wait for payment to finish before saving or quitting.	Перед сохранением или выходом дождитесь завершения оплаты.
+Pending	В обработке
+Acquire	Приобрести
+Accrued dividends: {0}.	Накопленные дивиденды — {0}.
+Dividends are disabled.	Выплата дивидендов отключена.
+Earn {0} per full game day, paid into BuckMe. We hold up to {1} of dividends.	Доход за полные игровые сутки — {0}. Можно накопить дивиденды за {1}.
+The whole company, including the department that handles complaints. {0}	Вся компания вместе с отделом жалоб. {0}
+Bulk supplier	Оптовый поставщик
+Premium product	Товар высшего качества
+Bigger stockroom	Расширенный склад
+Supplies cost {0} each, not {1}.	Единица сырья стоит {0} вместо {1}.
+Holds {0} {1} and {2} supplies.	Вместимость склада — {0} ед. товара ({1}) и {2} ед. сырья.
+Buyers pay {0} a {1}, not {2}, before the distance bonus.	Цена за единицу товара ({1}) вырастет до {0} вместо {2} без учёта доплаты за расстояние.
+Supplies cost {0} each. Buyers pay {1} per {2} before the distance bonus.	Цена сырья — {0} за единицу. Цена продажи ({2}) — {1} без доплаты за расстояние.
+pill	таблетка
+pills	таблетки
+bag of weed	пакет марихуаны
+bags of weed	пакеты марихуаны
+half brick of cocaine	половина брикета кокаина
+half bricks of cocaine	половинки брикетов кокаина
+bag of ecstasy	пакет экстази
+bags of ecstasy	пакеты экстази
+kilo of cocaine	килограмм кокаина
+kilos of cocaine	килограммы кокаина
+bottle of cannabis vape oil	флакон жидкости с каннабисом для вейпа
+bottles of cannabis vape oil	флаконы жидкости с каннабисом для вейпа
+skimmed brick of cocaine	неполный брикет кокаина
+skimmed bricks of cocaine	неполные брикеты кокаина
+the game cannot charge this balance	с этого счёта нельзя списать деньги
+Customize	Обустройство
+Fridge	Холодильник
+Shower fixture	Душ
+Kettlebell	Гиря
+53 lb kettlebell	Гиря 24 кг
+Treadmill	Беговая дорожка
+Bench press	Скамья для жима
+Snack machine	Автомат с перекусами
+TV	Телевизор
+Wardrobe	Шкаф для одежды
+Rugs and plants	Ковры и растения
+Steel shelf	Стальной стеллаж
+Tool cabinet	Тумба для инструментов
+Bench vice and grinder	Тиски и точильный станок
+Housekeeper	Горничная
+Cook	Повар
+Butler	Дворецкий
+Garage poster	Плакат для гаража
+Room service	Обслуживание номеров
+A TV on a stand.	Телевизор на подставке.
+A housekeeper who keeps the rooms tidy whenever you are home.	Горничная поддерживает порядок в комнатах, пока вы дома.
+Add to {0}. What you buy is in place at once if you are inside, and stays with the {1}.	Обустройство объекта «{0}». Если вы внутри, покупка появится сразу и останется {1}.
+garage	в гараже
+home	в доме
+Gym equipment unavailable this session	В этом сеансе тренажёры недоступны
+Buy the {0} first	Сначала приобретите «{0}»
+{0} of {1} installed	Установлено {0} из {1}
+Unavailable	Недоступно
+Hired	В штате
+Hire butler	Нанять дворецкого
+Butler hired. He waits in the gym.	Дворецкий нанят. Он ждёт в спортзале.
+Butler hired for {0}. He waits in the gym.	Вы наняли дворецкого за {0}. Он ждёт в спортзале.
+Added the {0} to {1}.	Добавлено «{0}» для {1}.
+The {0} is already in {1}.	«{0}» уже есть в {1}.
+Bought the {0} for {1} for {2}.	Вы приобрели «{0}» для {1} за {2}.
+Add	Добавить
+Hire	Нанять

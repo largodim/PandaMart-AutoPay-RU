@@ -1,0 +1,1253 @@
+# The rooms the mod makes from the title's own props (shoprooms.rs `parse`; LARP_ROOMS_FILE=<file> replaces this
+# table at run time, LARP_ROOMS=0 turns rooms off). One item per line:
+#   room <Name_with_underscores> <x> <y> <z> <radius m> [private] [home <property key hex> enter <x> <y> <z> <heading>]
+#   prop <model name | 0x64-bit key> <x> <y> <z> <heading deg, 0 north, counter-clockwise> [nosnap] [group <name> | unless <name>]
+#   hide <model name | 0x64-bit key> [radius m] [map]
+#   setoff <entity set hash hex>   /   seton <entity set hash hex>
+# A prop, hide or set line belongs to the room above it. Without `nosnap` a prop is dropped onto the floor under it;
+# with it, it stays at z. `private`: the game's people in the room are hidden while the player is in it.
+# `home`: the room belongs to that home of shopentry.rs: its Hold Y door lands the player at `enter`, the room is made
+# before he arrives, and it exists only through that door. `hide`: the shell's own objects of that model within the
+# radius of the room's middle are taken out while he is in (`map`: a map building's model, by CREATE_MODEL_HIDE).
+# `setoff`/`seton`: the shell's entity sets switched while he is in (mind that a set can be the shell's own walls,
+# lights or door: runs 150-152).
+#
+# Since 2026-12-12 (merge engineer, job 4) this table is the interior designer's design\all-homes.txt, now
+# revision 4 (run 521, design\results\R14): rugs and plants in the free group decor, Bayside's kettlebells in its
+# bedroom, Watson Bay's last clutter hidden, the condo wardrobe as a pack (group wardrobe, with group hides for the
+# desk set). Earlier: revision 3 moved Key Lento House's bed indoors (run 516); revision 2's test (run 512) made the
+# 25 lb kettlebells group workout:kettlebell2, moved the beach house kettlebell, and took the trailer's Kit bed out
+# (its own bed has a fixed spot in shophome.rs). The interiors engineer's table before them is in git history
+# (phone-mod-interiors e3cc473).
+#
+# All nine homes' room tables, design revision 4 (interior designer, 2026-12-12), one file for LARP_ROOMS_FILE.
+# Every room of the built-in table with its fixtures as `group` props and hides (bed, fridge, workout:kettlebell,
+# workout:kettlebell2, workout:treadmill, snacks, tv, wardrobe, decor). The only fragment left is the condo's First
+# Pointe style (design\upgrades\): it replaces the condo's BEGIN/END living-room block.
+# The change list against revision 3 (the built-in table) is at the top of design\DESIGN.md.
+
+
+# ===== 5c9c70e7-vice-seven-condo.txt =====
+# Vice Seven Condo, design revision 2 (interior designer, 2026-12-12; revision 1 on 2026-12-11). Loadable as written
+# with LARP_ROOMS_FILE.
+#
+# Revision 2, from R1 (run 295) and R3 (run 291), design\results\:
+# - The bed was backwards. Every bed model has its origin at the head end and its body to local -y (R3). At heading 0
+#   on y 1377.80 the head board stood in the room and the body ran 1.1 m through the south wall (R1 frame "bedside":
+#   pillows at the north end, the bed short). Now the head is on the south wall face (y 1376.64 + 0.02), heading 180,
+#   the body running north to y 1378.91, between the two bedside units.
+# - The painting showed its dark back (R1 frames "ne_corner", "north_wall"). Wall pieces face local -y (R3: the
+#   wardrobe has its origin on its back face, its body to -y), so on the north wall it is heading 0. Its 3 cm board
+#   is centred on its origin: y 1381.50 keeps its back 1 cm in front of the wall face.
+# - Workout zone widened south to y 1377.90 so the treadmill (0.87 x 2.11 m, R2) fits as the stamina pack.
+# - The paper floor lamp in the south-east corner leaned (R1 "bedside"): the drop to the floor tilted it against the
+#   walls. It now stands at the floor height without the drop (nosnap z 11.31), 0.1 m further from both walls.
+# - The painting is kept: the R2 close frame of mint_painting_low_02b at heading 0 shows its picture (a savanna with
+#   elephants under a red sky); the black rectangle in R1 was its back.
+# Revision 2b (after R9, runs 600-601): kettlebells, treadmill, lamp, painting and wardrobe all good in frames. The
+# kettlebells and treadmill moved from pack fragments into this table as fixture groups (see the end).
+# Confirmed by R1: 29 props made, 270 shell objects stripped, both map hides worked, the desk corner and the photo
+# frame on it are back, nothing floats, the biggest pile stops 0.5 m short of the desk chair.
+# Home 5c9c70e7; the First Pointe flat sb43_apt_2_gfa_bespoke, interior 0x9ea01, floor z 11.31, ceiling 14.1.
+# Living room, dining corner and every hide line are the built-in table's (shoprooms.txt at a49da45) with five
+# hide lines taken out (below). Only the bedroom changes.
+#
+# Measurements this table rests on:
+# - run 153 scout listing of 0x9ea01 (named with tools\nearnames.py): the flat's own desk, laptop, task lamp, desk
+#   chair and bromeliad in the bedroom's north-east corner; the botanical prints mint_photo_plants_01a (map) at
+#   1363.53 1381.64 z 12.91 above them; the map photo frame mint_2d_sb43_apt_2_photo_frame_01g at 1363.20 1381.36
+#   z 12.06, which stood on that desk; the cloth piles prop_am_clothpile_02a/02b (map) on the bedroom floor; the
+#   console prop_am_table_console_03a (map) on the west wall, top z 12.11.
+# - run 194 wall rays in the bedroom: north wall face y 1381.54 (from 1361.73 1379.64 and 1361.68 1379.44), east
+#   wall x 1364.38, south wall y 1376.64, west wall x 1359.37, console front x 1359.65 at y 1378.44.
+# - frames: look163\views1.png (the sparse bedroom), look153\sheet153.png row 5 (the flat as found: desk, lamp,
+#   laptop under the prints), look177\frames\frame-15347.png and look206\frames\frame-26834.png (the north-east
+#   corner since int57: no wardrobe drawn, the prints bare, the map photo frame floating at desk height).
+# - the stash spot (shopstash.rs SPOTS): 1361.90 1381.20, facing 180, not wide (x 1360.95-1362.85), its back on
+#   the north wall.
+#
+# Bedroom changes:
+# - The wardrobe line is gone. It is made (run 177 and 206 logs) but not drawn in the corner since int57; it also
+#   covered the flat's prints. In its place the flat's own desk comes back with its laptop, task lamp, chair and
+#   bromeliad (their hide lines removed), so the map photo frame stands on the desk again.
+# - The painting over the stash moves from y 1381.60 (6 cm inside the measured wall face) to 1381.50, at the
+#   height the game itself hangs this model (floor + 1.71: beach house z 7.35, motel z 67.53).
+# - Bedside items (a book stack, a photo frame), a bouquet on the flat's console, the two cloth piles hidden.
+# - The weight bench and kettlebell leave the base table: they are the workout pack
+#   (now fixture groups at the end of this table, with the treadmill). Their zone stays empty in the base.
+# Living room: the TV and its stand leave the base (the owner: TV, bar and office are purchases); they are the
+# Entertainment pack. The living-room furniture sits between BEGIN and END style markers, so a style pack can swap
+# it (the seven hide lines of the flat's own living-room furniture moved into that block).
+#
+# Reserved, keep empty (a pack or the game drops in here):
+# - workout zone: x 1363.40-1364.38, y 1377.90-1380.15 (under the east window; strength or stamina pack).
+# - TV zone: x 1361.80-1362.90, y 1382.00-1382.60 (living room, south wall).
+# - stash floor: x 1360.90-1362.90, y 1379.90-1381.54.
+# - the flat's own fridge (1354.18 1383.23) and shower (1354.40 1376.79) are the shell's: free, untouched.
+# Props in this table: 29 (living 11, shelf unit 1, dining 4, bedroom 13). Budget 40.
+room Vice_Seven_Condo 1359.3 1381.4 12.3 10 private home 5c9c70e7 enter 1361.3 1382.95 12.3 0
+hide cvar_am_bottle_lube_01a 7.6
+hide cvar_am_toy_adult_05a 7.6
+hide gmt_fw_boot_basic_01l 7.6
+hide gmt_fw_boot_basic_01r 7.6
+hide gmt_fw_shoe_basic_01l 7.6
+hide gmt_fw_shoe_basic_01r 7.6
+hide mint_towel_laundry_01a 7.6
+hide prop_am_aftersun_bombon_01a 7.6
+hide prop_am_ashtray_01b 7.6
+hide prop_am_bar_clamps_01a 7.6
+hide prop_am_bar_shisha_01a 7.6
+hide prop_am_bed_double_nm16_apt_1_02a 7.6
+hide prop_am_beer_patriot_pack_01a 7.6
+hide prop_am_beer_piswasser_can_01a_open 7.6
+hide prop_am_bin_int_01a 7.6
+hide prop_am_bin_paper_04a 7.6
+hide prop_am_books_05a 7.6
+hide prop_am_books_artisan_02b 7.6
+hide prop_am_bottle_spray_01a 7.6
+hide prop_am_bottles_hair_01b 7.6
+hide prop_am_box_cardboard_01a 7.6
+hide prop_am_box_trinket_01a 7.6
+hide prop_am_box_trinket_01c 7.6
+hide prop_am_brush_hair_02a 7.6
+hide prop_am_cabinet_office_09b 7.6
+hide prop_am_candle_dandee_01b 7.6
+hide prop_am_candle_voodoo_01a 7.6
+hide prop_am_candlestick_02a 7.6
+hide prop_am_cd_case_01a 7.6
+hide prop_am_cell_phone_burner_01a 7.6
+hide prop_am_chair_metal_07a 7.6
+hide prop_am_chair_stool_39a 7.6
+hide prop_am_cigarbox_homiessharp_02a 7.6
+hide prop_am_cigarcutter_01a 7.6
+hide prop_am_cigarette_packet_open_01a 7.6
+hide prop_am_cigarettes_redwood_01a 7.6
+hide prop_am_cleaner_lit_01a 7.6
+hide prop_am_clutter_desk_05a 7.6
+hide prop_am_clutter_dvdcases_04a 7.6
+hide prop_am_clutter_dvdcases_05a 7.6
+hide prop_am_clutter_food_04a 7.6
+hide prop_am_clutter_paper_04a 7.6
+hide prop_am_coatrack_01a 7.6
+hide prop_am_coctel_cinco_de_blotto_can_02a 7.6
+hide prop_am_com_drugs_lean_bagged_01a 7.6
+hide prop_am_com_pills_bottle_02a 7.6
+hide prop_am_cs_perfume_bottle_01a 7.6
+hide prop_am_cs_shoe_dwnply_01a 7.6
+hide prop_am_cs_tanningoil_bombon_retro_01a 7.6
+hide prop_am_cup_coffee_01b 7.6
+hide prop_am_cup_coffee_01d 7.6
+hide prop_am_cup_espresso_01d 7.6
+hide prop_am_cutlery_fork_01a 7.6
+hide prop_am_deodorant_stick_horn_01a 7.6
+hide prop_am_desktop_holder_02a 7.6
+hide prop_am_donut_01a 7.6
+hide prop_am_donut_02a 7.6
+hide prop_am_drawers_unit_01a 7.6
+hide prop_am_drink_milkshake_ls_01a_empty 7.6
+hide prop_am_dumbbell_01f 7.6
+hide prop_am_dvd_row_02a 7.6
+hide prop_am_dvd_row_04a 7.6
+hide prop_am_envelope_02a 7.6
+hide prop_am_fan_tower_01a 7.6
+hide prop_am_food_bag_hotbox_01a 7.6
+hide prop_am_food_box_pizza_mio_01a 7.6
+hide prop_am_food_croissant_01a 7.6
+hide prop_am_food_discarded_pizza_01a 7.6
+hide prop_am_gelpot_01a 7.6
+hide prop_am_glass_cocktail_01a 7.6
+hide prop_am_glass_shot_01a 7.6
+hide prop_am_glass_wine_01a 7.6
+hide prop_am_gym_mat_01a 7.6
+hide prop_am_hairpomade_horn_01a 7.6
+hide prop_am_hat_sport_01a 7.6
+hide prop_am_ice_cooler_01a 7.6
+hide prop_am_jar_food_03a 7.6
+hide prop_am_jar_food_04b 7.6
+hide prop_am_jar_food_05a 7.6
+hide prop_am_jewel_watch_04a 7.6
+hide prop_am_keys_car_01a 7.6
+hide prop_am_lamp_candle_02a 7.6
+hide prop_am_light_floor_torchiere_03a 7.6
+hide prop_am_light_table_urn_01a 7.6
+hide prop_am_lighter_01a 7.6
+hide prop_am_lotion_body_pharaoh_01a 7.6
+hide prop_am_magazine_artisan_02a 7.6
+hide prop_am_magazine_artisan_03b 7.6
+hide prop_am_magazine_artisan_04a 7.6
+hide prop_am_magazine_erotic_01b 7.6
+hide prop_am_magazine_erotic_05b 7.6
+hide prop_am_magazine_erotic_06b 7.6
+hide prop_am_magazine_erotic_06c 7.6
+hide prop_am_magazine_erotic_07b 7.6
+hide prop_am_magazine_fashion_02a 7.6
+hide prop_am_mail_overdue_bills_01a 7.6
+hide prop_am_mattress_queen_megarig_01a 7.6
+hide prop_am_medical_od_box_01a 7.6
+hide prop_am_medicine_bottle_01a 7.6
+hide prop_am_moisturizer_karenne_01a 7.6
+hide prop_am_napkin_paper_01a 7.6
+hide prop_am_napkin_paper_used_01a 7.6
+hide prop_am_napkin_paper_used_01b 7.6
+hide prop_am_organizer_box_01a 7.6
+hide prop_am_orn_cat_01a 7.6
+hide prop_am_orn_crystal_02a 7.6
+hide prop_am_orn_crystal_ball_01a 7.6
+hide prop_am_orn_horse_01a 7.6
+hide prop_am_orn_modern_04b 7.6
+hide prop_am_paint_bottle_01a 7.6
+hide prop_am_ped_cigar_01a 7.6
+hide prop_am_ped_handcuffs_fuzzy_01a 7.6
+hide prop_am_ped_shoe_01a 7.6
+hide prop_am_ped_shoe_02a 7.6
+hide prop_am_pencil_01a 7.6
+hide prop_am_pillow_queen_megarig_01a 7.6
+hide prop_am_plate_02a 7.6
+hide prop_am_plate_food_empty_01a 7.6
+hide prop_am_plate_food_l_01a 7.6
+hide prop_am_pot_pouri_01a 7.6
+hide prop_am_pu_cigarbox_macizo_01a 7.6
+hide prop_am_pullup_bar_02a 7.6
+hide prop_am_radio_alarm_01b 7.6
+hide prop_am_rub_litter_26f 7.6
+hide prop_am_seasoning_grinder_01a 7.6
+hide prop_am_shaker_bar_01a 7.6
+hide prop_am_shoebox_01a 7.6
+hide prop_am_shopping_bag_02a 7.6
+hide prop_am_smartphone_04a 7.6
+hide prop_am_snack_cake_bam_bams_01a 7.6
+hide prop_am_snack_cake_blackholes_01a 7.6
+hide prop_am_snack_candy_bar_cpt_log_01a 7.6
+hide prop_am_snack_candy_bar_meteorite_01a 7.6
+hide prop_am_snack_chips_flamingos_01a 7.6
+hide prop_am_snack_cookie_raggamuffin_bag_01a 7.6
+hide prop_am_snack_protein_bar_throb_01a 7.6
+hide prop_am_soda_ecola_bottle_01c 7.6
+hide prop_am_soda_ecola_can_01a 7.6
+hide prop_am_soda_medaillon_bottle_01a 7.6
+hide prop_am_speaker_04a 7.6
+hide prop_am_speaker_dock_01a 7.6
+hide prop_am_summer_hat_01a 7.6
+hide prop_am_table_console_louisxv_01a 7.6
+hide prop_am_table_dining_02a 7.6
+hide prop_am_table_side_13a 7.6
+hide prop_am_tissue_box_01a 7.6
+hide prop_am_tissue_box_02a 7.6
+hide prop_am_toast_01a 7.6
+hide prop_am_tool_ear_defenders_01a 7.6
+hide prop_am_trinket_box_01a 7.6
+hide prop_am_tv_04a 7.6
+hide prop_am_tv_remote_01a 7.6
+hide prop_am_umbrella_souv_01a 7.6
+hide prop_am_vacuum_01a 7.6
+hide prop_am_vase_10a 7.6
+hide prop_am_vodka_cherenkov_bottle_01a 7.6
+hide prop_am_vodka_pilok_bottle_01a 7.6
+hide prop_am_wallet_mens_01a 7.6
+hide prop_am_washing_machine_01a 7.6
+hide prop_am_water_raine_bottle_01a 7.6
+hide prop_am_weight_bell_01a 7.6
+hide prop_am_weight_bell_01b 7.6
+hide prop_am_weight_bell_01c 7.6
+hide prop_am_weight_bench_01b 7.6
+hide prop_am_whiskey_johnsamuels_bottle_01a 7.6
+hide prop_am_whiskey_thirdleg_bottle_02a 7.6
+hide prop_am_wine_chateau_bottle_01c 7.6
+hide prop_am_wine_rockford_bottle_01a_open 7.6
+hide prop_am_wine_sozzelo_carton_01a 7.6
+hide prop_am_wine_vinewood_bottle_01a 7.6
+hide prop_am_yogamat_01a 7.6
+hide veg_pot_avocado_sml_01 7.6
+hide veg_pot_bamboo_int_02 7.6
+hide veg_pot_orchid_int_01 7.6
+hide veg_pot_succulent_int_01 7.6
+hide gmt_jacket_blazer_f_hang_01a 7.6
+hide gmt_pants_chino_u_hang_01a 7.6
+hide gmt_pants_jeans_u_hang_01a 7.6
+hide gmt_shirt_casual_u_hang_01a 7.6
+hide gmt_shirt_office_m_hang_01a 7.6
+# Taken OUT of the hide list in this revision (the flat's own desk corner comes back): prop_am_desk_office_12a,
+# prop_am_laptop_01a, prop_am_light_table_task_swing_01a, prop_am_chair_wood_20a, veg_pot_bromeliad_int_02 (one of
+# each in the run 153 listing, all at the bedroom's north-east corner). Their desk clutter stays hidden above.
+# New: the two cloth piles on the bedroom floor are map objects (type 1), so the strip by handle cannot take them.
+hide prop_am_clothpile_02a 7.6 map   # CREATE_MODEL_HIDE on a map object: never checked in a frame
+hide prop_am_clothpile_02b 7.6 map   # same; the blue pile also sits under the workout zone
+# living room (north; walls: north face y 1386.25, south face y 1382.0 (the bedroom wall, door at x 1360.3), east x 1364.4
+# with the balcony's French doors at y 1383.1-1385.1); kitchen and its pass-through to the west.
+# BEGIN living-room style: Canal (the base look). A style pack replaces every line from BEGIN to END.
+# The flat's own living-room furniture stays hidden in this style (the First Pointe style brings it back).
+hide prop_am_sofa_02a_3s 7.6
+hide prop_am_table_coffee_19a 7.6
+hide prop_am_table_side_small_07a 7.6
+hide prop_am_light_floor_club_shade_02a 7.6
+hide mint_footstool_01a 7.6
+hide prop_am_cushion_01b 7.6
+hide prop_am_cushion_02d 7.6
+prop mint_rug_01a                      1362.40 1384.20 11.41 90
+# Revision 8.2 (all-homes.txt): the sofa faced the north wall; now heading 0, seat to the TV, back 2 cm off the
+# north face (1386.25): origin y 1386.06.
+prop prop_am_sofa_01a_3s               1362.40 1386.06 11.34 0 nosnap
+prop prop_am_table_coffee_01a          1362.40 1384.35 11.41 0
+prop prop_am_orn_bowl_01a              1362.25 1384.35 11.79 0 nosnap
+prop prop_am_books_01a                 1362.65 1384.50 11.79 30 nosnap
+prop prop_am_chair_arm_01a             1360.35 1384.00 11.41 270
+prop prop_am_light_floor_lamp_01a      1364.00 1385.95 11.41 0
+prop prop_am_table_side_02a            1360.75 1385.85 11.41 180
+prop prop_am_light_table_01a           1360.75 1385.85 11.93 0 nosnap
+# END living-room style
+# Reserved, keep empty: the TV zone on the south wall, x 1361.80-1362.90, y 1382.00-1382.60 (the Entertainment
+# group tv puts the TV on its stand there: the last lines of this table).
+prop veg_pot_snakeplant_int_02         1361.35 1382.30 11.41 0
+prop veg_tree_palm_date_sml_03         1364.00 1382.45 11.41 0
+# on the flat's shelf unit (north wall, its top at about z 12.11). Unchanged.
+prop prop_am_vase_01a                  1359.45 1386.10 12.11 0 nosnap
+# Run 194, condo_map_living. Face west from the clear strip between the kitchen counter and armchair.
+prop prop_am_chair_wood_01a            1359.20 1383.50 11.34 270 nosnap unless workout:bench
+prop prop_am_chair_wood_01a            1359.20 1384.40 11.34 270 nosnap unless workout:bench
+# bedroom (x 1359.37..1364.38, y 1376.64..1381.54 by run 194's rays). The bed, both bedside units, the lamp, the
+# alarm clock, the striped rug, the flower pot, the floor lamp and the tall plant keep their places; the bed is
+# turned the right way round (revision 2). The bed foot (y 1378.91) leaves 1.0 m of floor to the stash floor.
+prop prop_am_bed_double_02a            1362.00 1376.66 11.41 180  # head on the south wall, body north (R3)
+prop prop_am_drawers_unit_01b          1360.75 1376.90 11.41 0
+prop prop_am_drawers_unit_01b          1363.25 1376.90 11.41 0
+prop prop_am_light_table_02a           1360.75 1376.90 12.01 0 nosnap
+prop prop_am_radio_alarm_01b           1363.10 1376.95 12.01 20 nosnap
+prop mint_rug_03b                      1362.00 1379.70 11.41 90
+prop veg_pot_flwr_arrng_med_01         1359.75 1376.85 11.41 0
+prop prop_am_light_floor_lamp_03a      1363.92 1377.12 11.31 0 nosnap  # was tilted by the drop to the floor at the walls (R1 "bedside"); upright now
+prop veg_pot_floral_lrg_02             1364.00 1380.45 11.41 0
+# bedside items: a book stack beside the alarm clock (east unit), a small photo frame beside the lamp (west unit),
+# both turned a little toward the bed; unit top z 12.01 (bedside 0.70)
+prop prop_am_book_art_stack_01a        1363.38 1376.85 12.01 350 nosnap  # unseen model
+prop mint_frame_photo_04h              1360.97 1376.80 12.01 340 nosnap  # unseen model; check it clears the lamp base
+# a bouquet on the north end of the flat's console (top z 12.11; its wall shelf is 0.86 m above)
+prop veg_pot_bouquet_int_15            1359.60 1378.12 12.11 270 nosnap  # unseen model, height assumed (Bayside has it 0.85 m up)
+# the painting over the stash, 4 cm off the measured north wall face, at the game's own height for this model
+prop mint_painting_low_02b             1361.90 1381.50 13.02 0 nosnap  # faces local -y, south (R3); R2 close frame shows its art
+# Fixtures the player buys: props with `group <name>` are the mod's switchable fixture groups (shoprooms.rs
+# FIXTURE_GROUPS: bed, fridge, shower, workout:kettlebell, workout:bench, workout:treadmill, snacks). They are made
+# only while the home has the group (beds always). Spots for kettlebells and fridges are the built-in table's
+# (base-larp-int 864305c, de3411d: five kettlebells moved onto free floor after run 290).
+# R9 measured the east window treadmill. Put both weights beside it, beyond the foot
+# of the bed (y 1378.91) and west of the belt (x 1363.46), clear of the north-wall stash.
+prop prop_am_weight_bell_01b           1362.56 1379.46 11.41 30 group workout:kettlebell
+prop prop_am_weight_bell_01d           1363.12 1379.46 11.41 15 group workout:kettlebell2
+prop prop_am_gym_treadmill_01a         1363.90 1378.97 11.41 0 group workout:treadmill
+# Run 194, condo_map_living. Bar ends at x 1357.43 and 1359.63 between the cook and the armchair.
+prop prop_am_weight_bench_01a            1358.50 1384.05 11.44 0 group workout:bench
+prop prop_am_barbell_benchpress_castiron_01a 1358.53 1384.62 12.30 0 nosnap group workout:bench
+# TV on its stand in the living room's TV zone (group tv; the frames of look162 showed it): the Entertainment pack.
+prop prop_am_tv_stand_01a              1362.35 1382.30 11.41 0 group tv
+prop prop_am_tv_04a                    1362.35 1382.30 11.86 0 nosnap group tv
+# Wardrobe (group wardrobe, revision 4; the R9b frames showed it right): in the north-east corner, in place of the
+# flat's desk corner, whose five pieces are hidden only while the group is on. The lamp's bulb and the laptop's screen
+# light are not hidden (the game re-makes them at once); they stay inside the wardrobe's body.
+hide prop_am_desk_office_12a 7.6 group wardrobe
+hide prop_am_laptop_01a 7.6 group wardrobe
+hide prop_am_light_table_task_swing_01a 7.6 group wardrobe
+hide prop_am_chair_wood_20a 7.6 group wardrobe
+hide veg_pot_bromeliad_int_02 7.6 group wardrobe
+prop prop_am_wardrobe_01a              1363.63 1381.52 11.41 0 group wardrobe  # origin on its back face (R3)
+
+# ===== 01c675fb-pegassi-penthouse.txt =====
+# Pegassi Penthouse (home 01c675fb), design revision 3 (interior designer, 2026-12-12: bed turned, bed corner from run 297). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: interior 0x60a01 at the top of Pegassi Residences (a mission set, "bk04"): main floor z 183.33 with the
+# lounge (curved modular sofa, organic coffee tables, busts), a back bar with sink, shelves and an under-counter
+# fridge, the red-leaved atrium tree, the gym; an upper walkway at z 187.93 with the wine wall; the lift lobby and
+# locked doors at z 188.33; a server and storage room at z 193.33. No room of the shell is a bedroom.
+#
+# Rests on: run 177 listing (probe pent_living, 12 m from -14.71 -934.31 z 188.93), run 170 listing at the arrival
+# (probe penthouse), run 194 floor maps (pent_map_living, pent_map_hall, pent_map_gymwest, pent_rack, pent_dumbbells,
+# pent_treadmill) and wall rays, showcase frames catalog\showcase\penthouse\*.png, look177\grid-pent.png;
+# Penthouse_Kit in shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: the shell is the luxury and the mod adds almost nothing to it. The living level stays exactly as the game
+# dressed it. What the home lacks is a bed: the Kit bed stays where the interiors engineer put it, on the lounge's
+# measured free floor east of the coffee table (x -11.75..-9.05, y -928.3..-932.5 in pent_map_living), its head to
+# the north, facing the TV cabinet at -11.89 -933.96. The shell's own side table with a globe lamp
+# (prop_am_light_globe_lamp_01b at -11.65 -928.10, table top z 183.79) stands at the bed's north-west corner and
+# serves as its bedside. A second bedside, a rug and a screen toward the lounge wait for R4 in REQUESTS.md: east of
+# x -9.05 the floor is not measured, and a wall ray found something at chest height at -8.76 -931.10.
+#
+# Changes against Penthouse_Kit:
+# - The bar fridge (prop_am_bar_fridge_01a at -10.00 -927.60) is gone: the shell has its own under-counter fridge,
+#   prop_am_ld_bk04_int_fridge_01a at -16.23 -928.28 (behind the bar). It is the shell's, so it is free. ENGINEER:
+#   move the penthouse Fridge spot in shophome.rs SPOTS from -10.00 -927.60 to -16.23 -928.28 183.33, and check
+#   the standing spot in front of it in a frame.
+# - The WORK BAR snack machine is an added functional piece: it is a pack now
+#   (fixture group snacks at the end of this table), at the same spot.
+# The gym (treadmill with its own "(Y) RUN", power rack, dumbbell rack, tyres, kettlebells) is the shell's: free.
+#
+# Base props: 4 (bed, bedside unit, globe lamp, plant); with the snack machine group 5.
+# Reserved, keep empty:
+# - stash floor: the gym's free west part around -11.00 -965.80 (faces 270, wide and deep).
+# - snack machine spot: -11.00 -959.00 against the north wall of the gym's west part.
+room Pegassi_Penthouse -8.00 -948.00 184.5 28 home 01c675fb
+# revision 2 (2026-12-12): the same Kit bed model turned round. Beds have their origin at the head end, body to
+# local -y (R3). The Kit line (-10.10 -930.40, heading 180) put the head at the south end by the TV cabinet and the
+# foot by the old bar-fridge spot. Now the head is at the north end beside the shell's side table and globe lamp,
+# the foot toward the TV: x -10.99..-9.21, y -930.65..-928.40, inside the measured free floor.
+prop prop_am_bed_double_02a            -10.10 -928.40 183.37 0 group bed  # head north (R3); the built-in table agrees
+# revision 3 (2026-12-12, from run 297's R4 floor maps r4_bed and r4_east): the floor east of the bed is free from
+# x -9.05 to -4.6 between y -926.3 and -930.5; the thing the wall rays kept meeting at chest height is a round column
+# near -8.5 -931.4 (taller than the maps' 1.9 m start, so the maps read through it). The bed's head gets a second
+# bedside east of it, matching the shell's globe lamp on the west side, and a tall plant beyond it.
+prop prop_am_drawers_unit_01b          -8.90 -928.65 183.33 180  # bedside, as in the condo (centred origin assumed)
+prop prop_am_light_globe_lamp_01b      -8.90 -928.65 184.03 0 nosnap  # the shell's own lamp model; unit top 0.70
+prop veg_pot_floral_lrg_02             -8.20 -928.55 183.43 0 group decor  # beyond the bedside; 1.2 m from the column
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+prop prop_am_gym_vending_machine_01a   -11.00 -959.00 183.38 180 group snacks  # the game's WORK BAR menu
+# Run 170 recorded the shell's power rack but no bench press. The north-west corner of
+# pent_map_gymwest (run 194) clears the cash at -11,-965.8 and the butler at -9.65,-963.02.
+prop prop_am_weight_bench_01a           -13.30 -963.72 183.38 0 group workout:bench
+prop prop_am_barbell_benchpress_castiron_01a -13.27 -963.15 184.24 0 nosnap group workout:bench
+
+# ===== 3bbf01dd-leonida-keys-trailer.txt =====
+# Leonida Keys Trailer (home 3bbf01dd), design revision 3 (interior designer, 2026-12-12; hides pruned; the built-in bed, R10). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: ky44_trl_1_gfa_bespoke (a story character's trailer), floor z 3.06, ceiling about 5.66. Inside about
+# x -2685.70..-2677.70, y -6053.60..-6050.00 (run 194 wall rays from -2680.41 -6051.70 and -2683.04 -6051.50).
+#
+# Rests on: run 170 listing at the arrival (probe trailer, 12 m; named with tools\nearnames.py), run 194 wall rays
+# (its floor maps here read empty: the rays did not meet this floor), frames look177\grid-trailer.png and
+# look206\frames\frame-23165.png, frame-24165.png; Trailer_Kit in shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: keep the trailer's own character (stereo corner, guitar, aviation pictures, flag, neon sign, TV and VCR,
+# the posters) and take out the mess: litter, beer cans, cigarettes, the empty drug bag, the painkiller box, the
+# magazines, the food bag, the shoe and heel. The shelves stay (things stand on them). No new furniture: there is no
+# measured free floor beyond the bed, the fridge and the stash.
+#
+# Base props: 0 (the bed is the trailer's own built-in bed, revision 3).
+# Reserved, keep empty:
+# - workout zone: the kettlebell's spot -2683.50 -6051.60 (moved by the engineer after run 290; fixture group
+#   workout:kettlebell at the end of this table).
+# - stash floor: in front of -2679.58 -6052.32 (faces 90, narrow).
+# - the trailer's own fridge prop_am_fridge_01e at -2683.10 -6052.87 is the shell's: free.
+room Leonida_Keys_Trailer -2681.83 -6051.75 3.7 8 home 3bbf01dd
+# mess inside (listing names; within 6 m of the room's middle, so also the yard litter by the steps)
+hide prop_am_beer_barracho_can_01a 6
+hide prop_am_beer_barracho_can_02a 6
+hide prop_am_beer_dreich_can_02a 6
+hide prop_am_beer_piswasser_can_01a_open 6
+hide prop_am_rub_beer_pack_01b 6
+hide prop_am_cigarette_01a 6
+hide prop_am_cigarettes_debonaire_01a 6
+hide prop_am_coke_painkiller_01a 6
+hide prop_am_drug_bag_empty_01a 6
+hide prop_am_magazine_erotic_01b 6
+hide prop_am_magazine_erotic_01c 6
+hide prop_am_magazine_erotic_01d 6
+hide prop_am_magazine_erotic_04a 6
+hide prop_am_cs_foodbag_01a 6
+hide prop_am_clutter_food_02a 6
+hide prop_am_snacks_chips_jesters_01c 6
+hide prop_am_napkin_paper_used_01a 6
+hide prop_am_cs_shoe_highheel_02a 6
+hide gmt_fw_heel_basic_01l 6
+hide prop_am_soda_ecola_bottle_01a 6
+hide prop_am_rub_litter_02a 6
+hide prop_am_rub_litter_03a 6
+hide prop_am_rub_litter_05a 6
+hide prop_am_rub_litter_07a 6
+hide prop_am_rub_litter_09c 6
+hide prop_am_rub_litter_09d 6
+hide prop_am_rub_cardboard_06a 6
+hide prop_am_rub_cardboard_flat_01a 6
+hide prop_am_rub_trash_02c 6
+# bed: the trailer's own built-in bed at the east end (R10, run 512: a map building, so it cannot go on the bed list;
+# shophome.rs gives it a fixed bed spot at -2677.40 -6052.80 instead, and the Kit bed is gone, 0ed85aa). No bed prop
+# here any more; the stash spot -2679.58 -6052.32 is free again.
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+prop prop_am_weight_bell_01b           -2683.50 -6051.60 3.16 0 group workout:kettlebell  # moved after run 290
+
+# ===== 16aaabe0-port-gellhorn-motel-room.txt =====
+# Port Gellhorn Motel Room (home 16aaabe0), design revision 2 (interior designer, 2026-12-12). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: lo_int101_mot_1_gfe_bespoke, one room of a run-down motel, floor z 65.80, ceiling 68.50. The Motel Suite
+# (85e736e9) is the same room 10.8 m away; both hide radii stay under 6.5 m so neither strips the other.
+#
+# Rests on: run 170 listing at the arrival (probe motel_room, 12 m; named with tools\nearnames.py), run 194 wall rays
+# and floor maps (motel_room_map, _bed, _fridge, _shower, _weights), frames look177\grid-motel_room.png;
+# Motel_Room_Kit in shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: a cheap roadside room made decent. The motel's own bed with its bedside lamps, the table and chairs, the
+# TV dresser, the sofa, the kitchenette and the bathroom all stay. Out go the crime-scene leftovers: police tape at
+# the door, the dumped mattress, the broken table and chest debris, litter, open cans, snacks, pills, and the
+# mission figurine and hard case on the bathroom floor (put back on leaving, like every hide). The dead plant on the
+# tall dresser becomes a live one. Cobwebs are map objects: hidden with `map` (never checked in a frame).
+#
+# Revision 2: run 297 found 11 of 31 hide models (the others stand outside the 6.5 m radius, in the next rooms or
+# on the walkway): those 19 lines are gone. Kettlebells as a fixture group. No new furniture: run 297's floor maps
+# show the room's free floor is its walkway and the stash; the room has its own bed, table and chairs, sofa, TV.
+# Base props: 1. The bed is the motel's own (the game's code_ib marker is on it), the half fridge and the bathroom
+# are the shell's: free.
+# Reserved, keep empty:
+# - workout zone: the kettlebells' spot -5371.45 3486.12 (fixture group workout:kettlebell at the end of this table).
+# - stash floor: around -5370.55 3485.21 (faces 0, narrow).
+room Port_Gellhorn_Motel_Room -5369.95 3486.74 66.4 8 home 16aaabe0
+hide prefab_am_rubbish_mattress_queen_02 6.5
+hide prop_am_rubbish_motel_chest_debris_03 6.5
+hide prop_am_rubbish_motel_table_03 6.5
+hide prop_am_rub_litter_09g 6.5
+hide prop_am_rub_litter_10a 6.5
+hide prop_am_rub_litter_25a 6.5
+hide prop_am_rub_litter_32a 6.5
+hide prop_am_ld_mission_figurine_01a 6.5
+hide prop_am_ld_mission_hardcase_01a 6.5
+hide prop_am_harddrive_01a 6.5
+hide prop_am_napkin_cloth_used_01a 6.5
+hide prop_am_snacks_nuts_caribbeansun_01a 6.5
+hide prop_am_com_pills_bottle_02a 6.5
+hide veg_pot_flowerdead_int_02 6.5
+hide prefab_am_cobweb_03 6.5 map   # map object: CREATE_MODEL_HIDE, never checked in a frame
+hide prefab_am_cobweb_04 6.5 map
+hide prefab_am_cobweb_07 6.5 map
+hide prefab_am_rubbish_mattress_single_02 6.5 map
+# a live plant where the dead one stood, on the tall dresser by the TV (its top z 66.85, the dead pot's own height)
+prop veg_pot_succulent_int_05          -5368.78 3489.75 66.85 0 nosnap group decor  # unseen model
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+# the built-in kettlebell spot (moved after run 290 onto the room's free floor) and the 25 lb one 0.35 m west of it,
+# free in run 297's map 16aaabe0_r6_arrival; both west of the stash pile's north-west corner
+prop prop_am_weight_bell_01b           -5371.45 3486.12 65.90 30 group workout:kettlebell
+prop prop_am_weight_bell_01d           -5371.80 3486.12 65.90 10 group workout:kettlebell2
+# round rug (group decor, free and on) in the room's free middle (run 297's map 16aaabe0_r6_arrival)
+prop mint_rug_19a                      -5370.10 3486.40 65.90 0 group decor  # size not measured
+
+# ===== 85e736e9-port-gellhorn-motel-suite.txt =====
+# Port Gellhorn Motel Suite (home 85e736e9), design revision 2 (interior designer, 2026-12-12). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: lo_int101_mot_1_gfe_bespoke, the motel room next to the Motel Room (16aaabe0, 10.8 m away), same layout,
+# floor z 65.80, ceiling 68.50. Hide radius 6 so the two rooms never strip each other.
+#
+# Rests on: run 170 listing at the arrival (probe motel_suite, 12 m; named with tools\nearnames.py), run 194 wall rays
+# and floor maps (motel_suite_map, _bed, _fridge, _weights), frames look177\grid-motel_suite.png;
+# Motel_Suite_Kit in shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: the better of the two motel rooms; it keeps its wardrobe with hanging clothes, the vase with flowers on the
+# dresser, the lamps, the table and chairs, the sofa and the kitchenette. Out go the open beer cans and
+# bottles, pizza leftovers, litter, bin bags, a junk fridge, the broken chest and table debris, the
+# police tape and the mission figurine and hard case. The dead plant on the dresser becomes a live one.
+#
+# Revision 2: run 297 found 21 of 70 hide models; the 52 lines with nothing inside the 6 m radius (most of the cans
+# were in the next rooms and on the walkway) are gone. Kettlebells as a fixture group. No new furniture (as the
+# motel room: the free floor is the walkway and the stash).
+# Base props: 1. Bed, half fridge and bathroom are the shell's: free.
+# Reserved, keep empty:
+# - workout zone: the kettlebells' spot -5366.19 3476.66 (fixture group workout:kettlebell at the end of this table).
+# - stash floor: around -5365.29 3475.75 (faces 0, narrow).
+room Port_Gellhorn_Motel_Suite -5364.69 3477.28 66.4 8 home 85e736e9
+hide prop_am_beer_patriot_can_01a_open 6
+hide prop_am_beer_patriot_can_02a_open 6
+hide prop_am_beer_pindayho_bottle_02a_open 6
+hide prop_am_rub_beer_pack_01a 6
+hide prop_am_food_bag_m_01a 6
+hide prop_am_ashtray_01b 6
+hide prop_am_binbag_01a 6
+hide prop_am_rub_glass_05a 6
+hide prop_am_rub_fridge_02a 6
+hide prop_am_rubbish_motel_chest_03 6
+hide prop_am_snacks_nuts_caribbeansun_01a 6
+hide prop_am_rub_litter_04a 6
+hide prop_am_rub_litter_04b 6
+hide prop_am_rub_litter_07a 6
+hide prop_am_rub_litter_07b 6
+hide prop_am_rub_litter_09b 6
+hide prop_am_rub_litter_09c 6
+hide prop_am_rub_litter_11a 6
+hide prop_am_rub_litter_26f 6
+hide veg_pot_dead_sml_02 6
+hide veg_pot_flowerdead_int_02 6
+hide prefab_am_cobweb_03 6 map
+# a live plant where the dead one stood on the dresser (top z 66.85, the dead pot's own height), 0.6 m from the vase
+prop veg_pot_succulent_int_01          -5363.53 3480.27 66.85 0 nosnap group decor  # unseen model
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+# the built-in kettlebell spot (moved after run 290) and the 25 lb one 0.35 m west, free in 85e736e9_r6_arrival
+prop prop_am_weight_bell_01b           -5366.19 3476.66 65.90 0 group workout:kettlebell
+prop prop_am_weight_bell_01d           -5366.54 3476.66 65.90 20 group workout:kettlebell2
+# round rug (group decor, free and on) in the room's free middle; run 517 showed it drawn and flat
+prop mint_rug_19a                      -5364.84 3476.94 65.90 0 group decor
+
+# ===== 2bfc1c7d-key-lento-house.txt =====
+# Key Lento House (home 2bfc1c7d), design revision 3 (interior designer, 2026-12-12): clean-up, bed, a sitting corner.
+# Revision 3, from run 512's frames (design\results\R-all2; look512\frames 12808-13040, 12736, 13419):
+# - The bed stood OUTDOORS. The "west room" of revisions 1-2 is the covered porch: frames klh_west_v1..v5 show the
+#   Kit bed on the deck beside the sliding door, the railing and the yard. The cabin's bedroom is the north-west room
+#   (the TV room, klh_tv): sockets on its walls at x -2355.60 (west), y -5560.99 (north), x -2351.04 (east); its doors
+#   at -2353.15 -5565.43 (south, to the hall) and -2350.57 -5562.91 (east). The bed moves there, head on the north
+#   wall, heading 0 (R3: origin at the head), body south to y -5563.27, x -2354.20..-2352.40: 0.9 m clear of the TV
+#   on the floor (-2355.10 -5563.53), 1.2 m clear of the floor lamp (-2351.24 -5562.73), 1.7 m to the south wall.
+#   The soccer ball under it is hidden. The porch's own bench (prop_am_bench_28a) comes back: the Kit bed stood on it.
+# - The east room: the shell's junk table (hidden) carried an oil lamp and a map litter piece that now float, and a
+#   map junk pile of wood scraps lies around the rug (frame klh_r5_above): hidden, with the green bucket.
+# The walls of the north-west room are known only from its sockets: R12 asks for a probe there.
+# Loadable as written with LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: a bare wood-panelled stilt cabin (map mess cvar_int_trl_5_gfa_mess_1), floor z 3.44, ceiling 5.93. Its
+# rooms span about x -2355.70..-2342.90, y -5562.60..-5570.80 (run 194 wall-ray hits); the walls between rooms are
+# not measured, so this revision places no new furniture. REQUESTS.md R5 asks for them; revision 2 furnishes it.
+#
+# Rests on: run 170 listing at the arrival (probe keylento, 12 m; named with tools\nearnames.py), run 194 wall rays
+# and floor maps (keylento_map_sink, _bed, _fridge), frames look177\grid-keylento.png; Key_Lento_House_Kit in
+# shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: the cabin was left as a crime scene and a drug den: police evidence markers and tape, bongs, weed, pipes,
+# rolling papers, beer bottles, energy cans, litter, flattened boxes, a broken table and a plastic chair, debris and
+# dead plants inside and by the steps. All of it is hidden. The shell's own fittings stay: bathroom, sink and
+# cooker (the game's "(Y) FRESHEN UP" at the sink), floor lamps, the TV, the live palm. Two dead pots inside become
+# live plants at the same spots. The shell's low bench prop_am_bench_28a stands inside the Kit bed's footprint (run
+# 194 floor map keylento_bed: the bed covers x -2352.58..-2350.78, y -5567.58..-5569.08; the bench at -2351.38
+# -5567.75): it is hidden.
+#
+# Base props: 5 (Kit bed, two plants, armchair, rug); fixture groups fridge and kettlebell 2 more.
+# Reserved, keep empty:
+# - fridge zone: the fridge's spot -2347.95 -5567.70 by the cooker (fixture group fridge at the end of this table).
+# - workout zone: the kettlebell's spot -2351.50 -5566.30 (fixture group workout:kettlebell).
+# - stash floor: around -2352.29 -5565.99 (faces 270, narrow; run 211 showed the biggest pile filling the hall).
+room Key_Lento_House -2348.99 -5566.44 4.1 8 home 2bfc1c7d
+hide prop_am_police_evidencemarkers_01a 8
+hide prop_am_police_tape_crimescene_01a 8
+hide prop_am_bong_01a 8
+hide prop_am_bong_01b 8
+hide prop_am_weed_buds_01a 8
+hide prop_am_weed_pipe_01a 8
+hide prop_am_rollingpapers_01a 8
+hide prop_am_drug_bag_empty_01a 8
+hide prop_am_com_pills_bottle_02a 8
+hide prop_am_cigarettes_redwood_01a 8
+hide prop_am_ashtray_01a 8
+hide prop_am_beer_duke40_bottle_01a_open 8
+hide prop_am_beer_logger_bottle_01a_open 8
+hide prop_am_rub_beer_pack_01a 8
+hide prop_am_energy_berserker_can_01b 8
+hide prop_am_energy_blackdragon_can_01b 8
+hide prop_am_drink_soda_bigchug_02a 8
+hide prop_am_snack_chips_phat_bag_01a_open 8
+hide prop_am_food_bag_m_01b 8
+hide prop_am_napkin_paper_used_01a 8
+hide prop_am_magazine_erotic_07b 8
+hide prop_am_fuel_can_01a 8
+hide prop_am_binbag_06a 8
+hide prop_am_box_cardboard_03a 8
+hide prop_am_rub_cardboard_flat_01a 8
+hide prop_am_rub_cardboard_flat_04a 8
+hide prop_am_rub_cardboard_flat_04b 8
+hide prop_am_rub_chair_plastic_01a 8
+hide prop_am_rub_table_01a 8
+hide prop_am_rub_debris_03b 8
+hide prop_am_rub_debris_03d 8
+hide prop_am_rubbish_motel_chest_debris_03 8
+hide prop_am_camping_stove_01a 8
+hide prop_am_bucket_youtool_01a 8
+hide prop_am_rub_litter_04a 8
+hide prop_am_rub_litter_07a 8
+hide prop_am_rub_litter_07b 8
+hide prop_am_rub_litter_08a 8
+hide prop_am_rub_litter_10a 8
+hide prop_am_rub_litter_15a 8
+hide prop_am_rub_litter_18a 8
+hide prop_am_rub_litter_19c 8
+hide prop_am_rub_litter_35a 8
+hide prop_am_rub_litter_36a 8
+hide prop_am_rub_litter_37a 8
+hide prop_am_rub_litter_38a 8
+hide prop_am_rub_litter_manman_02a 8
+hide veg_pot_dead_med_01 8
+hide veg_pot_dead_med_02 8
+hide veg_pot_dead_sml_01 8
+hide veg_pot_dead_sml_02 8
+hide veg_debris_royal_palm_dead_03 8
+hide cvar_int_trl_5_gfa_mess_1 8 map   # the map's mess decal
+hide prop_am_light_oil_lamp_01a 8      # stood on the hidden junk table (z 4.18): would float
+hide prop_am_bucket_04a 8
+hide prop_am_soccerball_01a 8          # under the new bed
+hide prop_am_rub_litter_06a 8 map      # map litter that stood on the junk table
+hide prefab_am_rubbish_junkpile_a_09 8 map   # the wood scraps around the east room's rug (frame klh_r5_above)
+# Revision 8.1 (R20, run 658): 0xb7867a6f8fcb1a28 is not the clothes; its hide line is dropped.
+hide prop_am_tv_06a 8
+# bed: in the north-west room, head on the north wall (revision 3; the Kit spot -2350.73 -5568.40 was on the porch)
+prop prop_am_bed_double_02a            -2353.30 -5561.02 3.54 0 group bed  # walls from sockets only: check in R12
+# live plants on the two dead pots' floor spots (hall and porch, beside the shell's potted palm at -2354.48 -5566.76)
+prop veg_pot_snakeplant_int_02         -2354.72 -5566.23 3.54 0 group decor
+prop veg_pot_flwr_arrng_med_01         -2353.36 -5569.85 3.54 0 group decor
+# revision 2 (2026-12-12): a sitting corner in the east room, from run 297's map 2bfc1c7d_r5_east and its wall rays
+# (east wall face x -2343.22 at y -5569.18, north wall about y -5567.8, the doorway to the west room open at that
+# height). The room's free middle is x -2345.9..-2343.4, y -5569.0..-5570.5, between the shell's kitchen counter
+# (north-west, the diagonal run of 0.8-1.6 m cells) and its small table with the oil lamp (south-east, from y -5570.3).
+# An armchair with its back to the east wall facing the room, and a rug in front of it.
+prop mint_rug_03b                      -2344.70 -5569.80 3.54 90 group decor  # run 516: clear of the counter
+prop prop_am_sofa_01a_3s               -2343.41 -5569.10 3.43 270 nosnap  # faces west; 2.54 x 1.01 x 1.00 m (R17)
+prop prop_am_table_coffee_01a          -2345.12 -5569.10 3.43 90 nosnap  # 0.5 m in front of the sofa if 0.7 m deep (no box)
+prop prop_am_orn_bowl_01a              -2345.12 -5568.85 3.92 0 nosnap  # coffee table top 0.48 (on it in frame 7213)
+prop prop_am_book_art_stack_01a        -2345.10 -5569.40 3.92 100 nosnap
+prop prop_am_table_side_02a            -2343.70 -5570.75 3.43 90 nosnap
+prop prop_am_light_table_01a           -2343.70 -5570.75 4.06 0 nosnap  # side table top 0.62
+prop mint_painting_low_02b             -2343.25 -5569.10 5.15 270 nosnap  # east wall, faces west (local -y into the room, R3)
+prop prop_am_drawers_unit_01b          -2354.55 -5561.28 3.43 180 nosnap  # 0.16 m off the west wall, 0.10 m off the bed (no box: no drop)
+prop prop_am_drawers_unit_01b          -2352.05 -5561.28 3.43 180 nosnap  # 0.10 m off the bed, 1.4 m north of the floor lamp
+prop prop_am_light_table_02a           -2354.55 -5561.28 4.13 0 nosnap  # bedside top 0.70, as in the condo (12.01 over its floor 11.31)
+prop prop_am_radio_alarm_01b           -2352.15 -5561.30 4.13 200 nosnap
+prop mint_rug_19a                      -2353.30 -5564.10 3.54 0 group decor  # round; ends 0.25 m before the south door
+prop prop_am_wardrobe_01a              -2354.94 -5564.30 3.43 90 nosnap group wardrobe
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+prop prop_am_fridge_01a                -2347.95 -5567.70 3.54 90 group fridge  # the mod's Eat line (run 172)
+prop prop_am_weight_bell_01b           -2350.55 -5567.55 3.54 0 group workout:kettlebell  # revision 5: out of the path (run 533 klh_path)
+prop prop_am_gym_treadmill_01a         -2351.70 -5569.12 3.54 90 group workout:treadmill
+
+# ===== 242f09fb-bayside-apartment.txt =====
+# Bayside Apartment (home 242f09fb), design revision 2 (interior designer, 2026-12-12). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: a story safehouse flat ("Apt. 201"), floor z 7.09: flamingo wallpaper, a pink-lit bedroom, bathroom with a
+# tub, a kitchen and lounge to the north. The flat is dressed and lived in; its character stays.
+#
+# Rests on: run 170 listing at the arrival (probe bayside, 12 m; named with tools\nearnames.py), run 194 floor maps
+# (bayside_fridge, _bath, _weights), frames look177\grid-bayside.png; Bayside_Kit in shoprooms.txt (a49da45); stash
+# spot in shopstash.rs. The person in the listing (cs_marv_carpenter, -482.68 1230.68 z 9.84) is on another floor:
+# the room needs no `private`.
+#
+# Design: keep the flamingo flat as it is (wallpaper, pink bedroom, book shelf, photos, bouquets, toiletries, the
+# hanging clothes, the two wine glasses and bottles by the bed) and take out what makes it someone's party aftermath:
+# adult toys, open beer and wine bottles and bottles on the floor, vodka, cigarettes, ash trays, a pizza box,
+# snacks, bin bags, flattened and stacked boxes, used napkins, the heels strewn in the hall, the broken bike, washer
+# and plastic chairs, litter (also the litter below the balcony within the radius). The two dead pots inside become
+# live plants at the same spots.
+#
+# Revision 2: run 297 found 70 of 79 hide models; the 8 lines with nothing inside the 11 m radius are gone (the
+# litter under the balcony beyond it). Kettlebells as a fixture group. The flat is furnished and full: no new pieces.
+# Base props: 2. The bed (the game's code_ib marker), the fridge and the bath are the shell's: free.
+# Reserved, keep empty:
+# - workout zone: the kettlebells by the bedroom's west wall, -475.15 1237.90 (revision 4; fixture groups at the end).
+# - stash floor: around -471.60 1237.30 (faces 215, narrow; on the rug between the bed and the door).
+room Bayside_Apartment -474.77 1232.98 7.7 9 home 242f09fb
+hide cvar_am_toy_adult_01a 11
+hide cvar_am_toy_adult_02a 11
+hide cvar_am_toy_adult_03a 11
+hide cvar_am_toy_adult_04a 11
+hide prop_am_cigarette_01a 11
+hide prop_am_cigarette_packet_open_01a 11
+hide prop_am_ashtray_01a 11
+hide prop_am_beer_barracho_bottle_01a_open 11
+hide prop_am_beer_barracho_can_01a 11
+hide prop_am_beer_barracho_can_01a_open 11
+hide prop_am_beer_lavazas_bottle_01a 11
+hide prop_am_beer_lavazas_bottle_01a_open 11
+hide prop_am_beer_lavazas_can_01a_open 11
+hide prop_am_beer_lavazas_pack_02a 11
+hide prop_am_wine_costadel_bottle_01a_open 11
+hide prop_am_wine_marlowe_bottle_01a_open 11
+hide prop_am_wine_rockford_bottle_01a_open 11
+hide prop_am_wine_chateau_bottle_01c 11
+hide prop_am_wine_guzzelle_rose_bottle_01a 11
+hide prop_am_wine_rockfordhill_bottle_01b 11
+hide prop_am_vodka_cherenkov_bottle_01b 11
+hide prop_am_vodka_starling_bottle_01a 11
+hide prop_am_pizza_box_barrenland_01a 11
+hide prop_am_snack_candy_pack_aye_papi_01a 11
+hide prop_am_snack_patty_raggamuffins_bag_01a 11
+hide prop_am_snacks_nuts_caribbeansun_01a 11
+hide prop_am_snacks_nuts_knickerbocker_01a 11
+hide prop_am_energy_junkenergy_can_01b 11
+hide prop_am_napkin_paper_used_01a 11
+hide prop_am_napkin_paper_used_01b 11
+hide prop_am_binbag_01a 11
+hide prop_am_binbag_02a 11
+hide prop_am_binbag_03a 11
+hide prop_am_box_cardboard_01b 11
+hide prop_am_box_cardboard_02a 11
+hide prop_am_box_cardboard_10a 11
+hide prop_am_box_cardboard_12a 11
+hide prop_am_box_cardboard_flat_02a 11
+hide prop_am_box_cardboard_pile_01a 11
+hide prop_am_rub_cardboard_02a 11
+hide prop_am_rub_cardboard_04a 11
+hide prop_am_rub_cardboard_05a 11
+hide prop_am_rub_cardboard_flat_03a 11
+hide prop_am_rub_bike_01a 11
+hide prop_am_rub_washer_01a 11
+hide prop_am_rub_chair_plastic_01a 11
+hide gmt_fw_heel_basic_01l 11
+hide gmt_fw_heel_basic_01r 11
+hide prop_am_rub_litter_08b 11
+hide prop_am_rub_litter_09f 11
+hide prop_am_rub_litter_10a 11
+hide prop_am_rub_litter_11a 11
+hide prop_am_rub_litter_12c 11
+hide prop_am_rub_litter_13b 11
+hide prop_am_rub_litter_15a 11
+hide prop_am_rub_litter_15c 11
+hide prop_am_rub_litter_16a 11
+hide prop_am_rub_litter_17a 11
+hide prop_am_rub_litter_17b 11
+hide prop_am_rub_litter_19a 11
+hide prop_am_rub_litter_25a 11
+hide prop_am_rub_litter_30d 11
+hide prop_am_rub_litter_36b 11
+hide prop_am_rub_litter_38a 11
+hide prop_am_rub_litter_homies_01a 11
+hide prop_am_rub_litter_manman_01a 11
+hide prop_am_rub_litter_manman_02a 11
+hide veg_pot_dead_med_01 11
+hide veg_pot_dead_sml_01 11
+hide veg_pot_dead_sml_02 11
+hide veg_pot_flowerdead_int_02 11
+# live plants where the two dead pots stood: on the hall floor, and on the stool by the bathroom door (stool top
+# z 7.84, the dead pot's own height)
+prop veg_pot_bougainvillea_sml_01      -476.77 1231.94 7.19 0 group decor  # unseen model
+prop veg_pot_crownofthorns_sml_01      -475.35 1230.52 7.84 0 nosnap group decor  # unseen model
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+# revision 4: the kettlebells leave the hall (0.7 m from the arrival point, where only "(Y) LEAVE" showed, run 515)
+# for the bedroom's free strip west of the bed: run 512's probe bay_bed~ puts the west wall at x -475.39 (at
+# y 1236.46) and its floor map shows x -475.39..-474.1, y 1236.6..1238.4 free (the bed from x -474.0). Both stand
+# 0.24 m off the west wall, 5.0 m from the arrival point.
+prop prop_am_weight_bell_01b           -468.90 1239.30 7.19 0 group workout:kettlebell  # revision 6: the lounge's south edge, the 35 lb one (01b) on the hall side (run 555: 01e was 62 lb and locked)
+prop prop_am_gym_treadmill_01a         -468.78 1240.82 7.19 270 group workout:treadmill
+prop prop_am_weight_bell_01d           -467.95 1239.30 7.19 20 group workout:kettlebell2
+# hall runner (group decor, free and on): the condo hall's zigzag runner down the middle of the entrance hall (walls
+# from the arrival point at x -475.2 and -473.1); the kettlebells have left the hall
+prop mint_rug_10a                      -474.25 1233.10 7.19 0 group decor  # size not measured; spawned copy first seen in run 519
+
+# ===== 398a64a7-watson-bay-house.txt =====
+# Watson Bay House (home 398a64a7), design revision 2 (interior designer, 2026-12-12). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: a story house of a prepper with a militia map on the wall ("LPN"), floor z 5.23, mint walls, wooden floor,
+# a lounge with armchairs and a patterned rug, a kitchen, bunk beds on a lower floor (z 1.46), a low bath upstairs.
+#
+# Rests on: run 170 listing at the arrival (probe watsonbay, 12 m; named with tools\nearnames.py), run 194 wall rays
+# and floor maps (watsonbay_map, _bed, _fridge, _shower), frames look177\grid-watsonbay.png; Watson_Bay_Kit in
+# shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: the house keeps its character: the militia map, the armchairs and side tables, the rug, the lamps, the
+# shelving, the military crates stacked by the walls (storage, not mess). Out go the cocaine bench on the kitchen
+# counter (boxes, mould, powder, scale, scoop, the painkiller boxes), beer bottles and the beer crate, soda bottles,
+# cardboard boxes and piles, bin bags and litter, also the litter by the bunk beds downstairs within the radius. The
+# junk pile outside is a map object: hidden with `map` (never checked in a frame).
+# Not hidden: the ammo crate prop_am_ammo_crate_02a (-4582.04 -2935.81). It is the shell's; if the game treats it as
+# a pickup, hiding it would take a loot spot away. Its look in a frame decides.
+#
+# Revision 2: fridge and kettlebell as fixture groups. Run 297 could not judge this room (its strip was undone at the
+# door, an engine fault fixed in int77). A coffee table on the lounge rug was weighed and left out: the rug is the
+# path to the north door and a table would leave less than 0.9 m beside it.
+# Base props: 0. The bunk beds and the bath are the shell's: free.
+# Reserved, keep empty:
+# - fridge zone: the fridge's spot -4575.35 -2927.20 (fixture group fridge at the end of this table).
+# - workout zone: the kettlebell's spot -4584.50 -2927.10 (fixture group workout:kettlebell).
+# - stash floor: around -4582.07 -2932.11 (faces 270, narrow).
+room Watson_Bay_House -4580.72 -2931.87 5.9 9 home 398a64a7
+hide prop_am_coke_box_01b 9
+hide prop_am_coke_box_01d 9
+hide prop_am_coke_mold_01a 9
+hide prop_am_coke_powder_02a 9
+hide prop_am_coke_scale_02a 9
+hide prop_am_coke_scoop_01a 9
+hide prop_am_coke_painkiller_01a 9
+hide prop_am_beer_barracho_bottle_01a 9
+hide prop_am_beer_benedict_bottle_01a_open 9
+hide prop_am_beer_helles_bottle_01a 9
+hide prop_am_beer_mailo_bottle_01a 9
+hide prop_am_beer_pindayho_bottle_02a_open 9
+hide prop_am_crate_beer_patriot_01b 9
+hide prop_am_rub_beer_pack_01c 9
+hide prop_am_soda_ecola_bottle_01a 9
+hide prop_am_drink_soda_bigchug_02a 9
+hide prop_am_box_cardboard_01a 9
+hide prop_am_box_cardboard_01b 9
+hide prop_am_box_cardboard_02a 9
+hide prop_am_box_cardboard_03a 9
+hide prop_am_box_cardboard_14a 9
+hide prop_am_box_cardboard_flat_02a 9
+hide prop_am_box_cardboard_pile_06a 9
+hide prop_am_box_cardboard_pile_06b 9
+hide prop_am_binbag_05a 9
+hide prop_am_binbag_06a 9
+hide prop_am_rub_litter_04b 9
+hide prop_am_rub_litter_09d 9
+hide prop_am_rub_litter_10a 9
+hide prop_am_rub_litter_22a 9
+hide prop_am_rub_litter_23a 9
+hide prop_am_rub_litter_28b 9
+hide prop_am_rub_litter_36b 9
+hide prop_am_rub_litter_37a 9
+hide prefab_am_rubbish_junkpile_a_09 9 map   # map object: CREATE_MODEL_HIDE, never checked in a frame
+# revision 4, from run 515's views after the late strip (look515 frames 13859, 14142): a wicker chair tipped onto the
+# wooden chair by the armchair (prop_am_chair_wicker_02a at z 6.35, 1.1 m up), a bowl on the floor beside them and
+# one on a metal chair's seat, and gun cases stacked on the lounge floor near the arrival point (guncase_07a two
+# stacks, guncase_04a on top and on the floor and shelves). Hidden. The wooden chair, the armchair with the teddy,
+# the drinks globe and the gun racks stay (the house's character). Left alone: the game's armour and knife pickups
+# (prop_am_pu_player_armour_02a, w_preset_knife_01) are its loot.
+hide prop_am_chair_wicker_02a 9
+hide prop_am_orn_bowl_03a 9
+hide prop_am_orn_bowl_02a 9
+hide prop_am_guncase_07a 9
+hide prop_am_guncase_04a 9
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+prop prop_am_fridge_01a                -4575.35 -2927.20 5.33 90 group fridge  # the mod's Eat line (runs 194, 206)
+prop prop_am_weight_bell_01b           -4584.50 -2927.10 5.33 0 group workout:kettlebell  # not yet seen in a frame
+prop prop_am_gym_treadmill_01a         -4587.13 -2933.24 1.56 195 group workout:treadmill
+
+# ===== cb308c9e-key-lento-beach-house.txt =====
+# Key Lento Beach House (home cb308c9e), design revision 2 (interior designer, 2026-12-12). Loadable as written with
+# LARP_ROOMS_FILE (it then replaces the whole built-in table: test one home at a time).
+# Shell: interior 0x65601, a furnished beach house beside the story's "Jason's Keys House", floor z 5.64: a lounge
+# with sofas and a coffee table under a beamed ceiling, a dining table, a kitchen, a king bed and a double bed, a
+# bathroom; a hot tub outside; a squatter's den under the house at z 1.92.
+#
+# Rests on: run 170 listing at the arrival (probe beachhouse, 12 m; named with tools\nearnames.py), run 164 listing
+# (beds, sofas, kitchen), run 194 floor maps (beachhouse_map, _bed, _fridge, _weights), frames
+# look177\grid-beachhouse.png; Beach_House_Kit in shoprooms.txt (a49da45); stash spot in shopstash.rs.
+#
+# Design: the house is already the home a Keys buyer expects; it keeps every piece of its own furniture, art (the
+# palm-beach painting, the dolphin, the surfboard) and plants. Out go the few signs of neglect on the main floor
+# (cigarettes, a used napkin, litter, a box on a cabinet top, a beer pack on the counter) and the squatter's den
+# under the house within the radius (boxes, junk fridges, oven, TV, washer, drawers, scrap, the homeless bed). The
+# homeless bed is on the mod's bed list, so hiding it also stops the sleep line being offered under the house.
+#
+# Revision 2: kettlebell as a fixture group (its spot is flagged). The house is furnished: no new pieces. Run 297
+# shows the game's "(Y) CASH" pickups in the hall: story loot, left alone.
+# Base props: 0. The king bed, the kitchen fridge and the bathroom are the shell's: free.
+# Reserved, keep empty:
+# - workout zone: the kettlebell's spot -2318.40 -5524.30 by the east wall (fixture group workout:kettlebell).
+# - stash floor: around -2323.80 -5523.76 (faces 180, narrow).
+room Key_Lento_Beach_House -2321.70 -5525.71 6.3 9 home cb308c9e
+hide prop_am_cigarettes_redwood_01a 9
+hide prop_am_napkin_paper_used_01b 9
+hide prop_am_beer_patriot_pack_01a 9
+hide prop_am_snacks_chips_quads_bag_01a 9
+hide prop_am_rub_litter_12b 9
+hide prop_am_rub_litter_12c 9
+hide prop_am_rub_litter_17a 9
+hide prop_am_rub_litter_17b 9
+hide prop_am_rub_litter_19a 9
+hide prop_am_box_cardboard_01b 9
+hide prop_am_box_cardboard_02a 9
+hide prop_am_box_cardboard_12a 9
+hide prop_am_box_cardboard_14b 9
+hide prop_am_box_cardboard_pile_01a 9
+hide prop_am_rub_drawers_01a 9
+hide prop_am_rub_fridge_01a 9
+hide prop_am_rub_fridge_02a 9
+hide prop_am_rub_oven_01a 9
+hide prop_am_rub_tv_01a 9
+hide prop_am_rub_washer_01a 9
+hide prop_am_rub_scrap_01b 9
+hide prop_am_homeless_bed_01a 9
+# Fixture groups (shoprooms.rs FIXTURE_GROUPS): made only while the home has them; beds always.
+# the kettlebell by the east wall (moved by the engineer in run 512 to the free floor run 297's map showed; the Kit
+# spot -2323.30 -5522.60 had something 0.35-0.8 m high on it)
+prop prop_am_weight_bell_01b           -2318.40 -5524.30 5.74 0 group workout:kettlebell
+prop prop_am_weight_bell_01d           -2317.83 -5524.58 5.74 20 group workout:kettlebell2
+# Run 170 beachhouse objects and run 194 wall at x -2317.02. The treadmill follows
+# the east wall south of the display cabinet. The bench swaps out only the dining
+# set, including its tabletop items. Keep the door at x -2321.67 and the hall open.
+hide mint_rug_roll_02a 6 map group workout:treadmill
+prop prop_am_gym_treadmill_01a         -2317.63 -5523.07 5.74 0 group workout:treadmill
+hide prop_am_table_dining_04b 5 group workout:bench
+hide prop_am_chair_modern_24a 5 group workout:bench
+hide prop_am_caddy_condiment_03a 5 group workout:bench
+hide prop_am_candle_06a 5 group workout:bench
+hide prop_am_cup_mug_01a 5 group workout:bench
+hide prop_am_cutlery_chopstick_01a 5 group workout:bench
+hide prop_am_magazine_gossip_01a 5 group workout:bench
+hide prop_am_shopping_bag_04a 5 group workout:bench
+hide veg_pot_succulent_int_05 5 group workout:bench
+hide gmt_acc_aviator_sunglasses_01 5 map group workout:bench
+prop prop_am_weight_bench_01a          -2319.46 -5522.51 5.74 180 group workout:bench
+prop prop_am_barbell_benchpress_castiron_01a -2319.49 -5523.08 6.60 180 nosnap group workout:bench
+# lounge rug (group decor, free and on), north of the arrival point (run 297's map: y -5524.4..-5523.8 free across).
+# Run 517: it flickered with the carpet (z-fighting), so it is lifted 2 cm and kept off the drop to the floor.
+prop mint_rug_01a                      -2321.70 -5524.20 5.66 90 nosnap group decor
+
+# Delights Cabaret, the strip club in Port Gellhorn (business.rs; interior tw10_04_stp_1). No props: a room only for
+# its privacy, switched on its page by its owner. In by walking near (no home bound: the player may come in by the
+# game's door or the mod's door line); people of its own interior hidden while private, mission entities kept.
+room Delights_Cabaret -6371.50 3576.00 7.20 22 business 23c57523
+
+# ===== ba1ca319-domestic-timbers-garage.txt revision 2.1 (designer, 2026-12-12; guard engineer: built in) =====
+# Domestic Timbers Garage's options (way 0xba1ca319): a free poster (group decor, on) and three paid packs
+# (garage:storage $800, garage:tools $1,200, garage:bench $900; shoppacks.rs). Bound to the way only for its groups
+# (`home`): no `enter`, so its Hold Y door still lands the player at the way's own point by the roller door. Revision
+# 2 rests on R19 (design\results\R19): measured walls, model boxes, the one car spot mapped from 7th Avenue
+# (footprint x -1826.69..-1821.85, y 440.93..443.30, nose east), kept clear with room for its doors; 2.1 on R23.
+room Domestic_Timbers_Garage           -1825.82 442.06 2.50 7 home ba1ca319
+
+# decor (free, on): the poster on the toilet room's east face south of the door, above the shelf, picture to the bay
+# (heading 90: local -y east; box 0.63 x 0.01 x 0.40, origin at its centre): y 438.64..439.26, z 4.85..5.25,
+# back 1 cm off the face.
+prop mint_poster_garage_01a            -1829.38 438.95 5.05 90 nosnap group decor
+
+# garage:storage ($800) "Steel shelf. A five-level steel shelf in the corner by the toilet, the boxes, tins and loose
+# toolboxes cleared away, and a rail of spare parts hung from the ceiling above it."
+# The corner's floor clutter (box pile, paint tin, solvent can, empty container, litter) and the two loose toolboxes
+# with their spanners (3.68 and 4.12 m from the room's middle; the third toolbox on the bench's lower shelf is 4.34 m
+# out and stays).
+hide prop_am_box_cardboard_pile_06b 6 group garage:storage
+hide prop_am_paint_tin_02a 6 group garage:storage
+hide prop_am_isopropyl_container_01a 6 group garage:storage
+hide prop_am_empty_container_01a 6 group garage:storage
+hide prop_am_rub_litter_09c 6 group garage:storage
+hide prop_am_toolbox_02a 4.2 group garage:storage
+hide prop_am_tool_spanner_04c 4.2 group garage:storage
+# Shelf: box 2.09 x 0.88 x 2.21, origin at the footprint's centre 0.07 above its feet; heading 180 puts its back
+# (local +y) on the south wall.
+prop mint_garage_shelf_01a             -1828.33 438.83 2.57 180 nosnap group garage:storage
+# Parts rail (hanging_03a: three suspension parts on S-hooks; it reads well as a parts rail, R23). Its two boxes
+# differ: 718 x -0.24..0.43, y -1.04..1.15, z -0.52..0.07; 715 x -0.32..0.53, y -1.07..1.22, z -0.57..0.31. Heading 90
+# runs its length along the wall: x -1829.30..-1827.11 (718) or -1829.37..-1827.08 (715), above the toilet room's roof
+# (5.40) where that room has no wall; depth y 438.46..439.13 or 438.38..439.23. At z 5.90 it hangs just under the big
+# pipe along the wall top, its parts down to about 5.33, 0.6 m above the shelf top (4.71), clear of the poster (top
+# 5.25) in run 722's frames d_rail 8516 and d_south_hi 8831.
+prop mint_garage_clutter_hanging_03a   -1828.15 438.70 5.90 90 nosnap group garage:storage
+
+# garage:tools ($1,200) "Tool cabinet. A red tool cabinet with a socket set on top and a tool board with spanners,
+# pliers and screwdrivers above it, where the plastic tubs stood, and a trolley jack by the roller door."
+# The tub stacks go (two columns of three on the south wall and the stack of two by the north drawer unit, 3.2-3.4 m
+# from the room's middle; the one on the gun vault is 5.0 m out and stays); the loose toolboxes as with storage.
+hide prop_am_crate_plastic_07a 3.6 group garage:tools
+hide prop_am_toolbox_02a 4.2 group garage:tools
+hide prop_am_tool_spanner_04c 4.2 group garage:tools
+# Cabinet: box 0.45 x 0.59 x 1.06, origin at the bottom centre, its door on local -y (R23). Heading 180 turns the
+# door north to the bay: 0.45 m face out (x -1826.74..-1826.30), 0.59 m deep (back 2 cm off the south face at y
+# 438.38, front 438.96); 0.55 m from the shelf's east end and from the wire shelving; 0.97 m from its front to the
+# car's door room. Top z 3.56.
+prop prop_am_tool_cabinet_01a          -1826.52 438.67 2.50 180 nosnap group garage:tools
+# Socket set (0.60 x 0.06 x 0.06, a rail of ten sockets, origin at the bottom): heading 90 runs it front to back on
+# the top (0.59 m deep), across it would overhang the 0.45 m width.
+prop prop_am_tool_socket_set_01a       -1826.52 438.67 3.57 90 nosnap group garage:tools
+# Tool board (1.39 x 0.09 x 0.74, tools on local -y, back at local y 0): heading 180 on the south face, its back
+# 14 cm off it (needed to be drawn, run 722), centred over the cabinet on the 1.54 m between the shelf (to x
+# -1827.29) and the wire shelving (from -1825.75): z 3.85..4.60, 0.23 m above the socket set. Drawn in run 722
+# (d_south_hi 8831: white, with spanners, pliers, screwdrivers and tape); it looks nearer 0.5 m wide than its box.
+prop prop_am_tool_pegboard_01a         -1826.52 438.50 4.20 180 nosnap group garage:tools
+# Trolley jack (0.39 x 1.62 x 1.17, handle toward local +y rising to 1.14 m): along the south wall east of the fire
+# extinguisher (-1822.77 439.05), handle to the west (heading 90): x -1822.46..-1820.83, y 439.11..439.49. Floor seen
+# free there (715 map dt_exit, row y 439.15 from x -1822.99 to -1820.89; wall things at 0.63 m up at y 438.86..
+# 439.03); 0.44 m from the car's door room, south of the roller door's opening (y 440.0..445.0), 0.2 m from the
+# extinguisher; the electric box (1.8 m up) and hose reel (2.4 m) above it are higher than its handle.
+prop prop_am_car_jack_01a              -1821.16 439.30 2.50 90 nosnap group garage:tools
+
+# garage:bench ($900) "Bench vice and grinder. A vice and a bench grinder on the workbench."
+# On the north workbench (prop_am_workbench_wood_02a at -1822.66 445.38, box 1.71 x 0.80 x 0.90, top z 3.40); 714's
+# frame 13933 shows both level on its top.
+prop prop_am_tool_bench_vice_01a       -1823.30 445.30 3.40 0 nosnap group garage:bench
+prop prop_am_tool_bench_grinder_01a    -1821.95 445.30 3.40 0 nosnap group garage:bench
+
+# ===== d11302f8-7th-avenue-garage.txt revision 2.2 (designer, 2026-12-12; built in at the merge) =====
+# 7th Avenue Garage (way 0xd11302f8): the same shell as Domestic Timbers, turned -84.99 degrees, floor 0.33 m lower
+# (R19, run 715); every line is Domestic Timbers' revision 2.1 carried over with the notes' formula. The story's
+# Elegy stands in its one spot (footprint x -1409.00..-1406.24, y -697.10..-692.14).
+room 7th_Avenue_Garage                -1407.81 -693.08 2.17 7 home d11302f8
+
+# decor (free, on): the garage poster on the toilet room's face south of its door, above the shelf, facing the bay.
+prop mint_poster_garage_01a             -1411.22 -689.81 4.72 5.01 nosnap group decor
+
+# garage:storage ($800) "Steel shelf. A five-level steel shelf in the corner by the toilet, the boxes, tins and loose
+# toolboxes cleared away, and a rail of spare parts hung from the ceiling above it."
+hide prop_am_box_cardboard_pile_06b 6 group garage:storage
+hide prop_am_paint_tin_02a 6 group garage:storage
+hide prop_am_isopropyl_container_01a 6 group garage:storage
+hide prop_am_empty_container_01a 6 group garage:storage
+hide prop_am_rub_litter_09c 6 group garage:storage
+hide prop_am_toolbox_02a 4.2 group garage:storage
+hide prop_am_tool_spanner_04c 4.2 group garage:storage
+prop mint_garage_shelf_01a              -1411.25 -690.86 2.24 95.01 nosnap group garage:storage
+prop mint_garage_clutter_hanging_03a    -1411.37 -691.05 5.57 5.01 nosnap group garage:storage  # drawn under the pipe (run 722, s7_rail 11314)
+
+# garage:tools ($1,200) "Tool cabinet. A red tool cabinet with a socket set on top and a tool board with spanners,
+# pliers and screwdrivers above it, where the plastic tubs stood, and a trolley jack by the roller door."
+hide prop_am_crate_plastic_07a 3.6 group garage:tools
+hide prop_am_toolbox_02a 4.2 group garage:tools
+hide prop_am_tool_spanner_04c 4.2 group garage:tools
+prop prop_am_tool_cabinet_01a           -1411.25 -692.68 2.17 95.01 nosnap group garage:tools
+prop prop_am_tool_socket_set_01a        -1411.25 -692.68 3.24 5.01 nosnap group garage:tools
+prop prop_am_tool_pegboard_01a          -1411.42 -692.69 3.87 95.01 nosnap group garage:tools  # lead 2026-12-12: this is what run 722 tested (look722 table line 1016); -1411.66 -692.71 was a typo in the engineer's report
+prop prop_am_car_jack_01a               -1410.16 -697.96 2.17 5.01 nosnap group garage:tools
+
+# garage:bench ($900) "Bench vice and grinder. A vice and a bench grinder on the workbench."
+prop prop_am_tool_bench_vice_01a        -1404.37 -695.31 3.07 275.01 nosnap group garage:bench
+prop prop_am_tool_bench_grinder_01a     -1404.25 -696.65 3.07 275.01 nosnap group garage:bench
+
+# ===== design\cruise-ship.txt third pass (designer, 2026-12-12: the owner's terrace polished; built in by the mg engineer) =====
+# The cruise ship below decks: rooms of the game's own docked ship that our ship's lift lines lead to (shopcruise.rs).
+# Its crew lines are read by shopstaff.rs's post table, not here (the parser skips them).
+# ===== Sun deck (0x96b01): the cleaning kit goes (with the ship), the gym (pack), the owner's terrace (pack) =====
+# Stand 413.73 -308.87, deck z 39.76. The bar counter runs across the ship east of the stand (stools at u 2.0, the
+# counter top's mats at u 3.08, the back bar's fridges at u 5.66); the deck is open to the west for 14 m (rays) with
+# wicker tables at u -6.8 and beyond and at v +3.5 and beyond. The lift line reaches 2 m from 413.73 -309.10.
+room Ship_Sun_Deck                     413.73 -308.87 40.40 16 home 43525553
+
+# The cleaning kit (frames 15623-15851: hose across the deck, wet-floor sign, pressure washer, buckets, mops, brooms, a
+# sack truck by the bar). Radii from the stand; each takes in the kit's pieces listed at that distance.
+hide prop_am_garden_hose_05a 6 map           # 4.4 m; a map object
+hide prop_am_sign_wetfloor_01a 7             # 6.2 m
+hide prop_am_pressurewasher_industrial_01a 7 # 6.7 m
+hide prop_am_bucket_04a 7                    # 6.0 m
+hide prop_am_generic_container_01a 7         # 6.2 m, by the pressure washer
+hide prop_am_truck_sack_01a 3                # 1.9 m, beside the stand (the second one, 12 m off, stays)
+hide prop_am_mopbucket_01a 8                 # 7.5 m (the one 10.6 m off stays)
+hide prop_am_mopbucket_02a 8                 # 7.7 m
+hide prop_am_tool_broom_03a 10               # 9.0 and 9.8 m
+hide prop_am_bucket_cleaningsup_01a 10.5     # 10.0 m
+# Deliveries left at the bar (lead's check of run 692 frame 9323; names from objects-689): the soda packs stacked on the
+# deck by the bar (2.0-2.2 m), the beer and seltzer packs on the counter (4.1-4.6 m; the beer packs 11 m off stay).
+hide prop_am_grocery_soda_pack_03a 3
+hide prop_am_grocery_soda_pack_02a 3
+hide prop_am_soda_aztecagold_pack_01c 3
+hide prop_am_beer_lavazas_pack_03a 5
+hide prop_am_seltzer_thaw_pack_01a 5
+# By the terrace bed's foot (run 696's scout, objects-696): the second wet-floor sign (405.56 -318.09, 12.3 m from the
+# stand) and the blue floor machine (prop_am_floorcleaner_01a, 404.37 -317.86, 13.0 m).
+hide prop_am_sign_wetfloor_01a 13
+hide prop_am_floorcleaner_01a 13.5
+# Not hidden for want of a name: the blue floor machine beside the wet-floor sign (frames 15706, 15851): R26.
+
+# Gym (ship:gym): where the hose and pressure washer were, south-west of the stand, 2.5 m and more from the lift line.
+# Since run 813 (G1 of design\ANIMATIONS.md) the treadmill, bench and bells are dropped onto the deck (no nosnap), as
+# the game's own exercise may need its props on the ground; the barbell stays on the bench.
+prop prop_am_gym_treadmill_01a           409.09  -310.73  39.76  75 group ship:gym  # u -4.00 v -3.00; box 0.87 x 2.11, origin at the middle: u -5.06..-2.94, v -3.44..-2.56; which way the runner faces is not known
+prop prop_am_weight_bench_01a            408.80  -313.35  39.76  75 group ship:gym  # u -3.60 v -5.60; with its barbell the game's BENCH PRESS (run 207)
+prop prop_am_barbell_benchpress_castiron_01a  408.26  -313.17  40.62  75 nosnap group ship:gym  # on the bench: +0.03 +0.57 +0.86 in the bench's axes (run 207); the bar reaches about v -6.7..-4.5
+prop prop_am_weight_bell_01b             407.15  -311.77  39.76   0 group ship:gym  # u -5.60 v -4.50; 35 lb, the nearer one
+prop prop_am_weight_bell_01d             406.91  -312.68  39.76  20 group ship:gym  # u -5.60 v -5.45; 53 lb, 0.95 m on (Bayside's spacing)
+
+# Owner's terrace (ship:suite): south of the gym, south-west of the bar's south end. The objects listed within 12 m of
+# the stand (objects-689) leave this part of the deck empty, and the stand's rays toward it met nothing; the deck
+# beyond 12 m from the stand (the bed's head end and the hot tub, 14-15 m) is NOT listed: R28 first.
+# Kept clear: the gym (its bench's barbell ends at u -4.17 v -6.7), the wicker set at u -6.8..-7.5 v -5.8..-7.2, the
+# bar's stools (to v -5.3) and its side table and bin (u 1.4 and 3.5, v -9.6..-9.8), the lift line (2 m round the
+# stand). The way in is from the north-east, u -2.6..+0.4, past the minibar; a 0.8 m way runs between the sunbeds and
+# the sofa group to the bed.
+# Screen from the gym: a row of three of the ship's own planters.
+prop veg_pot_plantmix_lrg_01              405.55  -314.65  39.76 345 nosnap group ship:suite  # u -6.40 v -7.70
+prop veg_pot_plantmix_lrg_01              407.00  -315.04  39.76 345 nosnap group ship:suite  # u -4.90 v -7.70; 1.2 m from the barbell's end
+prop veg_pot_plantmix_lrg_01              408.45  -315.43  39.76 345 nosnap group ship:suite  # u -3.40 v -7.70; the way in is east of it
+# Bed (Sleep and save, proven in run 694) in the terrace's south-west part, open to view, a lit parasol at its head:
+# the same model as the sofa group's (box 3.64 x 3.58 x 3.00, origin at the pole's foot), its pole 0.6 m beyond the
+# head board, its canopy over the pillows (u -7.12..-3.48, v -15.79..-12.21). The yellow wet-floor sign and the blue
+# floor machine by the bed's foot (east) are the game's: run 696 names them for hide lines; nothing new stands there.
+prop prop_am_bed_king_02a                 405.14  -320.44  39.76 165 nosnap group ship:suite  # u -5.30 v -13.40; head to the south (origin at the head end, body to local -y, R2): u -6.53..-3.98, v -13.40..-10.96
+prop prop_am_parasol_03a_lights           404.98  -321.02  39.76 165 nosnap group ship:suite  # u -5.30 v -14.00; deck there: run 696's floor map
+# Two sunbeds and their side table between the screen and the bed.
+prop mint_yacht_sunbed_01a                405.33  -316.45  39.76  75 nosnap group ship:suite  # u -6.15 v -9.50; box 2.26 x 1.70 x 0.61, long side across the ship: u -7.00..-5.30, v -10.63..-8.37 (0.07 m from the planters); head end not known
+prop mint_yacht_coffee_table_01d          406.44  -316.75  39.76  75 nosnap group ship:suite  # u -5.00 v -9.50; box R18 1.20 x 0.60: u -5.30..-4.70
+prop mint_yacht_sunbed_01a                407.55  -317.05  39.76  75 nosnap group ship:suite  # u -3.85 v -9.50; u -4.70..-3.00, v -10.63..-8.37
+# Towels folded on each sunbed's north end (top 0.61), and champagne with glasses on the table between them (top 0.39).
+prop mint_hand_towels_01a                 405.48  -315.87  40.38  75 nosnap group ship:suite  # u -6.15 v -8.90; unseen model, no box (R29)
+prop mint_hand_towels_01a                 407.71  -316.47  40.38  75 nosnap group ship:suite  # u -3.85 v -8.90; the pair on the two sunbeds
+prop prop_am_champagne_bleuterd_bottle_01a  406.49  -316.56  40.15   0 nosnap group ship:suite  # u -5.00 v -9.30; unseen model
+prop prop_am_glass_stack_02a              406.38  -316.99  40.15   0 nosnap group ship:suite  # u -5.00 v -9.75; the bar's own glasses
+# Sofa group in the east part, its back to the bar's side.
+prop mint_yacht_seat_01a                  411.38  -318.39  39.76 255 nosnap group ship:suite  # u 0.20 v -9.80; box R18 3.70 x 1.55, facing west (front taken as local -y): u -0.58..0.98, v -11.65..-7.95
+prop mint_yacht_coffee_table_01c          409.65  -317.92  39.76 255 nosnap group ship:suite  # u -1.60 v -9.80; box R18 1.20 x 1.20: u -2.20..-1.00, 0.42 m from the sofa
+prop mint_rug_03b                         409.84  -317.97  39.77 255 nosnap group ship:suite  # u -1.40 v -9.80; size not measured
+prop prop_am_parasol_03a_lights           409.13  -319.85  39.76 255 nosnap group ship:suite  # u -1.60 v -11.80; over the group's south side; unseen model, no box (R28)
+# Minibar (the fridge's Eat line) at the way in.
+prop prop_am_bar_fridge_03a               411.97  -316.22  39.76 255 nosnap group ship:suite  # u 0.20 v -7.55; front to the west (taken as local -y); unseen model, no box
+# Hot tub south of the sofa group (box 3.04 x 3.02 x 0.91: u -2.62..0.42, v -14.79..-11.77, 0.12 m from the sofa's
+# end; made as one prop in run 694, its Shower line at its middle).
+prop prefab_am_garden_hottub_01a          409.20  -321.53  39.76 165 nosnap group ship:suite  # u -1.10 v -13.40
+# Night light (test): the parasols' rope lights as light entities 2.4 m up at each pole (run 694 saw no lights at 18:50,
+# in daylight). If they give no light at night, drop both lines (R29).
+# (dropped, run 698: no light seen from it at 22:43) prop le_parasol_led_rope_01               409.13  -319.85  42.16   0 nosnap group ship:suite  # sofa group's parasol; height assumed
+# (dropped, run 698: no light seen from it at 22:43) prop le_parasol_led_rope_01               404.98  -321.02  42.16   0 nosnap group ship:suite  # bed's parasol; height assumed
+
+# ===== Crew (crew lines: role, model, x, y, z, heading, service line) =====
+# Each stands clear of walls and ways with a heading into the room; set after the person is made (shopstaff.rs: the
+# ped task's heading cell does not hold). Captain on our own ship's deck: offsets from the deck plate's middle
+# (x right, y forward, z up from the plate's origin; its top is +1.98), heading relative to the ship.
+crew captain       cmp_hotel_m_01                       3.50    -1.00   1.98  74  "Hold Y   Go ashore"           # our deck: 3.5 m to starboard of the helm (its line reaches 3 m from the deck's middle), facing it; model a guess: R26
+crew bartender     cs_hotel_bartender                 417.88  -309.98  39.76  75  "Hold Y   Have a drink"         # sun deck: behind the counter, u 4.30 v 0.00 (between the counter u 3.1-3.5 and the back bar u 5.2), facing the stools; 1.9 m from the counter's front
+crew steward       cmp_hotel_m_00                     248.51  -264.53   9.53 255  "Hold Y   Go to your terrace"   # cabin corridor 0x84b01: u -2.60 v -0.30 from 251.10 -264.91, on the west side between the two key-card double doors, facing the lifts; 3.3 m from the lift line; takes him to the sun deck
+crew receptionist  s_f_x_aa_barstaffformal_00         411.90  -308.57   9.53 255  "Hold Y   Have a coffee"        # deck 4 lobby 0x32201: u -1.90 v -1.40 from 414.10 -307.71, before the west pier between two lifts, facing the lobby; 2.3 m from the lift line
+crew housekeeper   s_f_x_aa_mansionstaffhousekeeper_00 403.64  -316.00  40.43 255  "Hold Y   Have a meal"          # terrace: u -7.90 v -9.50, west of the sunbeds, facing east over them; 8.3 m from the minibar, 4.7 m from the bed, 5.8 m from the bench, 2.5 m from the wicker set; out of the way to the bed
+
+# Belville, tw5_02_hse_2_gfa_bespoke (TrimBends, 2026-12-14). Keep the original
+# furnished rooms, both beds, shower, TV and refrigerator. Set up the weights
+# and wardrobe on the clear floor in the attached garage, away from its door.
+room RASPUTIN's_vacation_home -1443.49 2993.86 14.90 13 home 504d4801
+prop prop_am_weight_bell_01b           -1435.40 2990.35 14.34 0 group workout:kettlebell
+prop prop_am_gym_treadmill_01a         -1435.28 2992.29 14.34 270 group workout:treadmill
+prop prop_am_weight_bell_01d           -1434.85 2990.35 14.34 20 group workout:kettlebell2
+prop prop_am_wardrobe_01a              -1438.02 2989.72 14.24 90 nosnap group wardrobe
+prop veg_pot_snakeplant_int_02         -1445.63 2991.56 14.34 0 group decor
+
+# Grace Ave east, tw5_02_hse_1_gfa_bespoke. Keep the original bed,
+# living room and kitchen. The wardrobe replaces boxes in the store room.
+room East_Grace_House -1418.94 2994.60 14.75 12 home 504d4802
+hide prop_am_ld_vape_bulkbox_cellerica_01a 10
+hide prop_am_ld_vapebox_cellerica_01a 10
+hide prop_am_box_cardboard_16a 5 group wardrobe
+hide prop_am_clutter_commercial_02d 5 group wardrobe
+hide prop_am_cs_crib_box_01b 5 group wardrobe
+prop prop_am_wardrobe_01a              -1420.84 2996.80 13.84 270 nosnap group wardrobe
+prop prop_am_weight_bell_01b           -1416.38 2993.09 13.94 0 group workout:kettlebell
+prop prop_am_gym_treadmill_01a         -1417.89 2993.12 13.94 180 group workout:treadmill
+prop prop_am_weight_bell_01d           -1415.83 2993.09 13.94 20 group workout:kettlebell2
+prop veg_pot_snakeplant_int_02         -1417.53 2989.91 13.94 0 group decor
+
+# Port Gellhorn, the south end of the row. Same shell as 16aaabe0,
+# offset 12.62 east and 22.78 south. Leave the kitchenette and bathroom.
+room Gellhorn_Motor_Lodge -5357.33 3463.96 66.40 8 home 504d4803
+hide prefab_am_rubbish_mattress_queen_02 6
+hide prop_am_rubbish_motel_chest_debris_03 6
+hide prop_am_rubbish_motel_table_03 6
+hide prop_am_rub_litter_09g 6
+hide prop_am_rub_litter_10a 6
+hide prop_am_rub_litter_25a 6
+hide prop_am_rub_litter_32a 6
+prop mint_rug_19a                      -5357.48 3463.62 65.90 0 group decor
+prop prop_am_weight_bell_01b           -5358.83 3463.34 65.90 30 group workout:kettlebell
+prop prop_am_weight_bell_01d           -5359.18 3463.34 65.90 10 group workout:kettlebell2
+
+# Vice Seven, 0x53f01. Replace the two sofas and low tables in the
+# north window bay. Keep the south lounge, side table and raised bar.
+room Vice_Seven_Sky_Loft -1021.75 -1004.76 36.25 22 private home 504d4804
+hide prop_am_sofa_05a_3s 3.6
+hide prop_am_table_coffee_27a 3.6
+hide prop_am_chair_modern_33a 3.6
+hide prop_am_glass_02a 3.6
+hide prop_am_glass_04a 3.6
+hide prop_am_pu_cigarbox_macizo_01a 3.6
+hide prop_am_cigarcutter_01a 3.6
+hide prop_am_ashtray_01a 3.6
+hide prop_am_beer_piswasser_bottle_01a 3.6
+hide prop_am_beer_lavazas_can_01a_open 3.6
+hide prop_am_bin_int_05a 5.2 group fridge
+prop prop_am_bed_double_02a            -1021.60 -1006.44 35.61 250 group bed
+prop prop_am_light_floor_lamp_03a      -1021.08 -1008.41 35.61 340
+prop mint_rug_19a                      -1023.09 -1005.79 35.61 340 group decor
+prop prop_am_wardrobe_01a              -1020.54 -1003.31 35.61 250 group wardrobe
+prop prop_am_fridge_01a                -1023.33 -1009.16 35.61 250 group fridge
+prop prop_am_weight_bell_01b           -1027.92 -1017.17 35.61 340 group workout:kettlebell
+prop prop_am_weight_bell_01d           -1028.48 -1016.97 35.61 0 group workout:kettlebell2
+# NewHomes 090104 floor survey at w188. Parallel to the bar, 2.30 m west in
+# room axes from the arrival. Leave the glass doors, south lounge and bed approaches open.
+prop prop_am_gym_treadmill_01a          -1028.35 -1014.54 35.61 340 group workout:treadmill
+prop prop_am_weight_bench_01a           -1027.10 -1011.11 35.61 340 group workout:bench
+prop prop_am_barbell_benchpress_castiron_01a -1026.87 -1010.59 36.47 340 nosnap group workout:bench
+
+# Star Point House, 0x38701. Keep the upstairs bed and ground-floor kitchen.
+# Keep the upper hall's bench, with the wardrobe to its west.
+room Star_Point_House -7444.34 670.55 6.68 21 home 504d4805
+prop prop_am_wardrobe_01a              -7446.44 669.89 6.67 162 nosnap group wardrobe
+prop veg_pot_snakeplant_int_02         -7440.35 668.74 2.77 342 group decor
+# Exercise equipment on the roof, leaving the approach to the glass door clear.
+prop prop_am_weight_bell_01b           -7437.76 664.23 10.77 342 group workout:kettlebell
+prop prop_am_weight_bell_01d           -7437.17 664.05 10.77 2 group workout:kettlebell2
+prop prop_am_gym_treadmill_01a         -7435.64 672.80 10.77 342 group workout:treadmill
+prop prop_am_weight_bench_01a          -7439.60 665.19 10.77 342 group workout:bench
+prop prop_am_barbell_benchpress_castiron_01a -7439.40 665.73 11.63 342 nosnap group workout:bench
+
+# Little Cuba Upstairs, 0x99a01. Keep the original computer, console,
+# mattress and rug. Clear the rubbish in the front window corner for a
+# plant. Leave the study window unobstructed by using the bedroom wardrobe.
+room Little_Cuba_Upstairs -1140.80 206.68 6.01 7 home 504d4806
+hide prop_am_rub_litter_36a 3.8 group decor
+hide prop_am_rub_litter_19c 3.8 group decor
+hide prop_am_binbag_06a 3.8 group decor
+hide prop_am_food_bag_pd_01a 3.8 group decor
+hide prop_am_drink_soda_pd_01b 3.8 group decor
+hide prop_am_beer_pindayho_can_02a_open 3.8 group decor
+hide prop_am_beer_pindayho_bottle_02a_open 3.8 group decor
+hide prop_am_luggage_06a 3.4 group wardrobe
+hide prop_am_fan_03a 3.4 group wardrobe
+prop veg_pot_snakeplant_int_02         -1138.14 204.66 5.51 10 group decor
+prop prop_am_wardrobe_01a              -1139.55 208.47 5.41 190 nosnap group wardrobe
+prop prop_am_weight_bell_01b           -1141.29 206.31 5.51 100 group workout:kettlebell

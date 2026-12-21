@@ -1,0 +1,18 @@
+[package]
+name = "phonemod-hle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../../crates/phonemod-hle/src/lib.rs"
+
+[dependencies]
+larp-i18n.workspace = true
+larp_gpu = { path = "../gpu", package = "phonemod-gpu" }
+larp_loader = { path = "../loader", package = "phonemod-loader" }
+tracing.workspace = true
+
+[dev-dependencies]
+modsig = { path = "../../crates/modsig" }

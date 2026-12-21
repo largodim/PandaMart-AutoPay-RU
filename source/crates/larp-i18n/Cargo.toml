@@ -1,0 +1,13 @@
+[package]
+name = "larp-i18n"
+description = "The mod's own words in the title's thirteen text languages: catalogs, plurals, money and line wrapping."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,287 @@
+# PandaMart — Русский (ru-RU)
+# One row a line: the English line <TAB> this language's line.
+# `\n` is a line break, `#` starts a comment. A row holding
+# `one|few|many` forms is a plural row; fill the forms this language uses.
+
+Vehicles	Транспорт
+Homes	Недвижимость
+Businesses	Бизнес
+Drugs	Наркотики
+Bribes	Взятки
+Guards	Охрана
+Cars	Автомобили
+Motorcycles & bicycles	Мотоциклы и велосипеды
+Trucks, vans & service	Грузовики, фургоны и спецтехника
+Boats	Катера и яхты
+Helicopters	Вертолёты
+Planes	Самолёты
+Private transport	Личный транспорт
+Other	Прочее
+Garages	Гаражи
+Empire	Империя
+Bodyguards	Телохранители
+Private Clients	Частные клиенты
+PandaMart Private Clients. Discretion is included in the price.	PandaMart для частных клиентов. Конфиденциальность входит в стоимость.
+Sort	Сортировка
+By price	По цене
+A to Z	А–Я
+Price	Цена
+The full list	Полный список
+Every listing on one plain page	Всё на одной странице
+Nothing on offer here at present.	Сейчас ничего не продаётся.
+These are offered to business owners only. Buy a business first, and the operations show here.	Этот раздел доступен владельцам бизнеса. Купите предприятие, чтобы открыть список производств.
+Press A to switch	Нажмите A, чтобы сменить
+Free	Бесплатно
+Game's price	Цена в игре
+Prices are final. So is everything else.	Цены окончательные. Как и всё остальное.
+No photograph on file.	Фотографии нет.
+{0} of {1}	{0} из {1}
+1 listing	{0} объявление|{0} объявления|{0} объявлений
+{0} listings	{0} объявлений
+Listing {0} of {1} · {2}	Позиция {0} из {1} · {2}
+Back	Назад
+Phone	Телефон
+Previous owner	Прежний владелец
+Unavailable for comment	Отказался от комментариев
+Status	Статус
+On the payroll	В штате
+Buy	Купить
+Get it free	Получить бесплатно
+Owned	Куплено
+Yours	В собственности
+Yours x{0}	В собственности ×{0}
+Price at checkout	Цена при оформлении
+No charge	Без оплаты
+Inside	Внутри
+{0} listed. {1}	{0} позиция в продаже. {1}|{0} позиции в продаже. {1}|{0} позиций в продаже. {1}
+Vehicle and house shop	Транспорт и недвижимость
+free (where the game allows it)	бесплатно (если игра позволяет)
+the game's price	цена в игре
+A again buys it	Нажмите A ещё раз для покупки
+{0}: asked for.	Запрос отправлен — {0}.
+Up/Down move   A buy or change   B close	↑/↓ Выбор   A Купить или сменить   B Закрыть
+Your driver is discreet.	Ваш водитель молчалив.
+Clean papers, unclear history.	Документы чистые, история тёмная.
+Light, quick, forgettable.	Лёгкий, быстрый, неприметный.
+Nobody looks twice at a van.	На фургон никто не смотрит дважды.
+The sea keeps no records.	Море не ведёт записей.
+Airspace by arrangement.	Воздушное пространство по договорённости.
+Flight plans are optional.	План полёта — по желанию.
+Roller doors. No questions.	Роллеты. Без вопросов.
+The neighbours do not ask questions.	Соседи не задают вопросов.
+Every one of them legitimate.	Все до единого легальны.
+The less said, the better.	Чем меньше слов, тем лучше.
+They do not discuss their work.	Они не обсуждают работу.
+Strictly donations.	Строго пожертвования.
+Available on request.	По запросу.
+Vehicles you buy park in your garages. A home has its own map blip; hold Y at its door to go in.	Купленный транспорт хранится в ваших гаражах. Дома отмечены на карте. Чтобы войти, удерживайте Y у двери.
+Premises with steady takings. Hold Y at the door of one you own to collect them. Owning one opens the Drugs tab.	Предприятия приносят стабильный доход. Чтобы забрать выручку, удерживайте Y у входа. Покупка бизнеса открывает вкладку «Наркотики».
+Operations make stock as game time passes. Load it at the door and sell it to a buyer.	Товар производится по мере течения игрового времени. Заберите его у входа и отвезите покупателю.
+Arrangements with the police, paid by the job. Some prices depend on your wanted level or the distance to your map marker.	Услуги полиции оплачиваются по факту. Цена зависит от уровня розыска или расстояния до метки.
+Armed people who follow you and fight anyone who attacks you. Up to three at a time.	Вооружённые телохранители следуют за вами и защищают от нападений. Можно нанять до трёх человек.
+Buying {0}.	Покупка: {0}.
+Paid. Buying {0}.	Оплачено. Покупка: {0}.
+Paying {0} for {1}.	Плата {0} за {1}.
+Paying {0} for the {1}.	Плата {0} за {1}.
+Paying {0} for the {1} at {2}.	Плата {0} за {1} в {2}.
+Paying {0} for the {1} in {2}.	Плата {0} за {1} в {2}.
+Paying {0} for the {1} on your {2}.	Плата {0} за {1} на вашей {2}.
+Paying {0} for the cruise ship.	Оплата круизного лайнера — {0}.
+The cruise ship is now yours, for {0}. She waits south of Fisher Island. Press Go aboard on this page to go to her.	Вы купили круизный лайнер за {0}. Он ждёт вас к югу от Фишер-Айленда. Нажмите «На борт» на этой странице.
+The {0} not bought. {1}	Не удалось купить {0}. {1}
+The {0} not bought. {1}.	Не удалось купить {0}. {1}.
+Bought the {0} for {1}.	Вы купили {0} за {1}.
+Bought the {0} for {1} for {2}. {3}	Вы купили улучшение «{0}» для {1} за {2}. {3}
+Added the {0} for free.	Вы получили {0} бесплатно.
+{0} is now yours, for {1}.	Вы купили {0} за {1}.
+{0} is now yours, for {1}.{2}	Вы купили {0} за {1}.{2}
+{0} is now yours, for {1}. It earns {2} a day, up to {3}. Hold Y {4} to collect.	Вы купили {0} за {1}. Доход — {2} в день. Вместимость сейфа — {3}. Чтобы забрать выручку, удерживайте Y {4}.
+{0} not bought. {1}	Не удалось купить {0}. {1}
+{0} not bought. {1}{2}	Не удалось купить {0}. {1}{2}
+{0} not bought: {1}. Nothing was taken.	Не удалось купить {0}. Причина — {1}. Деньги не списаны.
+{0} not bought. The game refused the home.{1}	Не удалось купить {0}. Игра отклонила покупку жилья.{1}
+You already own {0}.	{0} у вас уже есть.
+Guard {0} is not hired.	Охранник {0} не нанят.
+Hiring a {0} for {1}.	Наём: {0} за {1}.
+Not hired. You have {0} bodyguards, the most you can have.	Вы уже наняли максимум телохранителей ({0}).
+Not hired. {0}	Не нанят. {0}
+Not hired: {0}. Nothing was taken.	Не нанят: {0}. Деньги не списаны.
+Not bought. {0}	Не куплено. {0}
+Not bought: {0}. Nothing was taken.	Не куплено: {0}. Деньги не списаны.
+Not paid. {0}	Не оплачено. {0}
+Not paid: {0}. Nothing was taken.	Не оплачено: {0}. Деньги не списаны.
+Parking lot. {0}.	Парковка. {0}.
+Adding 50 bays. {0}.	Добавляем 50 мест. {0}.
+You own the parking lot: {0} of {1} bays used.	На вашей парковке занято {0} из {1} мест.
+Your parking lot has {0} bays, the most it can have.	Парковка расширена до предела ({0} мест).
+Buy {0} first.	Сначала купите {0}.
+{0}: {1}.	{0}: {1}.
+{0} {1} for your {2} for {3}.{4}	{0} {1} для вашей {2} за {3}.{4}
+Enter	Войти
+Leave	Выйти
+Collect takings	Забрать выручку
+Stash cash	Спрятать деньги
+Take cash	Взять деньги
+Sleep and save	Поспать и сохраниться
+Sleep	Поспать
+Shower	Принять душ
+Tidy up	Привести себя в порядок
+Work out	Потренироваться
+Eat	Поесть
+Have a coffee	Выпить кофе
+Have a drink	Выпить
+Have a meal	Поесть
+Get ready	Собраться
+Go ashore	На берег
+Go below	Вниз
+Go to your terrace	На террасу
+Take the helm	Встать за штурвал
+Board the helicopter	В вертолёт
+Park this vehicle here	Оставить машину здесь
+Ride to your waypoint	Ехать к метке
+Up to your ship's deck	На палубу
+A private terrace on the sun deck: a king-size bed and a sofa under parasols, two sunbeds, a minibar and a hot tub.	Личная терраса на солнечной палубе. Под зонтами стоят большая двуспальная кровать и диван. Есть два шезлонга, мини-бар и джакузи.
+A treadmill, a bench press and kettlebells on the sun deck. Press Y at a piece for the game's own exercise.	Беговая дорожка, скамья для жима и гири на солнечной палубе. Чтобы начать упражнение, подойдите к снаряду и нажмите Y.
+A bartender on the sun deck, a steward in the cabin corridor, a receptionist on deck 4 and a housekeeper on your terrace.	Бармен на солнечной палубе, стюард в коридоре у кают, администратор на четвёртой палубе и горничная на вашей террасе.
+A doorman, armed with a pistol. He follows you on foot, rides in your car and fights anyone who attacks you, without being asked.	Охранник с пистолетом. Сопровождает вас пешком и в машине, сам вступает в бой при нападении.
+A security detail, armed with a submachine gun, with half again a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	Телохранитель с пистолетом-пулемётом. Здоровья в полтора раза больше, чем у охранника. Сопровождает вас пешком и в машине, защищает от нападений.
+A private contractor, armed with a carbine rifle, with two and a half times a doorman's health. He follows you, rides in your car and fights anyone who attacks you.	Наёмник с карабином. Здоровья в два с половиной раза больше, чем у охранника. Сопровождает вас пешком и в машине, защищает от нападений.
+A fridge with food in it. Hold Y at it to eat: {meal} pass and your health fills up.	Холодильник с едой. Удерживайте Y рядом с ним, чтобы поесть и полностью восстановить здоровье. Это займёт {meal}.
+A shower. Hold Y in it to get clean: {shower} pass.	Душ. Удерживайте Y в душевой, чтобы помыться. Это займёт {shower}.
+A 35 lb kettlebell. Press Y at it for the game's kettlebell swings.	Гиря весом 16 кг. Нажмите Y рядом с ней, чтобы начать махи.
+A 53 lb kettlebell beside the first. Press Y at it for heavier swings.	Вторая гиря весом 24 кг. Нажмите Y рядом с ней, чтобы выполнять махи с большим весом.
+A treadmill. Press Y at it to run.	Беговая дорожка. Нажмите Y рядом с ней, чтобы начать пробежку.
+A weight bench with a barbell. Press Y at it to bench press.	Скамья со штангой. Нажмите Y рядом с ней, чтобы начать жим лёжа.
+The gym's WORK BAR machine, with the game's own menu.	Тренажёр WORK BAR из спортзала со встроенным меню упражнений.
+A wardrobe for the bedroom.	Шкаф для одежды в спальню.
+Rugs and plants for the rooms. No charge.	Ковры и растения для комнат. Бесплатно.
+A five-level steel shelf in the corner. Clears the boxes and loose toolboxes.	Стальной стеллаж с пятью полками в углу. Заменяет коробки и ящики с инструментами.
+A red tool cabinet with a socket set, a tool board with hand tools, and a trolley jack.	Красная тумба с набором торцевых головок, настенная панель с инструментами и подкатной домкрат.
+A vice and a bench grinder on the workbench.	Тиски и точильный станок на верстаке.
+A housekeeper, on hand whenever you are home. Hold Y beside her for a meal: {meal} pass and your health fills up.	Горничная всегда рядом, когда вы дома. Удерживайте Y рядом с ней, чтобы поесть и полностью восстановить здоровье. Это займёт {meal}.
+A cook, in the kitchen whenever you are home. Hold Y beside him for a meal: {meal} pass and your health fills up.	Повар на кухне, пока вы дома. Удерживайте Y рядом с ним, чтобы поесть и полностью восстановить здоровье. Это займёт {meal}.
+Hold Y beside him in the gym for a meal and a clean-up. In {meal}, your health and stamina fill up and he reports takings awaiting collection.	Удерживайте Y рядом с ним в спортзале, чтобы поесть и привести себя в порядок. За {meal} вы полностью восстановите здоровье и выносливость, а он сообщит, сколько выручки можно забрать.
+A poster above the shelf corner. No charge.	Плакат над угловым стеллажом. Бесплатно.
+Room service, brought by a housekeeper while you are in. Hold Y beside her for a meal: {meal} pass and your health fills up.	Горничная принесёт еду в номер, пока вы там. Удерживайте Y рядом с ней, чтобы поесть и полностью восстановить здоровье. Это займёт {meal}.
+A motor yacht, 28 m long, with decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	Моторная яхта длиной 28 м. По палубам можно ходить. В разделе «Мой транспорт» выберите «Вызвать», чтобы переместиться вместе с яхтой к ближайшему причалу. После покупки здесь можно нанять экипаж и выбрать мебель.
+A motor yacht, 26 m long, with a flybridge and decks you can walk on. Open My Vehicles on the phone and choose Request: it waits at the nearest berth, and you with it. Once it is yours, a crew and deck furniture can be bought from this page.	Моторная яхта длиной 26 м с верхним постом управления. По палубам можно ходить. В разделе «Мой транспорт» выберите «Вызвать», чтобы переместиться вместе с яхтой к ближайшему причалу. После покупки здесь можно нанять экипаж и выбрать мебель.
+A deckhand on the after deck, aboard whenever you are near the yacht, at sea too.	Матрос на корме. Он на борту, когда вы рядом с яхтой, даже в открытом море.
+A bartender at the lounge. He pours and does not listen. Hold Y beside him for a drink: {meal} pass and your health fills up.	Бармен в салоне. Наливает и не подслушивает. Удерживайте Y рядом с ним, чтобы выпить и полностью восстановить здоровье. Это займёт {meal}.
+A steward on the after deck, aboard whenever you are near the yacht, at sea too.	Стюард на корме. Он на борту, когда вы рядом с яхтой, даже в открытом море.
+Sunbeds for the decks.	Шезлонги для палуб.
+A dining table on the after deck.	Обеденный стол на корме.
+A low table for the lounge seats.	Журнальный столик для салона.
+Pay {0}	Заплатить {0}
+Buy {0}	Купить {0}
+Hire {0}	Нанять {0}
+Dismiss guard {0}	Уволить охранника {0}
+Time left: {0}:{1}.	Осталось: {0}:{1}.
+Takings waiting: {0}.	Выручка в сейфе — {0}.
+at its door	у двери
+at the bar inside	у стойки внутри
+not enough money	не хватает денег
+the game did not answer	игра не ответила
+the game refused the payment	игра отклонила платёж
+You can make it private from this page once you own it.	После покупки здесь можно закрыть заведение для посетителей.
+You already own {0}. Hold Y {1} to collect its takings.	{0} у вас уже есть. Удерживайте Y {1}, чтобы забрать выручку.
+{0} is now yours, at no charge. It earns {1} a day, up to {2}. Hold Y {3} to collect.	Вы получили {0} бесплатно. Доход — {1} в день. Сейф вмещает {2}. Чтобы забрать выручку, удерживайте Y {3}.
+A {0}. Earns {1} per day and pays for itself in {2} days. Takings wait for up to {3}; hold Y {4} to collect them.{5}	{0}. Доход — {1} в день. Срок окупаемости — {2} дн. Сейф рассчитан на {3}. Чтобы забрать выручку, удерживайте Y {4}.{5}
+Hold Y {0} to collect them.	Чтобы забрать выручку, удерживайте Y {0}.
+A home with its own map blip. Hold Y at its door to go in.	Дом со своей меткой на карте. Удерживайте Y у двери, чтобы войти.
+A garage with its own map blip and roller door. Vehicles you buy park in your garages.	Гараж с подъёмными воротами и собственной меткой на карте. Здесь хранится купленный транспорт.
+bar	бар
+car tuning shop	тюнинг-ателье
+car wash	автомойка
+coffee shop	кофейня
+nightclub	ночной клуб
+strip club	стрип-клуб
+1 day	1 день
+{0} days	{0} день|{0} дня|{0} дней
+Wanted level: none.	Розыск: нет.
+Wanted level: 1 star.	Розыск: 1 звезда.
+Wanted level: {0} stars.	Розыск: {0} звезда.|Розыск: {0} звезды.|Розыск: {0} звёзд.
+To your marker: {0}.	До вашей метки: {0}.
+You are on the promenade.	Вы на прогулочной палубе.
+You are on the deck 4 lobby.	Вы в холле четвёртой палубы.
+You are on the cabin corridor.	Вы в коридоре у кают.
+You are {0}.	Вы {0}.
+in the cabin corridor	в коридоре у кают
+on deck 4	на четвёртой палубе
+on the helipad	на вертолётной площадке
+on the stairs deck	на палубе у лестницы
+on the sun deck	на солнечной палубе
+Its lifts go up to the top deck.	На лифте можно подняться на верхнюю палубу.
+The captain sets course: {0}.	Капитан взял курс на {0}.
+We have arrived: {0}.	Мы прибыли в пункт назначения — {0}.
+Your {0} is here.	Ваш транспорт уже здесь — {0}.
+Your {0} is at {1}.	{0} ждёт вас в месте назначения — {1}.
+Not now: {0}.	Сейчас нельзя. Причина — {0}.
+A harbour pilot takes her in.	Лоцман заводит судно в порт.
+A harbour pilot takes her out.	Лоцман выводит судно из порта.
+Press Y to stop and go back on deck.	Нажмите Y, чтобы остановить судно и вернуться на палубу.
+The captain cannot go on this way. The ship has stopped.	Капитан не может продолжать движение по этому маршруту. Судно остановилось.
+The captain stopped the ship. Choose a destination again to sail without walking.	Капитан остановил судно. Чтобы продолжить плавание без прогулки по палубе, снова выберите пункт назначения.
+The lift did not come. Try again.	Лифт не приехал. Попробуйте ещё раз.
+The lift is unavailable.	Лифт недоступен.
+You are on the Dalton Island jetties. Your cruise ship waits where you left her.	Вы у причалов острова Далтон. Лайнер ждёт там, где вы его оставили.
+You are on the top deck of your cruise ship.	Вы на верхней палубе своего лайнера.
+You are on the top deck of your cruise ship. Hold Y here to take the helm.	Вы на верхней палубе лайнера. Удерживайте Y, чтобы встать за штурвал.
+You left your cruise ship. She waits where you left her.	Вы покинули лайнер. Он останется там, где вы его оставили.
+Hold Y   Lift to the promenade	Удерживайте Y   Лифт на прогулочную палубу
+Hold Y   Lift to the deck 4 lobby	Удерживайте Y   Лифт в холл 4-й палубы
+Hold Y   Lift to the cabin corridor	Удерживайте Y   Лифт к каютам
+Lift	Лифт
+Pets	Питомцы
+Medical cover	Медпомощь
+Predators	Хищники
+Cats	Кошки
+Dogs	Собаки
+Birds	Птицы
+Reptiles	Рептилии
+Exotics	Экзотические
+My Vehicles	Мой транспорт
+Active	Активно
+Loading	Загрузка
+Payment pending	Ожидание оплаты
+Close	Закрыть
+Edit furniture	Изменить мебель
+Confirm purchase	Подтвердить покупку
+Set waypoint	Поставить метку
+Request	Вызвать
+Request aircraft	Вызвать самолёт
+Go aboard	На борт
+Recovery address	Адрес эвакуации
+for {0}	за {0}
+at no charge	бесплатно
+Welcome back, Chairman.	С возвращением, председатель.
+Up/Down move   A / Enter select   B / R / Backspace close	↑/↓ Выбор   A / Enter Принять   B / R / Backspace Закрыть
+Your businesses paid {0} into BuckMe.	Доход от бизнеса зачислен на счёт BuckMe — {0}.
+Your businesses paid {0} into your bank account.	Доход от бизнеса зачислен на банковский счёт — {0}.
+{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.	Приобретено {0} {1}. Доход — {2} в день. Чтобы забрать выручку досрочно, удерживайте Y {3}.
+Back to collection	К коллекции
+Retrieve from storage	Забрать со склада
+Move my piece	Переместить предмет
+Preview another	Посмотреть другой
+Preview in room	Посмотреть в комнате
+Make room	Освободить место
+My furniture	Моя мебель
+Shop by department	Выбрать отдел
+Departments	Отделы
+Your home	Ваш дом
+{0} items	Товаров · {0}
+{0} owned	В наличии · {0}
+{0}  ·  {1} free slots	{0}  ·  Свободно мест · {1}
+Visit your home to preview and place items.	Дома можно посмотреть, как впишется мебель, и расставить её.
+Open Pandakea inside a home you own.	Откройте Pandakea у себя дома.
+Store furniture to free space for a new piece.	Уберите мебель на склад, чтобы освободить место.
+Pay only when you confirm placement.	Оплата при подтверждении размещения.
+Room needed   ·   {0}	Нужно мест   ·   {0}
+{0}   ·   {1} bought   ·   {2} stored	{0}   ·   Куплено {1}   ·   На складе {2}
+1 slot	1 место
+{0} slots	Мест · {0}
+Base earnings are disabled.	Базовый доход отключён.
+Base earnings of {0} a day cover the price in {1}.	Базовый доход — {0} в день. Срок окупаемости — {1}.
+The venue stays open to the public.	Заведение остаётся открытым для публики.
+A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}	{0}. {1} Обычный сейф рассчитан на {2}. Автовыплаты поступают на счёт за каждые полные игровые сутки. Чтобы забрать выручку раньше, удерживайте Y {3}.{4}
+Buy PandaMart outright? The sale is final. Press Back to cancel.	Купить всю компанию PandaMart? Вернуть деньги за покупку нельзя. Для отмены нажмите «Назад».
+Pay once. At 35% health or less on foot, fresh damage calls four armed medics. Fly home or ride armored if landing is unsafe. Dispatch resets in 90 seconds.	Разовая оплата. Если вы пешком и у вас осталось 35% здоровья или меньше, при следующем ранении прибудут четверо вооружённых медиков. Вас доставят домой на вертолёте или броневике, если посадка опасна. Повторный вызов через 90 с.

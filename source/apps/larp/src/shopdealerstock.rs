@@ -1,0 +1,88 @@
+// PandaMart dealer prices per order in game dollars. Inventory keys and labels
+// checked against SHVI build 1794606036 (weapons.tsv and script_hashes.tsv),
+// CptnTrainer and VISE (MIT, copyright 2026 letilav0, see WARDROBE-NOTICE.txt).
+// Only named WEAPONSPEC keys with matching descriptions, never kits or presets.
+// Ammo uses a separate ammo type key and quantity in rounds for a compatible gun.
+// Columns are key, category, display name, quantity and total price.
+pub(super) const STOCK: &[(u32, &str, &str, u32, u32)] = &[
+    (0xa0f6d6a7, "Pistols", "Scorpio Nipper .38", 1, 450),
+    (0x63701876, "Pistols", "Duke 1922", 1, 700),
+    (0x362c337e, "Pistols", "Girardi ES9", 1, 850),
+    (0x5875b5dc, "Pistols", "Klose K17", 1, 950),
+    (0x9fcad864, "Pistols", "Schlamm DRX", 1, 1250),
+    (0x29eb8ae0, "Pistols", "Fairview Kalinga .50", 1, 1850),
+    (0xb46f4efe, "Pistols", "Girardi ES18", 1, 2200),
+    (0x58a6daa2, "Pistols", "Klose K17 MCD", 1, 2500),
+
+    (0xb0942fb7, "Revolvers", "Hawk & Little .38", 1, 500),
+    (0x40c2bfb8, "Revolvers", "Wortham WCR1", 1, 750),
+    (0x63900e61, "Revolvers", "Duke Mustang .357", 1, 1100),
+    (0x796a1f2a, "Revolvers", "Hawk & Little Morgan", 1, 1600),
+    (0xa96d4140, "Revolvers", "Scorpio Akulus", 1, 2100),
+
+    (0x241c85a2, "SMGs", "Wortham W-10", 1, 2250),
+    (0x817f229b, "SMGs", "Zhang Wu Type 9", 1, 2600),
+    (0xedda1bf8, "SMGs", "Vom Feuer VF5C", 1, 3000),
+    (0x9b877501, "SMGs", "Vom Feuer VF5", 1, 3250),
+    (0x5ea6e528, "SMGs", "BZI Vatra", 1, 3600),
+    (0x42a2194a, "SMGs", "Schlamm DW-9", 1, 4000),
+    (0x3b209582, "SMGs", "Deever Tech DSG", 1, 4250),
+    (0x78f78bad, "SMGs", "AdB PD-90", 1, 4750),
+
+    (0xf6a49c8c, "Shotguns", "Shrewsbury Hobo", 1, 650),
+    (0x3a7f4de1, "Shotguns", "Shrewsbury Drifter", 1, 800),
+    (0xdd26fa33, "Shotguns", "Mason & Keen Shortstraw", 1, 950),
+    (0x6ee185ac, "Shotguns", "Mason & Keen Longshot", 1, 1100),
+    (0x73c0e6bd, "Shotguns", "Fortune & Son Gorse 425", 1, 1350),
+    (0xf238661c, "Shotguns", "Fortune & Son Moreland 850", 1, 1500),
+    (0x218cbd7d, "Shotguns", "Girardi Verro", 1, 2250),
+    (0x2e40179c, "Shotguns", "Girardi AZ1200", 1, 2500),
+    (0xa4c51aae, "Shotguns", "Girardi Super400", 1, 3500),
+    (0x8a47693c, "Shotguns", "Goodwin Comshot 12", 1, 4750),
+    (0x62315124, "Shotguns", "Kozlov KVGA-12", 1, 5500),
+
+    (0x5694b416, "Rifles", "Wortham W-22", 1, 900),
+    (0x77080f3e, "Rifles", "Wortham W-14", 1, 1850),
+    (0xe685e32f, "Rifles", "Hawk & Little Mediator", 1, 3000),
+    (0x5dd5e66d, "Rifles", "Kozlov KZ-59", 1, 3750),
+    (0x01b42dd9, "Rifles", "Kozlov Hind", 1, 4250),
+    (0x298d4e30, "Rifles", "Duke 556", 1, 4750),
+    (0xacbf3e81, "Rifles", "Hillinger M306", 1, 5000),
+    (0x1cdd313e, "Rifles", "Hillinger Heathen", 1, 5500),
+    (0xb371b958, "Rifles", "Vom Feuer VF-G1", 1, 6000),
+    (0xcf339c0d, "Rifles", "Hillinger M306 TMR", 1, 6750),
+    (0xd20c3144, "Rifles", "AdB FRA", 1, 7500),
+
+    (0x13a8dc79, "Snipers", "Fortune & Son Laird 350", 1, 2000),
+    (0x3db03763, "Snipers", "Shrewsbury SM-69", 1, 3500),
+    (0xc4e9d4ed, "Snipers", "Shrewsbury SMS-01", 1, 5250),
+    (0x2f824957, "Snipers", "Fairview FF-SR", 1, 8500),
+    (0xf6f083a9, "Snipers", "Fairview FF-50", 1, 15000),
+
+    (0xf2fb85f4, "Heavy", "Goodwin LMG 6", 1, 10000),
+    (0xd1882243, "Heavy", "AdB M350", 1, 12500),
+    (0x9a605b86, "Heavy", "Hillinger Boomer", 1, 16000),
+    (0x7115d13a, "Heavy", "Deever Tech GLR40", 1, 22500),
+    (0x1fef3cbd, "Heavy", "Hauners H-AT", 1, 30000),
+
+    (0x517ab3f0, "Throwables", "Molotov", 1, 75),
+    (0x82ace2d4, "Throwables", "Flash Grenade", 1, 175),
+    (0xc24e18bf, "Throwables", "Frag Grenade", 1, 350),
+    (0x25eae03c, "Throwables", "Sticky Bomb", 1, 600),
+
+    (0x25dcbacc, "Melee", "Pool Cue", 1, 30),
+    (0xf59f9d17, "Melee", "Claw Hammer", 1, 35),
+    (0x29e48687, "Melee", "Baseball Bat", 1, 45),
+    (0xdc972f17, "Melee", "Pipe Wrench", 1, 55),
+    (0xe9578d10, "Melee", "Brass Knuckles", 1, 65),
+    (0x3def9f33, "Melee", "Switchblade", 1, 85),
+    (0x6b992eee, "Melee", "Hunting Knife", 1, 100),
+    (0xed6e6008, "Melee", "Machete", 1, 125),
+
+    (0x743d4f54, "Ammo", "Pistol rounds", 24, 45),
+    (0x64356159, "Ammo", "Revolver rounds", 12, 35),
+    (0x6c7d23b8, "Ammo", "SMG rounds", 30, 70),
+    (0x90083d3b, "Ammo", "Shotgun shells", 12, 65),
+    (0x0d05319f, "Ammo", "Rifle rounds", 30, 100),
+    (0x4c98087b, "Ammo", "Sniper rounds", 10, 125),
+];

@@ -1,6 +1,5 @@
-//! Compact right-hand furniture prompts for the DLL. The host translates
-//! keyboard input to the same button samples as a pad, so show both glyphs
-//! without inspecting raw key state or changing input focus.
+//! Compact right-hand furniture prompts for the DLL. Show the Classic
+//! keyboard labels for the host's mapped input without changing input focus.
 use super::*;
 use windows_sys::Win32::Graphics::Gdi::{
     CreateSolidBrush, DT_CENTER, DT_END_ELLIPSIS, DT_NOPREFIX, DT_RIGHT, DT_SINGLELINE, DT_VCENTER,
@@ -134,13 +133,6 @@ impl Canvas {
         for (i, &(pad, key, action)) in hud.prompts.iter().enumerate() {
             let y = 131 + i as i32 * 35;
             let confirm = pad == "A";
-            let pad_color = match pad {
-                "A" => accent,
-                "B" => PINK,
-                "Y" => 0xffd776,
-                "X" => 0x87cbff,
-                _ => WHITE,
-            };
             self.text(
                 [19, y, 169, y + 34],
                 &action.to_uppercase(),
@@ -148,11 +140,8 @@ impl Canvas {
                 if confirm { accent } else { WHITE },
                 0,
             );
-            // Controller on the left, keyboard on the right.
-            self.fill([173, y + 3, 272, y + 31], 0x373742);
-            self.text([173, y + 2, 272, y + 31], pad, 16, pad_color, DT_CENTER);
-            self.fill([281, y + 3, 381, y + 31], WHITE);
-            self.text([281, y + 2, 381, y + 31], key, 16, INK, DT_CENTER);
+            self.fill([190, y + 3, 381, y + 31], WHITE);
+            self.text([190, y + 2, 381, y + 31], key, 16, INK, DT_CENTER);
         }
     }
 }

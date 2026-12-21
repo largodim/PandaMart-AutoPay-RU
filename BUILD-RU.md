@@ -1,8 +1,8 @@
-# Сборка PandaMart AutoPay RU v0.1 by DK
+# Сборка PandaMart AutoPay RU v0.2 by DK
 
 Понадобятся Windows x64, Rust через rustup, Visual Studio Build Tools с компонентами C++ для x64 (MSVC) и Windows SDK. Версия Rust 1.98.1 и целевая платформа заданы в `source/rust-toolchain.toml`. При первом запуске Cargo и rustup могут потребовать интернет для загрузки зависимостей.
 
-Для сборки с фотографиями распакуйте `PandaMart-AutoPay-RU-v0.1-by-DK.zip` и `PandaMart-AutoPay-RU-v0.1-build-assets.zip` в один короткий путь, например `C:\PM`. Рядом с папкой `source` должна появиться папка `build-assets`. Проверьте, что в `build-assets\pandakea` лежат `manifest.csv` и 662 PNG. Этот архив ресурсов совпадает с оригинальным PandaMart-v7-build-assets.zip от Leering. Откройте PowerShell в каталоге с этим документом и выполните команды.
+Для сборки с фотографиями распакуйте `PandaMart-AutoPay-RU-v0.2-by-DK.zip` и `PandaMart-AutoPay-RU-v0.2-build-assets.zip` в один короткий путь, например `C:\PM`. Рядом с папкой `source` должна появиться папка `build-assets`. Проверьте, что в `build-assets\pandakea` лежат `manifest.csv` и 662 PNG. Этот архив ресурсов совпадает с оригинальным PandaMart-v7-build-assets.zip от Leering. Откройте PowerShell в каталоге с этим документом и выполните команды.
 
 ```powershell
 Set-Location .\source
@@ -25,3 +25,4 @@ cargo test --locked -p phonemod -p larp-i18n -p phonemod-gpu --target x86_64-pc-
 ```
 
 Контрольные суммы игрового архива приведены в файле SHA256SUMS.txt внутри архива. При повторной сборке контрольная сумма DLL может измениться из-за путей сборки и метаданных компоновщика.
+

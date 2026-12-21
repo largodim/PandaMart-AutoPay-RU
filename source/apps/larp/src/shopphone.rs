@@ -25,6 +25,63 @@ use larp_hle::settings::shop::{self as menu, Detail};
 /// joaat("currency_cash").
 const CASH: u32 = 0x7c40_7083;
 
+fn uppercase_initial(text: String) -> String {
+    let mut chars = text.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().chain(chars).collect(),
+        None => text,
+    }
+}
+
+fn business_card_facts(index: usize, takings: Option<u32>) -> Vec<(String, String)> {
+    let b = &crate::business::BUSINESSES[index];
+    let daily = b.per_day();
+    let payback = if daily == 0 {
+        larp_i18n::tr("No payback")
+    } else {
+        crate::business::wait_days_text(u64::from(b.price()).div_ceil(u64::from(daily)) as i64)
+    };
+    let mut facts = vec![
+        ("Base daily income".into(), larp_i18n::money(i64::from(daily))),
+        ("Payback period".into(), payback),
+        ("Standard safe capacity".into(), crate::business::wait_days_text(crate::shopconfig::int(crate::shopconfig::K::TAKINGS_WAIT_DAYS))),
+    ];
+    let upgraded = crate::business::upgrades::per_day(index);
+    let capacity = crate::business::upgrades::cap_days(index);
+    if upgraded != daily {
+        facts.push(("Upgraded daily income".into(), larp_i18n::money(i64::from(upgraded))));
+    }
+    if capacity != crate::shopconfig::int(crate::shopconfig::K::TAKINGS_WAIT_DAYS) {
+        facts.push(("Upgraded safe capacity".into(), crate::business::wait_days_text(capacity)));
+    }
+    if let Some(amount) = takings {
+        facts.push(("Current safe balance".into(), larp_i18n::money(i64::from(amount))));
+    }
+    facts
+}
+
+#[cfg(test)]
+mod business_card_tests {
+    use super::*;
+
+    #[test]
+    fn initial_letter_handles_cyrillic() {
+        assert_eq!(uppercase_initial("доля в магазине".into()), "Доля в магазине");
+    }
+
+    #[test]
+    fn russian_card_labels_and_values() {
+        if larp_i18n::current() != larp_i18n::Lang::RuRu { return; }
+        assert_eq!(larp_i18n::tr("Services"), "Услуги");
+        let intro = larp_i18n::tr("Own a business to open the Drugs tab. BuckMe pays daily. Hold Y at a storefront to collect early, or buy PandaMart itself.");
+        assert!(intro.contains("Купите предприятие") && !intro.contains("Own a business"));
+        for (label, value) in business_card_facts(8, Some(30)) {
+            assert_ne!(larp_i18n::tr(&label), label);
+            assert!(!value.is_empty());
+        }
+    }
+}
+
 /// The groups in the order the app lists them, with their symbols
 /// (Segoe UI Symbol).
 const GROUPS: [(&str, char); 15] = [
@@ -387,30 +444,20 @@ pub(crate) fn install() {
             initial.push((e.key, crate::business::company_live(None)));
             (8, crate::business::company_terms(), "buildings")
         } else if let Some(b) = crate::business::BUSINESSES.iter().find(|b| b.key == e.key) {
-            let daily = u64::from(b.per_day());
-            let earnings = if daily == 0 {
-                larp_i18n::tr("Base earnings are disabled.")
-            } else {
-                let days = u64::from(b.price()).div_ceil(daily);
-                larp_i18n::tr_args(
-                    "Base earnings of {0} a day cover the price in {1}.",
-                    &[&larp_i18n::money(daily as i64), &crate::business::wait_days_text(days as i64)],
-                )
-            };
+            let index = crate::business::BUSINESSES.iter().position(|x| x.key == b.key).unwrap();
+            initial.push((e.key, menu::Live { facts: business_card_facts(index, None), ..Default::default() }));
             (
                 8,
-                larp_i18n::tr_args(
-                    "A {0}. {1} The standard safe holds {2} of earnings. Each full game day pays into BuckMe. Hold Y {3} to collect early.{4}",
+                uppercase_initial(larp_i18n::tr_args(
+                    "A {0}. Each full game day pays into BuckMe. Hold Y {1} to collect early.{2}",
                     &[
                         &larp_i18n::tr(b.kind),
-                        &earnings,
-                        &crate::business::wait_days_text(crate::shopconfig::int(crate::shopconfig::K::TAKINGS_WAIT_DAYS)),
                         &crate::business::collect_where_word(b),
                         &if b.partnership() { format!(" {}", larp_i18n::tr("The venue stays open to the public.")) }
                             else if b.privacy { format!(" {}", larp_i18n::tr("You can make it private from this page once you own it.")) }
                             else { String::new() },
                     ],
-                ),
+                )),
                 "buildings",
             )
         } else if e.key == crate::shopentry::BELVILLE {
@@ -1055,23 +1102,18 @@ fn live_tick(image: usize, handler: usize, now: u64) {
         |accounts| (accounts.stores, accounts.company),
     );
     live.push((menu::PANDAMART, company));
-    for (key, owned, takings) in stores {
-        if owned {
-            live.push((
-                key,
-                menu::Live {
-                    tag: Some("Owned".into()),
-                    lines: vec![larp_i18n::tr_args("Takings waiting: {0}.", &[&larp_i18n::money(i64::from(takings))])]
-                        .into_iter()
-                        .chain(crate::business::upgrades::earns_line(key))
-                        .collect(),
-                    button: Some("Owned".into()),
-                    disabled: true,
-                    price: Some("Owned".into()),
-                    ..Default::default()
-                },
-            ));
-        }
+    for (index, b) in crate::business::BUSINESSES.iter().enumerate() {
+        let status = stores.iter().find(|(key, _, _)| *key == b.key);
+        let owned = status.is_some_and(|(_, owned, _)| *owned);
+        let takings = status.and_then(|(_, owned, amount)| owned.then_some(*amount));
+        live.push((b.key, menu::Live {
+            tag: owned.then(|| "Owned".into()),
+            facts: business_card_facts(index, takings),
+            button: owned.then(|| "Owned".into()),
+            disabled: owned,
+            price: owned.then(|| "Owned".into()),
+            ..Default::default()
+        }));
     }
     if let Some(v) = view {
         let mut lines = vec![

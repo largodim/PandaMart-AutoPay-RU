@@ -28,6 +28,7 @@ use std::sync::{Mutex, OnceLock, RwLock};
 
 mod number;
 mod plural;
+mod russian;
 mod wrap;
 
 pub use number::{group, money, num};
@@ -409,7 +410,10 @@ pub fn tr(key: &str) -> String {
 fn lookup(key: &str) -> Option<String> {
     ensure();
     let state = STATE.read().unwrap_or_else(|e| e.into_inner());
-    state.as_ref().and_then(|s| s.catalog.get(key)).map(str::to_owned)
+    let state = state.as_ref()?;
+    state.catalog.get(key).map(str::to_owned).or_else(|| {
+        (state.lang == Lang::RuRu).then(|| russian::render(&state.catalog, key, 0)).flatten()
+    })
 }
 
 /// `template` with `{0}`, `{1}` … replaced by `args`, in the template's own
@@ -594,6 +598,17 @@ mod tests {
                 assert_ne!(key, value);
             }
         }
+    }
+
+    #[test]
+    fn russian_composed_descriptions_keep_names_and_translate_sentences() {
+        let ru = Catalog::load(Lang::RuRu, None);
+        let text = "A steady trade and very tidy books. A car. It parks in a free spot in one of your garages and shows in My Vehicles at once.";
+        let translated = russian::render(&ru, text, 0).unwrap();
+        assert!(translated.contains("Стабильная торговля"), "{translated}");
+        assert!(translated.contains("Автомобиль"), "{translated}");
+        assert!(translated.contains("«Мой транспорт»"), "{translated}");
+        assert_eq!(russian::render(&ru, "Bump & Grind Coffee", 0), None);
     }
 
     #[test]

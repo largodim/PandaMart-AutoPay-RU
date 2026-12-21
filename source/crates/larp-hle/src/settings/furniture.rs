@@ -348,7 +348,7 @@ pub fn hud() -> Option<EditorHud> {
 
 pub fn hint(title: String, detail: String, prompts: &'static [Prompt], valid: bool) {
     // The older text renderer uses the same bindings and wraps them itself.
-    let controls = prompts.iter().map(|(pad, _, verb)| format!("{pad}  {verb}")).collect::<Vec<_>>().join("   ");
+    let controls = prompts.iter().map(|(_, key, verb)| format!("{key}  {verb}")).collect::<Vec<_>>().join("   ");
     set_hint(Hint { title, detail, controls, prompts, valid, catalog: None });
 }
 
@@ -472,10 +472,10 @@ pub(crate) fn panel() -> Option<Panel> {
         line(&h.detail, Band::Plain, Tone::Heading);
         line(&h.controls, Band::Plain, Tone::Text);
         line("WASD move, Tab/Q turn, arrows lift or choose, mouse look", Band::Plain, Tone::Dim);
-        line("Enter (A), Backspace (B), X, F (Y), Ctrl (LS), C (RS)", Band::Plain, Tone::Dim);
+        line("Enter confirm, Backspace cancel, X, F, Ctrl, C", Band::Plain, Tone::Dim);
     } else {
         line("Edit furniture", Band::Title, Tone::Heading);
-        line("B / Backspace   Put phone away", Band::Plain, Tone::Text);
+        line("Backspace   Put phone away", Band::Plain, Tone::Text);
     }
     Some(Panel { columns: 64, rows })
 }

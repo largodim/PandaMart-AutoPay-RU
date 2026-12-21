@@ -1,0 +1,243 @@
+Hold Y   Enter {0}	Удерживайте Y   Войти в {0}
+Hold Y   Leave {0}	Удерживайте Y   Выйти из {0}
+Hold Y   Stash {0}	Удерживайте Y   Спрятать {0}
+Hold Y   Take {0}	Удерживайте Y   Забрать {0}
+Hold Y   Collect {0} from the vault	Удерживайте Y   Забрать {0} из хранилища
+Hold Y   Collect {0} from {1}	Удерживайте Y   Забрать {0} из {1}
+Hold Y   Load {0} {1} (up to {2} at a buyer)	Удерживайте Y   Загрузить {0} ед. товара ({1}). Скупщик заплатит до {2}
+Hold Y   Sell your load here for {0} ({1}; a buyer pays up to {2})	Удерживайте Y   Продать груз здесь за {0} ({1}). Скупщик заплатит до {2}
+Hold Y   Sell the {0} here for {1} (a buyer pays up to {2})	Удерживайте Y   Продать товар ({0}) здесь за {1}. Скупщик заплатит до {2}
+Hold Y   Sell your load for {0} ({1})	Удерживайте Y   Продать груз за {0} ({1})
+Hold Y   Sell {0} for {1} ({2} km from {3})	Удерживайте Y   Продать {0} за {1} ({2} км от {3})
+Hold Y   Take a Stash Bag for the {0}	Удерживайте Y   Взять сумку для товара ({0})
+Hold Y   Lift to the {0}	Удерживайте Y   Лифт на этаж «{0}»
+Hold Y   {0}	Удерживайте Y   {0}
+Entering {0}.	Вход в {0}.
+Leaving {0}.	Выход из {0}.
+{0} is already your main home.	{0} уже выбрано основным жильём.
+{0} is your main home. Your stash of {1} is there now.	{0} теперь ваше основное жильё. Туда перенесён тайник с суммой {1}.
+{0} is your main home. Stash cash there.	{0} теперь ваше основное жильё. Здесь можно прятать деньги.
+Your stash of cash is kept in your main home. Hold Y at its stash spot in {0} to put money in or take it out.	Тайник находится в основном жилье. Чтобы положить или забрать деньги, удерживайте Y у тайника в {0}.
+Home: make {0} your main home	Назначить основным жильём — {0}
+Cash stash nearby ({0} m)	Тайник рядом ({0} м)
+Not stashed: {0}.	Не удалось спрятать деньги. {0}.
+{0} stashed. Stash: {1}.	В тайник добавлено {0}. Теперь в нём {1}.
+{0} taken. Stash: {1}.	Вы забрали {0}. В тайнике осталось {1}.
+{0} taken; your accounts are full. Stash: {1}.	Вы забрали {0}. Достигнут лимит счетов. В тайнике осталось {1}.
+{0} is now yours, for {1}.	Вы приобрели {0} за {1}.
+{0} is now yours, {1}. To have it brought to you, open My Vehicles on the phone and choose Request.	Вы приобрели {0} {1}. Для доставки откройте «Мой транспорт» и выберите «Вызвать».
+{0} is now yours, {1}. Find it in My Vehicles, under Garage.	Вы приобрели {0} {1}. Откройте «Мой транспорт» → «Гараж».
+{0} is now yours, {1}. It is not in your garage: look in My Vehicles.	Вы приобрели {0} {1}. Транспорт находится вне гаража. Откройте «Мой транспорт».
+{0} is yours. Request it at Northern Airfield.	Вы приобрели {0}. Вызвать можно на аэродроме Northern Airfield.
+Your {0} was returned.	Вам вернули {0}.
+Your {0} was not returned yet. {1}	Вам ещё не вернули {0}. {1}
+It has {0} garage spots.	Мест в гараже — {0}.
+{0} not bought. {1}	Не удалось купить {0}. {1}
+{0} not bought: {1}. Nothing was taken.	Не удалось купить {0}. Причина — {1}. Деньги не списаны.
+Not enough money. You are {0} short.	Недостаточно средств. Не хватает {0}.
+{0} to collect from your businesses.	В сейфах предприятий можно забрать {0}.
+{0} paid into BuckMe.	На счёт BuckMe зачислено {0}.
+{0} paid into {1}.	Зачислено {0} на счёт {1}.
+{0} is private. Other customers stay out while you are inside.	{0} закрыто для посетителей, пока вы внутри.
+{0} is open to everyone again.	{0} снова открыто для всех.
+Open: {0} runs as usual. Private: other customers are kept out while you are inside. The dancers and bar staff stay.	В открытом режиме {0} работает как обычно. В закрытом режиме внутри остаются только танцовщицы и персонал бара.
+{0} (Owned)	{0} (в собственности)
+{0} (For sale)	{0} (продаётся)
+{0} (Locked)	{0} (недоступно)
+Step {0} m away from the helipad centre	Отойдите на {0} м от центра площадки
+Looking for a pickup spot within {0} m	Ищем место посадки в радиусе {0} м
+Looking for a landing spot within {0} m	Ищем место для приземления в радиусе {0} м
+Helicopter · {0} · {1} m	Вертолёт · {0} · {1} м
+Helicopter landing · {0} · {1} m	Вертолёт садится · {0} · {1} м
+Landing {0} m from {1}.	Приземляемся в {0} м от {1}.
+PandaMed   Exit your vehicle to board.   {0} m	PandaMed   Выйдите из машины для посадки.   {0} м
+PandaMed   Meet the armored truck outside.   {0} m	PandaMed   Выйдите к броневику.   {0} м
+Your chauffeur is waiting.   {0} m	Водитель ждёт вас.   {0} м
+Boat pickup at {0}, {1} m away.	Катер ждёт у {0}, расстояние — {1} м.
+Meet the dealer at the cab.   {0} m	Подойдите к кабине торговца.   {0} м
+Order declined. {0}	Заказ отклонён. {0}
+Purchased    {0}	Куплено    {0}
+{0} / {1}    {2} ({3})    Left/Right    A  Browse    B  Leave	{0} / {1}    {2} ({3})    ←/→    A  Каталог    B  Выйти
+{0} / {1}    {2}   {3}    A  Review    B  Back	{0} / {1}    {2}   {3}    A  Подробнее    B  Назад
+{0}    A  Buy for {1}    B  Cancel	{0}    A  Купить за {1}    B  Отмена
+{0}/{1}  {2}   Left/Right  Browse   A  Wear   B  Back	{0}/{1}  {2}   ←/→  Выбор   A  Надеть   B  Назад
+Your marker is too close. Set it at least {0} m away.	Метка слишком близко. Поставьте её минимум в {0} м от вас.
+{0} km	{0} км
+{0} times as much	в {0} раз больше
+{0} % more	на {0} % больше
+Your wanted level is withdrawn, and the police leave you alone for {0}. The fee is {1} for one star, {2} for each star more.	Розыск снимается, и полиция оставляет вас в покое на {0}. Первая звезда стоит {1}, каждая следующая — {2}.
+For {0} the police are otherwise engaged: they ignore you and you cannot become wanted. Not available while you are wanted.	Полиция не реагирует на вас в течение {0}. Пока вы в розыске, услуга недоступна.
+Traffic is kept off the road to your map marker, and the police ignore you until you arrive. The fee is {0} plus {1} a metre, at most {2}.	Дорогу до метки освободят. Полиция не тронет вас до прибытия. Цена — {0} плюс {1} за метр, максимум {2}.
+Paid {0}. Your wanted level is cleared.	Уплачено {0}. Розыск снят.
+The police will look away for {0} {1}.	Полиция оставит вас в покое на {0} {1}.
+Skipping to the arrival: {0}.	Перемещение к месту прибытия — {0}.
+The {0} is already on your cruise ship.	На лайнере уже есть {0}.
+Sail to the {0}	Плыть к {0}
+Sail to {0}	Плыть к {0}
+Sail to: {0}	Пункт назначения — {0}
+Go to {0}	Перейти к {0}
+You are on the {0}.	Вы на палубе «{0}».
+The captain will stop offshore, {0} m from your waypoint.	Капитан остановится у берега в {0} м от вашей метки.
+The captain sets course for {0}.	Капитан взял курс на {0}.
+{0} is now at {1}.	{0} теперь находится в {1}.
+{0} Shares {1}. Switch pets you own for free.	{0} Место для размещения — {1}. Купленных питомцев можно менять бесплатно.
+{0} Currently unavailable. No orders taken.	{0} Сейчас недоступно. Заказы не принимаются.
+Aircraft in hangar: {0}.	Воздушных судов в ангаре — {0}.
+Load {0} here. Buyers pay more for longer deliveries.	Здесь можно загрузить товар ({0}). Чем дальше доставка, тем больше платит скупщик.
+{0}. It parks in a free spot in one of your garages and shows in My Vehicles at once.	{0}. Займёт свободное место в гараже и сразу появится в разделе «Мой транспорт».
+This {0} is yours.	В вашей собственности — {0}.
+Garage spots: {0}.	Мест в гараже — {0}.
+Vehicles parked: {0}.	Припарковано машин — {0}.
+You own {0} of these.	У вас уже есть {0} шт.
+Owned x{0}	В собственности ×{0}
+Operations owned: {0} of {1}.	Ваши производства — {0} из {1}.
+Stock value: {0}.	Стоимость товара — {0}.
+Your load: {0}.	Ваш груз — {0}.
+Owed to you: {0}.	Вам должны {0}.
+Earned so far: {0}.	Всего заработано {0}.
+Collect {0}	Забрать {0}
+Makes {0} {1} per in-game hour while supplies last.	Производительность — {0} ед. товара ({1}) за игровой час при наличии сырья.
+{0} of {1}	{0} из {1}
+Recovery address: {0}	Адрес эвакуации — {0}
+View {0}	Посмотреть {0}
+Vehicle {0} of {1}: {2}	Транспорт {0} из {1} — {2}
+Vehicle {0} of {1}	Транспорт {0} из {1}
+Garage: {0}	Гараж — {0}
+Bay {0}: Serial {1}	Место {0}, номер {1}
+Bay {0} unmarked.	Метка места {0} снята.
+Bay {0} marked at Vice Dock.	Место {0} отмечено на карте в Vice Dock.
+Bay {0}. Get in to take the vehicle out.	Место {0}. Сядьте в машину, чтобы выехать.
+Bay {0} · {1} m	Место {0} · {1} м
+Bay {0} · {1}	Место {0} · {1}
+{0} of {1} bays used.	Занято {0} из {1} мест.
+Add 50 bays for {0}	Добавить 50 мест за {0}
+Parking lot for street vehicles. {0} in PandaMart.	Парковка для наземного транспорта. {0} в PandaMart.
+Your parking lot is full ({0} of {1}).	Парковка заполнена ({0} из {1}).
+Added 50 bays for {0}. Your parking lot has {1} bays.	За {0} добавлено 50 мест. Всего мест — {1}.
+The parking lot is now yours, for {0}. Drive in, stop and hold Y to park.	Вы купили парковку за {0}. Заезжайте, остановитесь и удерживайте Y, чтобы припарковаться.
+No charge. Your parking lot has {0} bays.	Бесплатно. Мест на парковке — {0}.
+Parked in bay {0}. Get in it to take it out.	Машина на месте {0}. Сядьте в неё, чтобы выехать.
+Guard {0}: {1}, {2}.	Охранник {0} — {1}, {2}.
+Guard {0}	Охранник {0}
+Wages: {0} a day.	Зарплата — {0} в день.
+Wage: {0} a day, at midnight.	Зарплата — {0} в день, выплата в полночь.
+Hired: {0}.	Нанято — {0}.
+Weapon: {0}.	Оружие — {0}.
+Hire a {0}	Нанять · {0}
+{0} of {1} hired	Нанято {0} из {1}
+Dismissed guard {0}, your {1}.	Уволен охранник {0} ({1}).
+Paid {0} in bodyguard wages.	Охране выплачено {0}.
+Your {0} left. You could not pay the {1} wage.	От вас ушёл сотрудник ({0}). Не хватило {1} на зарплату.
+Your {0} was killed. Hire a new one in PandaMart.	Ваш сотрудник ({0}) погиб. Нанять замену можно в PandaMart.
+Hired a {0} for {1}. {2}	Нанят сотрудник ({0}) за {1}. {2}
+On the payroll: {0} of {1}.	В штате {0} из {1}.
+{0}   Sleep until {1}   Left/Right  Change   A  Sleep   B  Back	{0}   Спать до {1}   ←/→  Время   A  Спать   B  Назад
+You slept until {0}.	Вы проспали до {0}.
+You slept {0}.	Продолжительность сна — {0}.
+You worked out for {0}. {1}	Тренировка длилась {0}. {1}
+You worked out for {0}.	Тренировка длилась {0}.
+Your stamina rose from {0} to {1}.	Выносливость выросла с {0} до {1}.
+Walk-in vault    {0}	Хранилище    {0}
+In transit    {0} in {1}	В пути    {0}, сумок — {1}
+Stock sold. Couriers are taking {0} to your vault.	Товар продан. Курьеры везут {0} в ваше хранилище.
+{0} bags	{0} сумок
+{0} bag	{0} сумка
+{0} minutes	{0} мин
+{0} minute	{0} мин
+{0} hours	{0} ч
+{0} hour	{0} ч
+{0} days	{0} дн.
+{0} day	{0} дн.
+{0} seconds	{0} с
+{0} second	{0} с
+{0} m	{0} м
+Bought for {0}. Save your game to keep it.	Покупка за {0}. Сохраните игру, чтобы оставить её.
+{0} free  ·  New piece needs {1}. Store furniture first.	Свободно {0}. Нужно {1}. Уберите мебель на склад.
+Free slots   {0}/{1}   ·   New piece uses {2}	Свободно мест   {0}/{1}   ·   Нужно {2}
+{0}  Y  My furniture  B  Back	{0}  Y  Моя мебель  B  Назад
+Space used   {0}/{1}	Занято мест   {0}/{1}
+Hire a crew for your {0}. They are aboard whenever you are near it and stay hired.	Наймите команду для {0}. Когда вы рядом с яхтой, экипаж всегда на борту. Повторно нанимать его не нужно.
+Furniture for the decks of your {0}. It is in place whenever you are near the yacht.	Мебель для палуб {0}. Она появляется на яхте, когда вы рядом.
+{0} of {1} in place	Установлено {0} из {1}
+{0} hired	{0} (в штате)
+{0} crew: {1}.	{0} — экипаж · {1}.
+{0} in place	{0} (установлено)
+{0} deck: {1}.	{0} — палуба · {1}.
+Buy the {0} first.	Сначала купите {0}.
+Your {0} already has a {1}.	На {0} уже есть {1}.
+The {0} is already on your {1}.	{0} уже на борту {1}.
+The {0} is gone.	{0} больше нет.
+{0}. You lost the {1} you carried.	{0}. Вы потеряли груз ({1}).
+Raid at {0}: {1} {2} of stock taken. The stock was full for {3} in-game hours. Buy security to stop raids.	Налёт на {0}. Похищено {1} ед. товара ({2}). Склад был полон {3} игровых ч. Наймите охрану.
+{0} is now yours, for {1}. Buy supplies next: it makes {2} while supplies last.	Вы купили {0} за {1}. Купите сырьё для производства товара ({2}).
+Bought {0} supplies for {1} for {2}. Supplies {3}/{4}.	Куплено {0} ед. сырья для {1} за {2}. Запас — {3}/{4}.
+production {0} an in-game hour	производительность — {0} за игровой час
+room for {0} {1} and {2} supplies	место для {0} ед. товара ({1}) и {2} ед. сырья
+Bought {0} for {1} for {2}: {3}.	Приобретено {0} для {1} за {2}. Эффект — {3}.
+Paying in the {0} you are owed.	Зачисляем причитающиеся вам {0}.
+The {0} you are owed was not paid in. {1}	Не удалось зачислить {0}. {1}
+{0}: owned. Supplies {1}/{2}, stock {3}/{4} ({5} at a buyer), {6} {7} an in-game hour. Upgrades: equipment {8}, staff {9}, security {10}.	{0} в собственности. Сырьё {1}/{2}, товар {3}/{4} (у скупщика {5}). Производство за час — {6} ({7}). Оборудование — {8}, персонал — {9}, охрана — {10}.
+{0} is not for sale yet. Buy a business first.	{0} пока недоступно. Сначала купите предприятие.
+Buy {0} first.	Сначала купите {0}.
+Supplies for {0} are full ({1}).	Запас сырья для {0} полон ({1}).
+You already own {0} for {1}.	Вы уже приобрели {0} для {1}.
+Paying {0} for {1}.	Оплата {0} за {1}.
+Paid in the {0} you were owed.	Выплачен долг в размере {0}.
+Paid in {0} of the {1} you were owed. {2} is still owed: your bank is full.	Зачислено {0} из {1}. Из-за лимита счёта осталось выплатить {2}.
+Your Stash Bag is back with you. Pick up the {0} from the pile.	Сумка снова у вас. Заберите товар ({0}) из кучи.
+You got a Stash Bag. Pick up the {0} from the pile.	Вы получили сумку. Заберите товар ({0}) из кучи.
+You have a Stash Bag. Pick up the {0} from the pile.	У вас есть сумка. Заберите товар ({0}) из кучи.
+Your bag is full. Nothing was loaded. Sell what you carry first.{0}	Сумка полна. Сначала продайте груз. {0}
+Your bag is full. Loaded {0} of {1}.	Сумка полна. Загружено {0} из {1}.
+Loaded {0} at {1}. {2} stay: you carry {3} at most.	Загружено {0} на объекте {1}. Осталось {2}. Вместимость сумки — {3}.
+Loaded {0} at {1}. Take them to a buyer on the map, or sell them here for less.	Загружено {0} на объекте {1}. Отвезите товар скупщику на карте или продайте здесь дешевле.
+Not sold: the game would not take the {0} out of your bag. You still carry them.	Продажа отменена. Товар ({0}) остался в сумке.
+Sold {0} for {1}. It could not be paid in now ({2}); it is owed. Select the Empire summary on your phone to pay it in.	Продано {0} за {1}. Зачисление отложено ({2}). Получите деньги через сводку «Империя» в телефоне.
+carrying {0} from {1} ({2} at the farthest buyer)	груз — {0} из {1} (до {2} у самого дальнего скупщика)
+carrying {0} (up to {1} at a buyer)	груз — {0} (до {1} у скупщика)
+{0} owed: select this again to pay it in.	Вам должны {0}. Выберите ещё раз для зачисления.
+Empire: {0} of {1} operations. Stock worth {2} at a buyer. {3}. Earned {4}, spent {5}, {6} sales.	Империя — {0} из {1} производств. Стоимость товара у скупщика — {2}. {3}. Заработано {4}, потрачено {5}, продаж — {6}.
+Selling your load for {0}.	Продаём груз за {0}.
+Selling {0} for {1}.	Продаём {0} за {1}.
+Sold {0} for {1}.	Продано {0} за {1}.
+Loading {0} at {1}.	Загрузка {0} на объекте {1}.
+{0} is for sale for {1}. Buy it in PandaMart on your phone.	Продаётся {0} за {1}. Купить можно в PandaMart на телефоне.
+{0} is for sale once you own a business.	{0} станет доступно после покупки предприятия.
+{0} has no supplies. Buy supplies on your phone.	На объекте {0} нет сырья. Купите его через телефон.
+{0} is making {1}. Supplies {2}/{3}, stock 0/{4}.	{0} производит товар ({1}). Сырьё {2}/{3}, товар 0/{4}.
+Pick up the {0} from the pile.	Заберите товар ({0}) из кучи.
+Not loaded: {0}	Не удалось загрузить товар. {0}
+Not sold: {0}	Не удалось продать товар. {0}
+Empire: {0}  supplies {1}/{2}  stock {3}/{4} ({5})	Империя · {0}  Сырьё {1}/{2}  Товар {3}/{4} ({5})
+Empire: {0}	Империя · {0}
+{0} supplies: buy {1} first	Сырьё для {0}. Сначала купите {1}
+{0} supplies: full	Запас сырья для {0} полон
+{0} supplies: fill {1} for {2}	{0} — пополнить запас на {1} ед. за {2}
+{0} operations, stock {1}, carrying {2}	Производств — {0}, товар на складе — {1}, груз — {2}
+{0} operations, stock {1}, earned {2}	Производств — {0}, товар на складе — {1}, заработано {2}
+{0} owed	к выплате {0}
+{0} from {1}	{0} из {1}
+{0} and {1}	{0} и {1}
+{0} for {1}	{0} за {1}
+{0} at {1}	{0} в {1}
+{0} a day	{0} в день
+{0} lb	{0} фунт.
+{0} owned	В собственности · {0}
+{0} in storage	На складе · {0}
+{0} slots	Мест · {0}
+Call valet: {0}	Вызвать машину · {0}
+{0} (original)	{0} (исходное)
+{0} (equipped)	{0} (надето)
+{0} (worn)	{0} (надето)
+{0} is available.	Доступно · {0}.
+{0} is unavailable.	Недоступно · {0}.
+{0} is full.	Достигнут лимит · {0}.
+{0} is here.	{0} уже здесь.
+{0} at the door	{0} у двери
+{0} (up to {1} at a buyer)	{0} (до {1} у скупщика)
+{0} supplies	Сырьё · {0}
+{0} of {1} installed	Установлено {0} из {1}
+{0} (full)	{0} (заполнено)
+{0} (free)	{0} (бесплатно)
+{0} (locked)	{0} (закрыто)
+{0} (stored)	{0} (на складе)

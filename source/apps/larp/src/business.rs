@@ -88,8 +88,16 @@ impl Business {
         crate::shopconfig::money(self.price)
     }
 
-    pub(crate) fn per_day(&self) -> u32 {
+    pub(crate) fn gross_per_day(&self) -> u32 {
         crate::shopconfig::money(self.per_day)
+    }
+
+    /// Net daily income after operating costs. The holding-company dividend
+    /// is handled separately and is not subject to these costs.
+    pub(crate) fn per_day(&self) -> u32 {
+        let gross = u64::from(self.gross_per_day());
+        let costs = crate::shopconfig::int(crate::shopconfig::K::BIZ_EXPENSE_PERCENT) as u64;
+        (gross * (100 - costs) / 100) as u32
     }
 }
 
@@ -521,6 +529,12 @@ fn takings(s: &State, i: usize, now: i64) -> u32 {
     balance(s, i, now).waiting
 }
 
+/// Keep the action prefix in the form consumed by the input handler.
+/// The HUD translates the complete line when it is displayed.
+fn collection_prompt(amount: u32, name: &str) -> String {
+    format!("Hold Y   Collect {} from {name}", larp_i18n::money(i64::from(amount)))
+}
+
 /// Allocate only the amount the bank confirmed, in catalogue order.
 fn settle(batch: &[Takings], mut credit: u32, last: &mut [i64], unpaid: &mut [u32]) {
     for (i, t) in batch.iter().enumerate() {
@@ -695,8 +709,14 @@ fn transfer(s: &mut State, i: usize, clock: i64, paid: Option<i64>) -> String {
     }
     crate::shopmap::refresh();
     let b = &BUSINESSES[i];
-    larp_i18n::tr_args("{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.",
-        &[&b.listing(), &cost, &larp_i18n::money(i64::from(b.per_day())), &collect_where_word(b)])
+    let message = larp_i18n::tr_args("{0} is now yours, {1}. It pays {2} a day into BuckMe. Hold Y {3} to collect early.",
+        &[&b.listing(), &cost, &larp_i18n::money(i64::from(b.per_day())), &collect_where_word(b)]);
+    let breakdown = larp_i18n::tr_args("Base daily revenue {0}, expenses {1}, net {2}.", &[
+        &larp_i18n::money(i64::from(b.gross_per_day())),
+        &larp_i18n::money(i64::from(b.gross_per_day() - b.per_day())),
+        &larp_i18n::money(i64::from(b.per_day())),
+    ]);
+    format!("{message} {breakdown}")
 }
 
 pub(crate) const STARTUP_FAILURE: &str =
@@ -812,7 +832,7 @@ unsafe fn spot_line(image: usize, s: &mut State, me: [u64; 2], pos: [f32; 3], pr
     s.shown = Some((i, amount, now));
     Some((
         d,
-        if amount > 0 { larp_i18n::tr_args("Hold Y   Collect {0} from {1}", &[&larp_i18n::money(i64::from(amount)), b.name]) } else { larp_i18n::tr_args("{0} has no takings yet. It earns {1} a day.", &[b.name, &larp_i18n::money(i64::from(upgrades::per_day(i)))]) },
+        if amount > 0 { collection_prompt(amount, b.name) } else { larp_i18n::tr_args("{0} has no takings yet. It earns {1} a day.", &[b.name, &larp_i18n::money(i64::from(upgrades::per_day(i)))]) },
     ))
 }
 
@@ -1240,6 +1260,13 @@ mod daily_tests {
     use super::*;
 
     #[test]
+    fn manual_collection_prompt_keeps_the_input_marker() {
+        let line = collection_prompt(671, "247 - Bayside");
+        assert!(line.starts_with("Hold Y   Collect "));
+        assert!(line.ends_with(" from 247 - Bayside"));
+    }
+
+    #[test]
     fn only_title_objectives_extend_the_long_hold_and_a_load_resets_it() {
         assert_eq!(hold_until(0, false, true, 100), 3100);
         let mission = hold_until(0, true, false, 100);
@@ -1392,13 +1419,13 @@ mod daily_tests {
     #[test]
     fn partnerships_keep_collection_outside_the_public_entrances() {
         let public = [
-            (7, 0x9bfebfda, [-366.53, 1509.74, 3.44], 300_000, 7_800),
-            (8, 0xd48c5976, [-431.42, 1628.94, 3.93], 80_000, 2_400),
-            (9, 0xda7a582f, [-377.42, 1560.55, 3.28], 200_000, 5_600),
-            (10, 0xed77b2ec, [-1311.45, 2896.51, 11.52], 180_000, 5_200),
-            (11, 0x637cec4f, [-1298.05, -400.55, 3.61], 100_000, 2_800),
-            (12, 0xd72e7e9f, [-1388.30, 2872.56, 11.40], 150_000, 4_200),
-            (13, 0x63873468, [-1305.61, 814.14, 6.62], 50_000, 1_600),
+            (7, 0x9bfebfda, [-366.53, 1509.74, 3.44], 300_000, 3_000),
+            (8, 0xd48c5976, [-431.42, 1628.94, 3.93], 80_000, 800),
+            (9, 0xda7a582f, [-377.42, 1560.55, 3.28], 200_000, 2_000),
+            (10, 0xed77b2ec, [-1311.45, 2896.51, 11.52], 180_000, 1_800),
+            (11, 0x637cec4f, [-1298.05, -400.55, 3.61], 100_000, 1_000),
+            (12, 0xd72e7e9f, [-1388.30, 2872.56, 11.40], 150_000, 1_500),
+            (13, 0x63873468, [-1305.61, 814.14, 6.62], 50_000, 500),
         ];
         for (i, key, door, price, rate) in public {
             let b = &BUSINESSES[i];

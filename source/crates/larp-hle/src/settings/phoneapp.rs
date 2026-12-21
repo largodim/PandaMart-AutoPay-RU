@@ -1466,6 +1466,9 @@ fn redraw() {
                 for (label, value) in &states {
                     rows.push(Row { value: Some(voice_word(value)), ..Row::of(RowKind::State, None, tr(label)) });
                 }
+                for (label, value) in &live.facts {
+                    rows.push(Row { value: Some(value.clone()), ..Row::of(RowKind::State, None, tr(label)) });
+                }
                 if group_name == "Homes" && d.is_some_and(|d| d.parent.is_none()) {
                     rows.push(Row { value: Some(tr("Unavailable for comment")), ..Row::of(RowKind::State, None, tr("Previous owner")) });
                 }
@@ -1537,7 +1540,35 @@ fn redraw() {
 
 // A redraw started just before an interruption can finish after it. Pair
 // the final ownership check with interrupt() under the same app lock.
-fn publish(page: Page) {
+fn pc_phone_text(text: &str, shop_key: &str) -> String {
+    let mut text = text.to_owned();
+    for (from, to) in [
+        ("Hold Y", "Hold"), ("hold Y", "hold"), ("Press Y", "Press"), ("press Y", "press"),
+        ("Удерживайте Y", "Удерживайте"), ("удерживайте Y", "удерживайте"),
+        ("Удерживай Y", "Удерживай"), ("удерживай Y", "удерживай"),
+        ("Нажмите Y", "Нажмите"), ("нажмите Y", "нажмите"),
+    ] {
+        text = text.replace(from, &format!("{to} {shop_key}"));
+    }
+    text.replace("Press A to switch", "Press Enter to switch")
+        .replace("Нажмите A, чтобы сменить", "Нажмите Enter, чтобы сменить")
+}
+
+fn publish(mut page: Page) {
+    // The phone's menu accepts the physical arrow keys directly.
+    page.tab_keys = Some(("←".into(), "→".into()));
+    // VODKA's Classic keyboard layout maps the phone's Y action to F.
+    let shop_key = "F";
+    page.home_key = Some(shop_key.to_owned());
+    for row in &mut page.rows {
+        row.label = pc_phone_text(&row.label, shop_key);
+        for text in [&mut row.detail, &mut row.value, &mut row.tag].into_iter().flatten() {
+            *text = pc_phone_text(text, shop_key);
+        }
+    }
+    for text in [&mut page.notice, &mut page.footer, &mut page.kicker].into_iter().flatten() {
+        *text = pc_phone_text(text, shop_key);
+    }
     with(|a| {
         let matches = if page.home_icon {
             !a.open && on_home()

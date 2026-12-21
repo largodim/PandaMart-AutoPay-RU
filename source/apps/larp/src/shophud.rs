@@ -687,14 +687,15 @@ unsafe fn vehicle_near(h: &mut Hud, pos: [f32; 3]) -> bool {
 /// The line as the title shows it: a notice through the catalogue, a lift
 /// prompt through the same table. The English line stays the key.
 fn shown(text: &str) -> String {
-    match text.strip_prefix("Hold Y") {
+    let translated = match text.strip_prefix("Hold Y") {
         Some(rest) => {
             let line = format!("Hold Y   {}", rest.trim());
             let tr = larp_i18n::tr(&line);
             if tr == line { text.to_owned() } else { tr }
         }
         None => larp_i18n::tr(text),
-    }
+    };
+    menu::pc_hint(&translated)
 }
 
 // Keep the dealer's directions and all counter pages visible while the

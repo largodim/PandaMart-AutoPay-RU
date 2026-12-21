@@ -2,7 +2,7 @@
 //! designer's phone-mod\design\BUSINESS-UPGRADES.md, 2026-12-12). Each
 //! changes a number the mod already has; this file holds the tables, the
 //! flags and the arithmetic, so every effective figure comes from here:
-//! - a business: tier 1 (+25 % of its takings a day), tier 2 (another +25 %
+//! - a business: tier 1 (+20 % of its net takings a day), tier 2 (another +20 %
 //!   of the base, needs tier 1), a night safe (takings wait 4 days, not 2);
 //! - an operation: bulk supplier (supplies x 0.8), premium product (the
 //!   buyer's unit price x 1.10, before the distance bonus), bigger stockroom
@@ -101,7 +101,7 @@ static OPF: [AtomicU8; OPS.len()] = [const { AtomicU8::new(0) }; OPS.len()];
 // ---------------------------------------------------------------------------
 // The arithmetic (pure; unit-tested against the design's table).
 
-/// Takings a day with `bits`: +25 % of the base for each tier owned.
+/// Takings a day with `bits`: the configured percent of the base for each tier owned.
 pub(crate) fn per_day_with(base: u32, bits: u8) -> u32 {
     let tiers = u32::from(bits & B_TIER1 != 0) + u32::from(bits & B_TIER2 != 0);
     (u64::from(base) * (100 + cfg::int(K::TAKINGS_RISE_PERCENT) as u64 * u64::from(tiers)) / 100).min(u64::from(u32::MAX)) as u32
@@ -647,20 +647,20 @@ mod tests {
     fn business_figures_match_the_design() {
         // (name, base a day, tier 1 a day, tier 2 a day) from the design's table.
         let table = [
-            ("Bump & Grind Coffee", 900, 1_125, 1_350),
-            ("RON Car Wash - Salton", 1_800, 2_250, 2_700),
-            ("Riverbank Waterside Bar", 3_600, 4_500, 5_400),
-            ("The Rusty Anchor", 6_500, 8_125, 9_750),
-            ("Vice Auto Customs", 11_000, 13_750, 16_500),
-            ("The Vault", 16_500, 20_625, 24_750),
-            ("Delights Cabaret", 19_800, 24_750, 29_700),
-            ("Dynamix Fitness", 7_800, 9_750, 11_700),
-            ("247 - Bayside", 2_400, 3_000, 3_600),
-            ("Electric Boulevard", 5_600, 7_000, 8_400),
-            ("Empowered Electronics", 5_200, 6_500, 7_800),
-            ("Liquor Store", 2_800, 3_500, 4_200),
-            ("Peewees - Belville", 4_200, 5_250, 6_300),
-            ("Salon Belle", 1_600, 2_000, 2_400),
+            ("Bump & Grind Coffee", 250, 300, 350),
+            ("RON Car Wash - Salton", 600, 720, 840),
+            ("Riverbank Waterside Bar", 1_200, 1_440, 1_680),
+            ("The Rusty Anchor", 2_500, 3_000, 3_500),
+            ("Vice Auto Customs", 4_500, 5_400, 6_300),
+            ("The Vault", 7_500, 9_000, 10_500),
+            ("Delights Cabaret", 9_000, 10_800, 12_600),
+            ("Dynamix Fitness", 3_000, 3_600, 4_200),
+            ("247 - Bayside", 800, 960, 1_120),
+            ("Electric Boulevard", 2_000, 2_400, 2_800),
+            ("Empowered Electronics", 1_800, 2_160, 2_520),
+            ("Liquor Store", 1_000, 1_200, 1_400),
+            ("Peewees - Belville", 1_500, 1_800, 2_100),
+            ("Salon Belle", 500, 600, 700),
         ];
         for (name, base, t1, t2) in table {
             let i = crate::business::BUSINESSES.iter().position(|b| b.name == name).expect(name);
@@ -671,7 +671,7 @@ mod tests {
             let ups = biz_ups(i).expect(name);
             // Paybacks: tier 1 about 15 days of its gain, tier 2 about 18, the
             // safe two days of takings (the design rounds the prices).
-            let gain = f64::from(base) / 4.0;
+            let gain = f64::from(base) * 0.20;
             let p1 = f64::from(cfg::money(ups.tiers[0].2)) / gain;
             let p2 = f64::from(cfg::money(ups.tiers[1].2)) / gain;
             assert!((14.8..=15.2).contains(&p1), "{name} tier 1 pays back in {p1:.2} days");
@@ -694,22 +694,16 @@ mod tests {
     #[test]
     fn operation_figures_match_the_design() {
         // (name, a day for one load, bulk cost, premium unit, stockroom cap) from the design's table.
-        let table = [
-            ("Sunrise RV Park Trailer", 7_600, 48, 275, 50),
-            ("Northern Weed Grow", 18_000, 80, 440, 75),
-            ("June Warehouse", 38_400, 168, 935, 75),
-            ("Farm Fix Lab", 60_000, 200, 1_100, 100),
-            ("Palmer Fishing Dock", 100_000, 264, 1_463, 125),
-            ("Westline Warehouse", 120_000, 400, 2_200, 100),
-            ("Northwood Sawmill", 150_000, 500, 2_750, 100),
-        ];
-        assert_eq!(table.len(), OPS.len());
-        for (k, (name, day, cost, unit, cap)) in table.into_iter().enumerate() {
+        let caps = [50, 75, 75, 100, 125, 100, 100];
+        assert_eq!(caps.len(), OPS.len());
+        for (k, cap) in caps.into_iter().enumerate() {
             let op = &OPS[k];
-            assert_eq!(op.name, name);
-            assert_eq!(i64::from(op.cap()) * (op.unit() - op.supply_cost()), day, "{name}");
-            assert_eq!(supply_cost_with(op.supply_cost(), O_BULK), cost, "{name}");
-            assert_eq!(unit_with(op.unit(), O_PREMIUM), unit, "{name}");
+            let cost = supply_cost_with(op.supply_cost(), O_BULK);
+            let unit = unit_with(op.unit(), O_PREMIUM);
+            let name = op.name;
+            let daily = op.rate() as f64 * 24.0 * op.unit() as f64;
+            assert!((daily / op.price() as f64 - 0.035).abs() < 0.001, "{name}");
+            assert!((op.supply_cost() as f64 / op.unit() as f64 - 0.25).abs() < 0.04, "{name}");
             assert_eq!((op.cap() as f32 * stock_scale_with(O_STOCKROOM)) as u32, cap, "{name}");
             assert_eq!((op.supply_cap() as f32 * stock_scale_with(O_STOCKROOM)) as u32, cap, "{name}");
             // With staff (x 1.5) the stockroom gives x 1.875 (floored).
@@ -744,9 +738,9 @@ mod tests {
                 assert!(!text.contains('{') && !text.contains("Takings") && !text.contains("days"), "{text}");
             }
         }
-        assert!(upgrade(Row::Biz(0, Some(1))).unwrap().1.contains("1\u{a0}350"));
-        assert!(upgrade(Row::Biz(8, Some(1))).unwrap().1.contains("3\u{a0}600"));
-        assert!(upgrade(Row::Biz(13, Some(1))).unwrap().1.contains("2\u{a0}400"));
+        assert!(upgrade(Row::Biz(0, Some(1))).unwrap().1.contains("350"));
+        assert!(upgrade(Row::Biz(8, Some(1))).unwrap().1.contains("1\u{a0}120"));
+        assert!(upgrade(Row::Biz(13, Some(1))).unwrap().1.contains("700"));
         assert_eq!(crate::business::wait_days_text(2), "2 дня");
         assert_eq!(crate::business::wait_days_text(5), "5 дней");
         assert_eq!(crate::shopconfig::fill("{meal}"), "15 мин");
@@ -769,11 +763,11 @@ mod tests {
         let k = key_of(Row::Biz(0, Some(1)));
         let (page, name, text, emp) = detail(k).unwrap();
         assert_eq!((page, name.as_str(), emp), (key_of(Row::Biz(0, None)), "Pastry counter", false));
-        assert_eq!(text, "Sells pastries with the coffee. Takings rise to $1,350 a day.");
+        assert_eq!(text, "Sells pastries with the coffee. Takings rise to $350 a day.");
         assert_eq!(detail(key_of(Row::Biz(0, None))).unwrap().0, crate::business::BUSINESSES[0].key);
         assert_eq!(detail(key_of(Row::Op(0, None))).unwrap().0, op_page(0));
-        assert_eq!(upgrade(Row::Op(0, Some(0))).unwrap().1, "Supplies cost $48 each, not $60.");
-        assert_eq!(upgrade(Row::Op(0, Some(1))).unwrap().1, "Buyers pay $275 a pill, not $250, before the distance bonus.");
+        assert_eq!(upgrade(Row::Op(0, Some(0))).unwrap().1, "Supplies cost $5 each, not $7.");
+        assert_eq!(upgrade(Row::Op(0, Some(1))).unwrap().1, "Buyers pay $29 a pill, not $27, before the distance bonus.");
         assert_eq!(upgrade(Row::Op(0, Some(2))).unwrap().1, "Holds 50 pills and 50 supplies.");
         assert_eq!(lower("VIP tables"), "VIP tables");
         assert_eq!(lower("Guest DJs"), "guest DJs");

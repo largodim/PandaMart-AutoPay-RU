@@ -228,6 +228,8 @@ pub struct Live {
     pub tag: Option<String>,
     /// Lines on the row's page.
     pub lines: Vec<String>,
+    /// Label and formatted value shown in aligned rows on the page.
+    pub facts: Vec<(String, String)>,
     /// Bars on the row's page: label, value, most, the text on the right.
     pub bars: Vec<(String, u32, u32, String)>,
     /// The page's button in place of "Buy for <price>".
@@ -344,6 +346,22 @@ static DOOR_PRESSED: AtomicBool = AtomicBool::new(false);
 
 pub fn door() -> Option<String> {
     DOOR.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
+/// Change only the displayed hint. Input handling still uses the mapped Y action.
+pub fn pc_hint(text: &str) -> String {
+    text.replace("Удерживайте Y", "Удерживайте F")
+        .replace("удерживайте Y", "удерживайте F")
+        .replace("Hold Y", "Hold F")
+        .replace("hold Y", "hold F")
+}
+
+#[test]
+fn classic_hint_changes_only_the_displayed_key() {
+    assert_eq!(pc_hint("Удерживайте Y   Забрать $671 из 247 - Bayside"),
+        "Удерживайте F   Забрать $671 из 247 - Bayside");
+    assert_eq!(pc_hint("Hold Y   Collect $671 from 247 - Bayside"),
+        "Hold F   Collect $671 from 247 - Bayside");
 }
 
 /// Whether the line showing asks for a held Y: then the title gets no Y at

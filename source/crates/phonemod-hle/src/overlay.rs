@@ -127,8 +127,8 @@ fn editor_panel(hud: &EditorHud) -> Panel {
         row(Band::Title, Tone::Heading, hud.title.clone()),
         row(Band::Plain, if hud.valid { Tone::Value } else { Tone::Later }, hud.detail.clone()),
     ];
-    for &(pad, key, action) in hud.prompts {
-        rows.push(row(Band::Plain, Tone::Text, format!("{pad} / {key}   {action}")));
+    for &(_, key, action) in hud.prompts {
+        rows.push(row(Band::Plain, Tone::Text, format!("{key}   {action}")));
     }
     let width = rows.iter().map(|r| r.spans[0].text.chars().count()).max().unwrap_or(0);
     Panel { columns: width.clamp(24, 72) as u16, rows }

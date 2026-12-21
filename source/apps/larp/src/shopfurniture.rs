@@ -1439,9 +1439,9 @@ impl Session {
                 }
             });
             let action = match scene.reuse(self.kind, pos) {
-                Some(i) if scene.placements[i].stored => "A  Retrieve free    X  Preview new",
-                Some(_) => "A  Move owned    X  Preview new",
-                None => "A  Preview",
+                Some(i) if scene.placements[i].stored => "Enter  Retrieve free    X  Preview new",
+                Some(_) => "Enter  Move owned    X  Preview new",
+                None => "Enter  Preview",
             };
             return input::catalog(
                 format!(
@@ -1452,7 +1452,7 @@ impl Session {
                 rows,
                 (self.kind - first) as usize,
                 detail,
-                format!("{action}  Y  My furniture  B  Back"),
+                format!("{action}  F  My furniture  Backspace  Back"),
             );
         }
         let Some(i) = scene.find(self.selected) else {

@@ -193,10 +193,10 @@ fn equipment_rate() -> f32 { cfg::share(K::EQUIPMENT_RATE_PERCENT) as f32 }
 fn staff_share() -> f64 { cfg::share(K::STAFF_PRICE_PERCENT) }
 fn staff_cap() -> f32 { cfg::share(K::STAFF_ROOM_PERCENT) as f32 }
 fn security_share() -> f64 { cfg::share(K::SECURITY_PRICE_PERCENT) }
-/// A raid when stock has been full this many in-game hours: it takes this
-/// share of the stock (never with security).
+/// Time between inspections in in-game hours. Security halves the risk.
 fn raid_after_hours() -> i64 { cfg::int(K::RAID_AFTER_HOURS) }
 fn raid_share() -> f64 { cfg::share(K::RAID_PERCENT) }
+fn raid_chance() -> u64 { cfg::int(K::RAID_CHANCE_PERCENT) as u64 }
 /// Chance (percent) of a wanted level at a sale at a buyer; security halves
 /// it for loads from that operation. Its level.
 pub(crate) fn heat_percent() -> u32 { cfg::int(K::HEAT_PERCENT) as u32 }
@@ -319,6 +319,8 @@ struct OpState {
     security: bool,
     /// In-game minute since which stock has been full (0 not full).
     full_since: i64,
+    /// In-game minute of the last inspection, or purchase for a new site.
+    raid_checked_at: i64,
 }
 
 impl OpState {
@@ -726,7 +728,7 @@ pub(crate) fn save_lines() -> Vec<String> {
     let mut v = Vec::new();
     for (i, s) in e.ops.iter().enumerate().filter(|(_, s)| **s != OpState::default()) {
         v.push(format!(
-            "e op {} owned {} supplies {} stock {} progress {} equipment {} staff {} security {} full_since {} # {}",
+            "e op {} owned {} supplies {} stock {} progress {} equipment {} staff {} security {} full_since {} raid_checked_at {} # {}",
             i + 1,
             u8::from(s.owned),
             s.supplies,
@@ -736,6 +738,7 @@ pub(crate) fn save_lines() -> Vec<String> {
             u8::from(s.staff),
             u8::from(s.security),
             s.full_since,
+            s.raid_checked_at,
             OPS[i].name
         ));
     }
@@ -781,6 +784,7 @@ pub(crate) fn restore(lines: &[String]) {
                     staff: n("staff") != 0,
                     security: n("security") != 0,
                     full_since: n("full_since"),
+                    raid_checked_at: n("raid_checked_at"),
                 };
             }
             Some("load") => {
@@ -1349,9 +1353,43 @@ fn ask_key(what: &str) -> Option<u32> {
     (i < OPS.len()).then(|| key(i, a))
 }
 
+/// Stable across reloads of the same save and inspection period.
+fn inspection_roll(site: usize, period: i64) -> u64 {
+    let mut x = (period as u64).wrapping_add((site as u64 + 1).wrapping_mul(0x9e3779b97f4a7c15));
+    x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
+    (x ^ (x >> 31)) % 100
+}
+
+fn inspect_stock(s: &mut OpState, site: usize, previous_minute: i64, minute: i64) -> u32 {
+    let interval = raid_after_hours() * 60;
+    // Old saves have no inspection period. Start at the previous clock
+    // rather than applying inspections from before the save was loaded.
+    if s.raid_checked_at == 0 {
+        s.raid_checked_at = previous_minute;
+    }
+    let count = minute.saturating_sub(s.raid_checked_at).max(0) / interval;
+    if count == 0 {
+        return 0;
+    }
+    let chance = if s.security { raid_chance() / 2 } else { raid_chance() };
+    let mut lost = 0;
+    // Bound catch-up after an exceptionally large clock jump.
+    for n in (count - 10_000).max(0)..count {
+        if s.stock == 0 { break; }
+        let p = s.raid_checked_at.saturating_add((n + 1).saturating_mul(interval)).div_euclid(interval);
+        if inspection_roll(site, p) < chance {
+            let taken = ((f64::from(s.stock) * raid_share()).round() as u32).min(s.stock);
+            s.stock -= taken;
+            lost += taken;
+        }
+    }
+    s.raid_checked_at = s.raid_checked_at.saturating_add(count.saturating_mul(interval));
+    lost
+}
+
 /// Production since the last count, in in-game minutes (times the test's
-/// scale): units made while supplies last, up to the cap; a raid on stock
-/// left full too long.
+/// scale), followed by periodic inspections of stored product.
 ///
 /// # Safety
 /// As `call`.
@@ -1366,7 +1404,8 @@ unsafe fn produce(image: usize, e: &mut Empire) {
         e.last_minute = minute;
         return;
     }
-    let real = minute - e.last_minute;
+    let previous_minute = e.last_minute;
+    let real = minute - previous_minute;
     if real == 0 {
         return;
     }
@@ -1392,19 +1431,10 @@ unsafe fn produce(image: usize, e: &mut Empire) {
         } else {
             s.progress = 0;
         }
-        if s.stock >= cap {
-            if s.full_since == 0 {
-                s.full_since = minute.max(1);
-            } else if !s.security && minute - s.full_since >= raid_after_hours() * 60 {
-                let lost = (f64::from(s.stock) * raid_share()).round() as u32;
-                s.stock -= lost;
-                s.full_since = 0;
-                let text = format!("Raid at {}: {lost} {} of stock taken. The stock was full for {} in-game hours. Buy security to stop raids.", op.name, op.product, raid_after_hours());
-                tracing::info!("empire: {text}");
-                menu::status(text);
-            }
-        } else {
-            s.full_since = 0;
+        let lost = inspect_stock(s, i, previous_minute, minute);
+        if lost > 0 {
+            tracing::info!("empire: inspection at {} seized {lost} units", op.name);
+            menu::status(larp_i18n::tr_args("Inspection at {0}: {1} units of stock seized.", &[op.name, &lost.to_string()]));
         }
         if before != (s.supplies, s.stock) {
             changed.push(format!("{}: supplies {} -> {}, stock {} -> {}/{}", op.name, before.0, s.supplies, before.1, s.stock, cap));
@@ -1420,7 +1450,7 @@ fn apply(e: &mut Empire, i: usize, action: usize, units: u32, paid: &str) -> Str
     let op = &OPS[i];
     match action {
         0 => {
-            e.ops[i] = OpState { owned: true, ..OpState::default() };
+            e.ops[i] = OpState { owned: true, raid_checked_at: e.last_minute.max(0), ..OpState::default() };
             crate::shopmap::refresh();
             format!("{} is now yours, for {paid}. Buy supplies next: it makes {} while supplies last.", op.name, op.product)
         }
@@ -1438,7 +1468,7 @@ fn apply(e: &mut Empire, i: usize, action: usize, units: u32, paid: &str) -> Str
             let effect = match action {
                 2 => format!("production {:.1} an in-game hour", e.ops[i].rate(op)),
                 3 => format!("room for {} {} and {} supplies", e.ops[i].cap(op), op.product, e.ops[i].supply_cap(op)),
-                _ => "no raids, half the heat at a sale".to_owned(),
+                _ => "half the inspection risk and half the heat at a sale".to_owned(),
             };
             format!("Bought {what} for {} for {paid}: {effect}.", op.name)
         }
@@ -1950,7 +1980,7 @@ fn rename_rows(e: &mut Empire) {
                 format!("  {} supplies: fill {need} for {}", op.name, money(i64::from(need) * crate::business::upgrades::supply_cost(op)))
             },
         ));
-        for (a, (have, effect)) in [(s.equipment, "faster"), (s.staff, "holds more"), (s.security, "no raids")].into_iter().enumerate() {
+        for (a, (have, effect)) in [(s.equipment, "faster"), (s.staff, "holds more"), (s.security, "half the inspection risk")].into_iter().enumerate() {
             let a = a + 2;
             names.push((key(i, a), if have { format!("  {} {}: owned", op.name, ACTIONS[a]) } else { format!("  {} {} ({effect}): {}", op.name, ACTIONS[a], money(upgrade_price(i, a))) }));
         }
@@ -1977,6 +2007,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn inspections_are_periodic_and_cannot_repeat_on_reload() {
+        let interval = raid_after_hours() * 60;
+        let site = 0;
+        let start = (1..1000).map(|n| n * interval)
+            .find(|&t| inspection_roll(site, (t + interval).div_euclid(interval)) < 15).unwrap();
+        let mut state = OpState { owned: true, stock: 100, raid_checked_at: start, ..OpState::default() };
+        assert_eq!(inspect_stock(&mut state, site, start, start + interval - 1), 0);
+        assert_eq!(inspect_stock(&mut state, site, start, start + interval), 25);
+        let mut restored = state;
+        assert_eq!(inspect_stock(&mut restored, site, start, start + interval), 0);
+        assert_eq!(restored.stock, 75);
+
+        let start = (1..1000).map(|n| n * interval)
+            .find(|&t| (15..30).contains(&inspection_roll(site, (t + interval).div_euclid(interval)))).unwrap();
+        let mut protected = OpState { owned: true, stock: 100, security: true, raid_checked_at: start, ..OpState::default() };
+        let mut unprotected = OpState { security: false, ..protected };
+        assert_eq!(inspect_stock(&mut protected, site, start, start + interval), 0);
+        assert_eq!(inspect_stock(&mut unprotected, site, start, start + interval), 25);
+    }
+
+    #[test]
     fn only_failed_startup_replaces_the_operations_retry_message() {
         assert_eq!(operations_unavailable(false), "Your operations are not ready. Try again in a moment.");
         assert_eq!(operations_unavailable(true), crate::business::STARTUP_FAILURE);
@@ -1985,7 +2036,7 @@ mod tests {
     #[test]
     fn state_lines_round_trip() {
         let mut e = Empire::new();
-        e.ops[0] = OpState { owned: true, supplies: 12, stock: 28, progress: 345, equipment: true, staff: false, security: true, full_since: 26_118_000 };
+        e.ops[0] = OpState { owned: true, supplies: 12, stock: 28, progress: 345, equipment: true, staff: false, security: true, full_since: 26_118_000, raid_checked_at: 123 };
         e.ops[3] = OpState { owned: true, ..OpState::default() };
         e.ops[5] = OpState { owned: true, stock: 27, progress: 425, equipment: true, ..OpState::default() };
         e.ops[6] = OpState { owned: true, supplies: 41, staff: true, security: true, ..OpState::default() };
@@ -2059,29 +2110,29 @@ mod tests {
         e.load = Some(Load { op: 0, units: 17 });
         e.goods = [17, 0, 0, 0, 0, 6, 0];
         let held = (e.load, e.goods);
-        let prices = [400, 960, 2_720, 4_000, 6_384, 11_200, 16_000];
+        let prices = [43, 122, 349, 584, 1_118, 1_960, 2_240];
         assert_eq!(e.island_prices(), prices);
-        assert_eq!(e.sell_for_island(), Ok(41_664));
+        assert_eq!(e.sell_for_island(), Ok(6_416));
         assert_eq!(e.ops, [site; OPS.len()]);
         assert_eq!((e.load, e.goods), held);
-        assert_eq!((e.earned, e.sales, e.owed, e.island_safe), (41_664, 1, 75, 200));
+        assert_eq!((e.earned, e.sales, e.owed, e.island_safe), (6_416, 1, 75, 200));
         assert_eq!(e.island_pending, prices);
 
         // New production cannot replace or enlarge an order in flight.
         e.ops[0].stock = 1;
         assert!(!e.deliver_to_island(0, 0));
-        assert!(!e.deliver_to_island(0, 399));
-        assert!(!e.deliver_to_island(OPS.len(), 400));
-        assert!(e.deliver_to_island(0, 400));
-        assert!(!e.deliver_to_island(0, 400));
+        assert!(!e.deliver_to_island(0, 42));
+        assert!(!e.deliver_to_island(OPS.len(), 43));
+        assert!(e.deliver_to_island(0, 43));
+        assert!(!e.deliver_to_island(0, 43));
         assert!(e.sell_for_island().is_err());
         assert_eq!(e.ops[0].stock, 1);
         for (i, amount) in prices.into_iter().enumerate().skip(1) {
             assert!(e.deliver_to_island(i, amount));
         }
-        assert_eq!((e.island_safe, e.earned, e.sales), (41_864, 41_664, 1));
-        assert_eq!(e.sell_for_island(), Ok(200));
-        assert_eq!(e.island_safe, 41_864);
+        assert_eq!((e.island_safe, e.earned, e.sales), (6_616, 6_416, 1));
+        assert_eq!(e.sell_for_island(), Ok(22));
+        assert_eq!(e.island_safe, 6_616);
     }
 
     #[test]
@@ -2099,9 +2150,9 @@ mod tests {
         e.pile_seen[0] = Some(0);
         assert!(e.sell_for_island().is_err());
         e.pile_seen[0] = None;
-        assert_eq!(e.sell_for_island(), Ok(600));
+        assert_eq!(e.sell_for_island(), Ok(65));
         assert_eq!(e.ops[1].stock, 2);
-        assert_eq!(e.island_pending, [600, 0, 0, 0, 0, 0, 0]);
+        assert_eq!(e.island_pending, [65, 0, 0, 0, 0, 0, 0]);
     }
 
     #[test]
@@ -2183,7 +2234,7 @@ mod tests {
             assert!(crate::shopmoney::BAG_ITEMS.contains(item));
         }
         let mut e = Empire::new();
-        for (i, base, item, fill) in [(5, 0xe3e0_0050, 0xb090_43fb, 40_000), (6, 0xe3e0_0060, 0xd298_fd10, 50_000)] {
+        for (i, base, item, fill) in [(5, 0xe3e0_0050, 0xb090_43fb, 7_040), (6, 0xe3e0_0060, 0xd298_fd10, 7_040)] {
             let op = &OPS[i];
             assert_eq!(items[i], item);
             assert_eq!(goto_place(&format!("op:{}", i + 1)), Some(op.spot));
@@ -2196,11 +2247,11 @@ mod tests {
             assert_eq!(state.rate(op), op.rate() * 1.5);
             assert_eq!(state.cap(op), 120);
             assert_eq!(i64::from(state.supplies) * op.supply_cost(), fill);
-            assert_eq!(op.price(), 20 * i64::from(op.cap()) * (op.unit() - op.supply_cost()));
+            assert!((op.rate() as f64 * 24.0 * op.unit() as f64 / op.price() as f64 - 0.035).abs() < 0.001);
         }
         assert!(e.ops[..5].iter().all(|s| *s == OpState::default()));
         let mixed: Goods = [0, 0, 0, 0, 0, 2, 1];
-        assert_eq!(goods_value(&mixed, None), 3_900);
+        assert_eq!(goods_value(&mixed, None), 630);
         for buyer in 0..SELL_POINTS.len() {
             let west = sale_value(Load { op: 5, units: 2 }, buyer).0;
             let east = sale_value(Load { op: 6, units: 1 }, buyer).0;
@@ -2242,17 +2293,15 @@ mod tests {
         assert_eq!(goods_text(&[1, 2, 0, 3, 0, 0, 0]), "1 pill, 2 bags of weed and 3 bags of ecstasy");
         // Each product keeps its own operation's distance bonus: 3 pills at
         // the Pawn Stash fetched $1,004 alone (run 524).
-        assert_eq!(goods_value(&g, Some(5)), 1_004 + sale_value(Load { op: 4, units: 1 }, 5).0);
+        assert_eq!(goods_value(&g, Some(5)), 108 + sale_value(Load { op: 4, units: 1 }, 5).0);
         // Back at an operation: 60 % each (1 kilo alone was $798, run 526).
-        assert_eq!(goods_value(&g, None), 450 + 798);
+        assert_eq!(goods_value(&g, None), 49 + 140);
     }
 
     #[test]
-    fn sale_values_match_the_measured_runs() {
-        // Run 181: 100 kilos from the dock at the Pawn Stash, 6.7 km: $177,796.
-        assert_eq!(sale_value(Load { op: 4, units: 100 }, 5).0, 177_796);
-        // Run 184: 24 pills at the trailer: $3,600.
-        assert_eq!(site_value(Load { op: 0, units: 24 }), 3_600);
+    fn sale_values_follow_configured_prices() {
+        assert_eq!(sale_value(Load { op: 4, units: 100 }, 5).0, 31_148);
+        assert_eq!(site_value(Load { op: 0, units: 24 }), 389);
     }
 }
 

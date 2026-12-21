@@ -111,6 +111,8 @@ pub struct Page {
     pub ring_off: Option<u8>,
     /// No "Y" mark on the icon (the d-pad reaches it).
     pub no_badge: bool,
+    /// Keyboard key shown on the app icon when supplied by the host.
+    pub home_key: Option<String>,
     /// The ring around the chosen icon is the title's own (the shop is a
     /// real app in its grid): only the label is ours.
     pub game_ring: bool,
@@ -123,6 +125,8 @@ pub struct Page {
     /// LB and RB at the row's ends say which buttons change it.
     pub tabs: Vec<String>,
     pub tab: usize,
+    /// Keys used to change tabs on the host.
+    pub tab_keys: Option<(String, String)>,
     /// The small green line above the title ("Listing 3 of 9 · Homes").
     pub kicker: Option<String>,
     /// What the back mark goes back to, beside it ("Homes"); none: the mark alone.
@@ -679,7 +683,7 @@ impl Canvas {
             if !page.no_badge {
                 let (bx, by, br) = (cx + BADGE_AT.0 * s, cy + BADGE_AT.1 * s, BADGE_AT.2 * s);
                 self.circle(bx, by, br, 0xf2c230);
-                self.text(bx as i32, (by - 10.0 * s) as i32, 13.0, 700, "Segoe UI Semibold", 0x1a1a1a, "Y", (2.0 * br) as i32, 1);
+                self.text(bx as i32, (by - 10.0 * s) as i32, 13.0, 700, "Segoe UI Semibold", 0x1a1a1a, page.home_key.as_deref().unwrap_or("Y"), (2.0 * br) as i32, 1);
             }
             return;
         }
@@ -730,8 +734,9 @@ impl Canvas {
             let top = y - self.px(4.0);
             // (Run 765: at 11 units with 26 for each hint "Businesses" was cut.)
             let hint = self.px(14.0);
-            self.text(self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, "LB", hint, 0);
-            self.text(w - self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, "RB", hint, 2);
+            let (left, right) = page.tab_keys.as_ref().map_or(("LB", "RB"), |(l, r)| (l.as_str(), r.as_str()));
+            self.text(self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, left, hint, 0);
+            self.text(w - self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, right, hint, 2);
             let (x0, x1) = (self.px(18.0), w - self.px(18.0));
             // The largest type at which all the names fit with a gap between
             // them; each name's cell as wide as the name, the room left shared.
@@ -747,17 +752,20 @@ impl Canvas {
                 }
                 size -= 0.5;
             }
-            let spare = ((x1 - x0) - widths.iter().sum::<i32>()).max(0) / page.tabs.len() as i32;
+            let gaps = page.tabs.len().saturating_sub(1) as i32;
+            let spare = ((x1 - x0) - widths.iter().sum::<i32>() - gap * gaps).max(0);
+            let extra = spare / page.tabs.len() as i32;
+            let remainder = spare % page.tabs.len() as i32;
             let mut x = x0;
             for (i, name) in page.tabs.iter().enumerate() {
-                let cell = widths[i] + spare;
+                let cell = widths[i] + extra + i32::from((i as i32) < remainder);
                 let cx = x + cell / 2;
                 let chosen = i == page.tab;
-                self.text(cx, top + self.px(14.0 - size * 0.55), size, 400, SANS, if chosen { TEXT } else { DIM }, name, cell + gap, 1);
+                self.text(cx, top + self.px(14.0 - size * 0.55), size, 400, SANS, if chosen { TEXT } else { DIM }, name, cell, 1);
                 if chosen {
                     self.round_rect(cx - widths[i] / 2, top + row_h - self.px(2.5), cx + widths[i] / 2, top + row_h, 0.0, ACCENT);
                 }
-                x += cell;
+                x += cell + gap;
             }
             self.hairline(0, w, top + row_h);
             y = top + row_h + self.px(4.0);
@@ -797,13 +805,18 @@ impl Canvas {
                 if inside.is_some() && Some(c) == last_button {
                     off = content - room;
                 }
-                // A list starts at a whole row (no cut photo under the title,
-                // run 1092); a text may start part way.
+                // Keep the first visible text line on a line boundary.
                 let mut at = lead;
                 for (i, rh) in heights.iter().enumerate() {
                     if off > at && off < at + rh {
                         if page.rows[i].kind == RowKind::Item {
                             off = (at + rh).min(row_top);
+                        } else if page.rows[i].kind == RowKind::Note {
+                            let first = at + self.px(8.0);
+                            let step = self.px(21.0).max(1);
+                            off = if off <= first { at } else {
+                                (first + (off - first + step - 1) / step * step).min(row_top)
+                            };
                         }
                         break;
                     }
@@ -845,14 +858,30 @@ impl Canvas {
         }
         // The fades: above when scrolled, below when more follows.
         let fade = self.px(20.0).max(1);
-        if off > 0 {
+        let first_visible_is_note = {
+            let mut at = lead;
+            page.rows.iter().zip(&heights).any(|(row, &height)| {
+                let contains = row.kind == RowKind::Note && off >= at && off < at + height;
+                at += height;
+                contains
+            })
+        };
+        if off > 0 && !first_visible_is_note {
             for k in 0..fade {
                 for x in 0..w {
                     self.blend(x, top + k, BACKGROUND, 1.0 - k as f32 / fade as f32);
                 }
             }
         }
-        if top - off + content > bottom {
+        let last_visible_is_note = {
+            let mut at = lead;
+            page.rows.iter().zip(&heights).any(|(row, &height)| {
+                let contains = row.kind == RowKind::Note && off + room > at && off + room < at + height;
+                at += height;
+                contains
+            })
+        };
+        if top - off + content > bottom && !last_visible_is_note {
             for k in 0..fade {
                 for x in 0..w {
                     self.blend(x, bottom - 1 - k, BACKGROUND, 1.0 - k as f32 / fade as f32);
@@ -917,7 +946,12 @@ impl Canvas {
             RowKind::Button => self.px(50.0),
             RowKind::Bar => self.px(44.0),
             RowKind::State => self.px(32.0),
-            RowKind::Item if self.indent || row.thumb.is_some() || row.detail.is_some() => self.px(56.0),
+            RowKind::Item if row.detail.is_some() => {
+                let inset = if self.indent || row.thumb.is_some() { self.px(54.0) } else { 0 };
+                let lines = self.wrap_px(row.detail.as_deref().unwrap_or(""), width - inset, SANS, 12.5).len().clamp(1, 2);
+                self.px(if lines == 1 { 56.0 } else { 72.0 })
+            }
+            RowKind::Item if self.indent || row.thumb.is_some() => self.px(56.0),
             RowKind::Item => self.px(44.0),
         }
     }
@@ -1028,13 +1062,13 @@ impl Canvas {
         }
         let mut tx = x0;
         if let Some(path) = &row.thumb {
-            let side = (y1 - y0) - 2 * self.px(7.0);
+            let side = (y1 - y0 - 2 * self.px(7.0)).min(self.px(42.0));
             let ty = y0 + self.px(7.0);
             self.round_rect(tx, ty, tx + side, ty + side, 0.0, BADGE);
             self.picture(path, tx, ty, tx + side, ty + side, 0.0);
             tx += side + self.px(12.0);
         } else if self.indent {
-            tx += (y1 - y0) - 2 * self.px(7.0) + self.px(12.0);
+            tx += (y1 - y0 - 2 * self.px(7.0)).min(self.px(42.0)) + self.px(12.0);
         }
         let name_rgb = if row.disabled { DIM } else if chosen { TEXT } else { 0xd2d6dc };
         let two = row.detail.is_some();
@@ -1059,7 +1093,10 @@ impl Canvas {
         self.text(tx, ty, 16.5, 400, SERIF, name_rgb, &row.label, label_max, 0);
         self.shrink = 0.78;
         if let Some(detail) = &row.detail {
-            self.text(tx, y0 + self.px(33.0), 12.5, 400, SANS, if chosen { SOFT } else { DIM }, detail, (x1 - tx).max(self.px(40.0)), 0);
+            let width = (x1 - tx).max(self.px(40.0));
+            for (i, line) in self.wrap_px(detail, width, SANS, 12.5).iter().take(2).enumerate() {
+                self.text(tx, y0 + self.px(33.0 + 16.0 * i as f32), 12.5, 400, SANS, if chosen { SOFT } else { DIM }, line, width, 0);
+            }
         }
     }
 
@@ -1076,6 +1113,27 @@ impl Canvas {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn russian_phone_preview() {
+        let Some(out) = std::env::var_os("LARP_PHONE_PAGE_OUT") else { return };
+        let page = Page {
+            title: "247 - Bayside".into(),
+            back: true,
+            back_to: Some("Бизнес".into()),
+            kicker: Some("Позиция 1 из 15 · Бизнес".into()),
+            money: Some("$22 975".into()),
+            footer: Some("PandaMart для частных клиентов. Конфиденциальность входит в стоимость.".into()),
+            rows: vec![
+                Row { detail: Some("Доля в продуктовом магазине. Базовый доход — $1 120 в день. Срок окупаемости — 72 дня. Обычный сейф рассчитан на 2 дня. Автовыплаты поступают на счёт за каждые полные игровые сутки. Чтобы забрать выручку раньше, удерживайте F у метки на тротуаре. Заведение остаётся открытым для публики.".into()), ..Row::of(RowKind::Note, None, "") },
+                Row { value: Some("В собственности".into()), ..Row::of(RowKind::State, None, "Статус") },
+                Row::of(RowKind::Button, None, "Улучшения"),
+            ],
+            chosen: Some(2),
+            ..Page::default()
+        };
+        write_png(&std::path::PathBuf::from(out).join("russian-phone.png"), 512, 1024, &draw(&page, 512, 1024));
+    }
 
     /// Writes RGBA pixels as an RGB PNG (for looking at a page by eye).
     fn write_png(path: &std::path::Path, w: u32, h: u32, px: &[[u8; 4]]) {

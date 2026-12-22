@@ -429,3 +429,8 @@ Upgraded daily income	Доход с улучшениями
 Upgraded safe capacity	Сейф с улучшениями
 Current safe balance	Сейчас в сейфе
 No payback	Не окупается
+Could not verify your bank account.	Не удалось подтвердить принадлежность банковского счёта.
+Could not verify your BuckMe balance. Try again.	Не удалось подтвердить баланс BuckMe. Повторите попытку.
+No bank account found. Nothing was taken.	Банковский счёт не найден. Деньги не списаны.
+Your accounts are full.	На банковских счетах нет свободного места.
+The game cannot charge this balance.	Игра не может списать деньги с этого баланса.

@@ -105,6 +105,14 @@ pub(super) fn render(catalog: &Catalog, text: &str, depth: usize) -> Option<Stri
 mod tests {
     use super::*;
     #[test]
+    fn bank_verification_error_is_translated() {
+        let ru = Catalog::load(super::super::Lang::RuRu, None);
+        assert_eq!(ru.get("Could not verify your bank account."),
+            Some("Не удалось подтвердить принадлежность банковского счёта."));
+        assert_eq!(render(&ru, "Liquor Store not bought. Не удалось подтвердить принадлежность банковского счёта.", 0).as_deref(),
+            Some("Не удалось купить Liquor Store. Не удалось подтвердить принадлежность банковского счёта."));
+    }
+    #[test]
     fn sales_lines_before_live_russian_text_are_translated() {
         let ru = Catalog::load(super::super::Lang::RuRu, None);
         for (line, expected) in [

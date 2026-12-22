@@ -8,6 +8,73 @@ static BUSY: AtomicBool = AtomicBool::new(false);
 pub(crate) fn busy() -> bool { BUSY.load(Ordering::Acquire) }
 pub(crate) fn reset() { BUSY.store(false, Ordering::Release); }
 
+// Native money is split between a main account and a smaller account.
+// Conservatively bound both slots on the 85k + 15k starter card.
+// A missing cash item after a purchase does not delete the bank account.
+const SMALL: u32 = 0x2645_7c8e;
+const SMALL_SLOT: u32 = 0x0068_54cf;
+const SMALL_CAP: i64 = 15_000;
+const CARD_CAP: i64 = super::PRIMARY_CAP + SMALL_CAP;
+
+fn card_slot(kind: u32) -> Option<(u32, i64)> {
+    match kind {
+        SMALL => Some((SMALL_SLOT, SMALL_CAP)),
+        super::PRIMARY => Some((super::PRIMARY_CASH_SLOT, super::PRIMARY_CAP)),
+        _ => None,
+    }
+}
+
+fn card_room(kind: u32, before: i64, bank: i64, due: u64) -> u32 {
+    let Some((_, cap)) = card_slot(kind) else { return 0 };
+    if before < 0 || bank < before || bank >= CARD_CAP || before >= cap { return 0; }
+    due.min((cap - before).min(CARD_CAP - bank) as u64) as u32
+}
+
+// A destination may be empty only when both inventory readers and the
+// active character's own bank path agree. Do not fall back to a wallet,
+// a pending transfer, a different character or a remembered cash GUID.
+unsafe fn empty_destination(image: usize, inventory: u32, all: &[Item], due: u64) -> Option<(Item, u32)> {
+    let save = crate::modsave::generation();
+    let balances = unsafe { super::shown_bank(image) }?;
+    if !(0..CARD_CAP).contains(&balances[0]) { return None; }
+    let paths = unsafe { super::bank_paths::card_paths(image, balances) }?;
+    if paths.iter().any(|(p, _)| paths.iter().filter(|(g, _)| p == g).count() != 1) { return None; }
+    let mut eligible = Vec::new();
+    for (parent, visited_slot) in paths {
+        if all.iter().any(|v| v.parent == parent) { continue; }
+        let Some(account) = (unsafe { crate::shop::get_item(image, inventory, parent) }) else { continue };
+        let Some((slot, _)) = card_slot(account.id) else { continue };
+        if account.guid != parent || parent[0] != 0x8000_0000
+            || (visited_slot != slot && visited_slot != super::TOP_SLOT)
+            || unsafe { super::find(image, inventory, parent, CASH, slot) }.is_some()
+            || unsafe { crate::shop::children(image, inventory, parent) }.iter().any(|v| v.id == CASH) {
+            continue;
+        }
+        let amount = card_room(account.id, 0, balances[0], due);
+        if amount > 0 {
+            let target = Item { id: CASH, guid: [0; 4], parent, count: 0, slot };
+            eligible.push((target, amount));
+        }
+    }
+    if !crate::modsave::ready() || crate::modsave::generation() != save
+        || unsafe { super::shown_bank(image) } != Some(balances) { return None; }
+    // Prefer the same account the title fills first on this card.
+    eligible.sort_by_key(|(v, _)| v.slot != SMALL_SLOT);
+    let &(target, amount) = eligible.first()?;
+    (eligible.iter().filter(|(v, _)| v.slot == target.slot).count() == 1).then_some((target, amount))
+}
+
+
+fn empty_request(c: Item, alternate: bool, amount: u32) -> bool {
+    let cap = match c.slot {
+        SMALL_SLOT => SMALL_CAP,
+        super::PRIMARY_CASH_SLOT => super::PRIMARY_CAP,
+        _ => return false,
+    };
+    alternate && c.id == CASH && c.guid == [0; 4] && c.count == 0
+        && c.parent[0] == 0x8000_0000 && amount > 0 && i64::from(amount) <= cap
+}
+
 #[derive(Clone, Copy)]
 struct Live {
     save: u64,
@@ -63,6 +130,7 @@ fn alternate_amount(p: &super::Purse, c: Item, due: u64) -> u32 {
     let id = p.ids.iter().find(|v| v.0 == c.parent).map_or(0, |v| v.1);
     let cap = super::cap_of(id).unwrap_or(buckme::NATIVE).min(buckme::NATIVE);
     if c.count <= 0 || !p.can_receive(&c) { return 0; }
+    if card_slot(id).is_some() { return card_room(id, c.count, p.display(None), due); }
     due.min((cap - c.count).max(0) as u64) as u32
 }
 
@@ -84,7 +152,8 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
             let Some((c, amount)) = purse.into.iter().copied()
                 .filter(|&c| alternate_bank(&purse, c, all))
                 .map(|c| (c, alternate_amount(&purse, c, due)))
-                .find(|&(_, amount)| amount > 0) else {
+                .find(|&(_, amount)| amount > 0)
+                .or_else(|| unsafe { empty_destination(image, inventory, all, due) }) else {
                     tracing::info!("business: auto collect: no eligible alternate bank; keeping {due}");
                     return None;
                 };
@@ -96,12 +165,13 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
             return None;
         }
     };
-    if amount == 0 || !valid_target(c, all) {
+    let empty = empty_request(c, alternate, amount);
+    if amount == 0 || (!empty && !valid_target(c, all)) {
         tracing::info!("business: auto collect: no room or invalid bank stack; keeping {due}");
         return None;
     }
-    if alternate && !native_room(c.count, amount) { return None; }
-    if !native_room(c.count, amount) {
+    if !empty && !native_room(c.count, amount) {
+        if alternate { return None; }
         // Keep the full readback, generation and save/clamp checks together.
         // Never split a deposit at the native limit or retry it as cash.
         drop(job);
@@ -109,7 +179,9 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
         return Some(Start::Extended(paid, after));
     }
     // SAFETY: the verified bank parent and slot are the sole destination.
-    if !unsafe { super::lent(image) } { return None; }
+    if !unsafe { super::lent(image) }
+        || !super::exact_cash(all.to_vec(), &unsafe { super::stacks(image, inventory) })
+        || !crate::modsave::ready() || save != crate::modsave::generation() { return None; }
     let request = unsafe { super::cash_request(image, inventory, amount, INCOME_KEY, Some(c), &[]) }
         .map_err(|why| tracing::warn!("business: bank request refused: {why}")).ok()?;
     BUSY.store(true, Ordering::Release);
@@ -118,13 +190,55 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
 }
 
 impl Receipt {
+    // A held receipt is not a new request. The old code could ask for
+    // more than this slot can hold and subsequently wait forever for an
+    // impossible balance. This is only a bound. The caller also checks a
+    // separate, audited receipt before releasing any historical difference.
+    pub(crate) fn legacy_limit(self, kind: u32) -> Option<u32> {
+        let c = self.target;
+        if !self.alternate || !self.held || self.live.is_some() || kind != SMALL
+            || c.slot != SMALL_SLOT || !(1..SMALL_CAP).contains(&c.count) { return None; }
+        let room = (SMALL_CAP - c.count) as u32;
+        (room < self.amount).then_some(room)
+    }
+
+    /// # Safety
+    /// As poll, after an inconclusive restored receipt on the script thread.
+    pub(crate) unsafe fn held_limit(self, image: usize, inventory: u32) -> Option<u32> {
+        let limit = self.legacy_limit(SMALL)?;
+        let save = crate::modsave::generation();
+        let target = self.target;
+        let account = unsafe { crate::shop::get_item(image, inventory, target.parent) }?;
+        if account.guid != target.parent || account.id != SMALL { return None; }
+        let balances = unsafe { super::shown_bank(image) }?;
+        if !(0..=CARD_CAP).contains(&balances[0]) { return None; }
+        let paths = unsafe { super::bank_paths::card_paths(image, balances) }?;
+        if paths.iter().filter(|&&(parent, slot)| parent == target.parent
+            && (slot == target.slot || slot == super::TOP_SLOT)).count() != 1
+            || !crate::modsave::ready() || save != crate::modsave::generation() { return None; }
+        if unsafe { super::shown_bank(image) } != Some(balances) { return None; }
+        Some(limit)
+    }
+
+    fn matches_target(self, item: Item) -> bool {
+        let c = self.target;
+        if c.count == 0 {
+            self.alternate && c.guid == [0; 4] && item.guid[0] == 0x8000_0000
+                && item.id == CASH && item.count > 0 && item.parent == c.parent && item.slot == c.slot
+        } else {
+            super::same_cash(Item { count: item.count, ..c }, item)
+        }
+    }
+
+
     pub(crate) fn alternate(self) -> bool { self.alternate }
 
     pub(crate) fn record(self) -> String {
         let c = self.target;
         let alternate = if self.alternate { " alternate" } else { "" };
         let suffix = if self.held { " held" } else { "" };
-        format!("{} {} {} {} {}{alternate}{suffix}", buckme::key(c.parent), buckme::key(c.guid), c.slot, c.count, self.amount)
+        let guid = if c.guid == [0; 4] { "empty".to_owned() } else { buckme::key(c.guid) };
+        format!("{} {guid} {} {} {}{alternate}{suffix}", buckme::key(c.parent), c.slot, c.count, self.amount)
     }
 
     pub(crate) fn parse(words: &[&str]) -> Option<Self> {
@@ -133,15 +247,17 @@ impl Receipt {
         let alternate = words.last() == Some(&"alternate");
         let words = if alternate { &words[..words.len() - 1] } else { words };
         let [parent, guid, slot, before, amount] = words else { return None };
-        let target = Item { parent: buckme::parse_key(parent)?, guid: buckme::parse_key(guid)?,
+        let guid = if *guid == "empty" && alternate && *before == "0" { [0; 4] } else { buckme::parse_key(guid)? };
+        let target = Item { parent: buckme::parse_key(parent)?, guid,
             slot: slot.parse().ok()?, count: before.parse().ok()?, id: CASH };
         let amount = amount.parse().ok()?;
-        native_room(target.count, amount).then_some(Self { target, alternate, amount, live: None, held })
+        (native_room(target.count, amount) || empty_request(target, alternate, amount))
+            .then_some(Self { target, alternate, amount, live: None, held })
     }
 
     fn observed(self, current: Option<Item>, state: Option<i32>, expired: bool) -> Result {
         let c = self.target;
-        let Some(after) = current.filter(|item| super::same_cash(Item { count: item.count, ..c }, *item)) else {
+        let Some(after) = current.filter(|item| self.matches_target(*item)) else {
             return if expired { Result::Uncertain } else { Result::Waiting };
         };
         let got = after.count.saturating_sub(c.count);
@@ -187,13 +303,20 @@ impl Receipt {
         let purse = unsafe { super::purse(image, inventory, &all) };
         let account = if self.alternate {
             purse.into.iter().copied().find(|&c| {
-                super::same_cash(Item { count: c.count, ..self.target }, c)
-                    && alternate_bank(&purse, c, &all)
+                self.matches_target(c) && alternate_bank(&purse, c, &all)
+                    && (self.target.count != 0 || (unsafe { super::find(image, inventory, c.parent, CASH, c.slot) } == Some(c.guid)
+                        && purse.ids.iter().any(|&(g, id)| g == c.parent && card_slot(id).is_some_and(|(s, _)| s == c.slot))))
             })
         } else {
             buckme::account(&purse).filter(|&c| valid_target(c, &all))
         };
-        let result = self.observed(account, state, expired);
+        // A definitive native refusal can leave the slot empty. A missing
+        // result alone, or a different bank, never permits another attempt.
+        let empty_refused = state == Some(6) && !self.held && account.is_none() && purse.confirmed
+            && empty_request(self.target, self.alternate, self.amount)
+            && unsafe { empty_destination(image, inventory, &all, u64::from(self.amount)) }
+                .is_some_and(|(c, amount)| amount == self.amount && super::same_cash(c, self.target));
+        let result = if empty_refused { Result::Refused } else { self.observed(account, state, expired) };
         if result != Result::Waiting && (busy() || result != Result::Uncertain) {
             ENDED.fetch_add(1, Ordering::AcqRel);
             reset();
@@ -209,6 +332,58 @@ mod tests {
     fn receipt() -> Receipt {
         let target = Item { id: CASH, guid: [0x8000_0000, 1, 2, 3], parent: [0x8000_0000, 5, 6, 7], slot: 8, count: 1000 };
         Receipt { target, alternate: false, amount: 500, held: false, live: Some(Live { inventory: 1, request: 2, sent: 0, save: 1 }) }
+    }
+
+    #[test]
+    fn starter_card_caps_new_requests_before_issuing_them() {
+        let c = Item { count: 13_750, slot: SMALL_SLOT, ..receipt().target };
+        let main = Item { count: 85_000, slot: super::super::PRIMARY_CASH_SLOT,
+            parent: [0x8000_0000, 0, 7, 8], guid: [0x8000_0000, 0, 8, 9], ..c };
+        let p = super::super::Purse { confirmed: true, into: vec![main, c], mine: vec![main, c],
+            wallet: None, pocket: 0, ids: vec![(c.parent, SMALL), (main.parent, super::super::PRIMARY)], crowded: vec![] };
+        assert_eq!(alternate_amount(&p, main, 1890), 0);
+        assert_eq!(alternate_amount(&p, c, 1890), 1250);
+        assert_eq!(card_room(SMALL, 15_000, 100_000, 640), 0);
+        assert_eq!(card_room(SMALL, 2_000, 2_000, 640), 640);
+        assert_eq!(card_room(SMALL, 0, 0, 1400), 1400);
+        assert_eq!(card_room(SMALL, 1, 99_980, 700), 20);
+        assert_eq!(card_room(super::super::bank_pay::SECONDARY, 0, 0, 1000), 0);
+        assert_eq!(card_room(super::super::PRIMARY, 0, 15_000, 100_000), 85_000);
+    }
+
+    #[test]
+    fn restored_overflow_requires_the_right_bank_slot_and_no_live_request() {
+        let c = Item { count: 13_750, slot: SMALL_SLOT, ..receipt().target };
+        let r = Receipt { alternate: true, target: c, held: true, amount: 1890, ..receipt() };
+        assert_eq!(r.legacy_limit(SMALL), None);
+        let r = Receipt { live: None, ..r };
+        assert_eq!(r.legacy_limit(SMALL), Some(1250));
+        assert_eq!(r.legacy_limit(super::super::PRIMARY), None);
+        assert_eq!(Receipt { held: false, ..r }.legacy_limit(SMALL), None);
+        assert_eq!(Receipt { amount: 1250, ..r }.legacy_limit(SMALL), None);
+        assert_eq!(Receipt { alternate: false, ..r }.legacy_limit(SMALL), None);
+        assert_eq!(Receipt { target: Item { slot: 7, ..c }, ..r }.legacy_limit(SMALL), None);
+        assert_eq!(r.observed(Some(Item { count: 15_000, ..c }), None, true), Result::Uncertain);
+    }
+
+    #[test]
+    fn empty_slot_survives_reload_and_only_accepts_cash_in_that_slot() {
+        let c = Item { count: 0, slot: SMALL_SLOT, guid: [0; 4], ..receipt().target };
+        let r = Receipt { target: c, alternate: true, ..receipt() };
+        let restored = Receipt::parse(&r.record().split_whitespace().collect::<Vec<_>>()).unwrap();
+        assert_eq!(restored.record(), r.record());
+        let cash = Item { count: 500, guid: [0x8000_0000, 0, 3, 4], ..c };
+        assert_eq!(r.observed(Some(cash), Some(5), false), Result::Credited(500));
+        assert_eq!(restored.observed(Some(cash), None, true), Result::Credited(500));
+        for wrong in [Item { slot: 9, ..cash }, Item { parent: cash.guid, ..cash },
+            Item { guid: [0; 4], ..cash }, Item { count: 400, ..cash }] {
+            assert_eq!(restored.observed(Some(wrong), None, true), Result::Uncertain);
+        }
+        assert_eq!(restored.observed(None, None, true), Result::Uncertain);
+        for bad in [Receipt { alternate: false, ..r }, Receipt { amount: 15_001, ..r },
+            Receipt { target: Item { slot: 9, ..c }, ..r }, Receipt { target: Item { count: 1, ..c }, ..r }] {
+            assert!(Receipt::parse(&bad.record().split_whitespace().collect::<Vec<_>>()).is_none());
+        }
     }
 
     #[test]

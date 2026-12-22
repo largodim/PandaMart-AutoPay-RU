@@ -97,7 +97,7 @@ fn account_guid(object: usize) -> Option<Guid> {
 }
 
 /// # Safety
-/// The caller holds the command lock, has just counted this positive bucket
+/// The caller holds the command lock, has just counted this bucket
 /// for this entity, and has checked the title build and the visitor ABI.
 unsafe fn places(walk: Walk, entity: usize, definition: usize) -> Option<Vec<Place>> {
     let def = read(definition, 0x12)?;
@@ -263,6 +263,25 @@ pub(super) unsafe fn resolve(
         ),
     ))
 }
+
+/// Read the active card's placement descriptors even at zero balance.
+/// The pending-transfer bucket is deliberately never visited here.
+///
+/// # Safety
+/// Same thread and inventory guard as resolve. Release the command lock
+/// before the caller inspects or sends a native request to any slot.
+pub(super) unsafe fn card_paths(image: usize, balances: [i64; 2]) -> Option<Vec<Place>> {
+    let address = walker_address(image).filter(|_| super::checked(image))?;
+    unsafe {
+        super::with_bank(image, |entity, current| {
+            if current != balances || current.iter().any(|&v| v < 0) { return None; }
+            let walk: Walk = std::mem::transmute(address);
+            let def = crate::shopprobe::table_find(image, 0xb0, 0xb8, super::BUCKETS[0])?;
+            places(walk, entity, def)
+        })?
+    }
+}
+
 
 #[cfg(test)]
 mod tests {

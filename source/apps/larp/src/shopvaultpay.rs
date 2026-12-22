@@ -54,7 +54,7 @@ fn alternate(p: &Purse, all: &[Item], mut occupant: impl FnMut(super::Place) -> 
     if !p.confirmed { return None; }
     p.into.iter().find_map(|c| {
         let &(_, bank) = p.ids.iter().find(|x| x.0 == c.parent)?;
-        if matches!(bank, 0 | super::WALLET | buckme::ID) { return None; }
+        if matches!(bank, 0 | super::WALLET | buckme::ID | super::bank_pay::SECONDARY) { return None; }
         let guid = occupant((c.parent, c.slot))?;
         let mut hits = all.iter().filter(|s| s.guid == guid);
         let item = *hits.next()?;
@@ -109,7 +109,7 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
 
         let mut holder = None;
         for &(parent, id) in &p.ids {
-            if id == super::WALLET || id == 0x7215_1ac3 || !p.mine.iter().any(|c| c.parent == parent) { continue; }
+            if id == super::WALLET || id == super::bank_pay::SECONDARY || !p.mine.iter().any(|c| c.parent == parent) { continue; }
             let account = crate::shop::get_item(image, inventory, parent).ok_or(UNVERIFIED)?;
             if account.guid != parent || account.id != id || id == 0 || account.slot != 0x58dd_14da
                 || *holder.get_or_insert(account.parent) != account.parent { return Err(UNVERIFIED); }

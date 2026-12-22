@@ -21,7 +21,7 @@ cargo build --locked --release -p phonemod --target x86_64-pc-windows-msvc
 Из каталога `source` выполните команду.
 
 ```powershell
-cargo test --locked -p phonemod -p larp-i18n -p phonemod-gpu --target x86_64-pc-windows-msvc -- --test-threads=1
+cargo test --locked -p phonemod -p larp-i18n -p phonemod-gpu -p phonemod-hle --target x86_64-pc-windows-msvc -- --test-threads=1
 ```
 
 Контрольные суммы игрового архива приведены в файле SHA256SUMS.txt внутри архива. При повторной сборке контрольная сумма DLL может измениться из-за путей сборки и метаданных компоновщика.

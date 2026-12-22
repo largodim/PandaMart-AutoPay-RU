@@ -55,7 +55,7 @@ fn native_room(count: i64, amount: u32) -> bool {
 // Only a verified bank, never carried cash or an ambiguous/crowded stack.
 fn alternate_bank(p: &super::Purse, c: Item, all: &[Item]) -> bool {
     p.confirmed && p.into.iter().any(|v| super::same_cash(*v, c))
-        && p.ids.iter().any(|&(parent, id)| parent == c.parent && id != 0 && id != super::WALLET && id != buckme::ID)
+        && p.ids.iter().any(|&(parent, id)| parent == c.parent && !matches!(id, 0 | super::WALLET | buckme::ID | super::bank_pay::SECONDARY))
         && Some(c.guid) != p.wallet && valid_target(c, all)
 }
 
@@ -218,6 +218,10 @@ mod tests {
             wallet: None, pocket: 0, ids: vec![(c.parent, super::super::PRIMARY)], crowded: vec![] };
         assert!(alternate_bank(&p, c, &[c]));
         assert_eq!(alternate_amount(&p, c, 100_000), 84_000);
+        p.ids[0].1 = super::super::bank_pay::SECONDARY;
+        assert!(!alternate_bank(&p, c, &[c]));
+        assert_eq!(alternate_amount(&p, c, 100_000), 0);
+        p.ids[0].1 = super::super::PRIMARY;
         assert!(!alternate_bank(&p, c, &[c, c]));
         p.confirmed = false;
         assert!(!alternate_bank(&p, c, &[c]));

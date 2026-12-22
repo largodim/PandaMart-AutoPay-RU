@@ -634,16 +634,17 @@ fn def_lists(e: usize) -> Option<(Vec<(u32, i16, u32)>, Vec<u32>, Vec<(i64, u32)
 /// A sorted table of 32-byte entries keyed at +0 [D: FUN_143338d40 at
 /// *(title+0xabb75a0)+0xb0 (count +0xb8): placement definitions;
 /// FUN_143338db0 at +0x98 (count +0xa0): paths]: entry+8.
-fn table_find(image: usize, at: usize, count_at: usize, key: u32) -> Option<usize> {
+pub(crate) fn table_find(image: usize, at: usize, count_at: usize, key: u32) -> Option<usize> {
     let t = read_u64(image + Addr(0xabb_75a0))? as usize;
-    let base = read_u64(t + at)? as usize;
-    let n = read_u32(t + count_at)? as usize & 0xffff;
+    let base = read_u64(t.checked_add(at)?)? as usize;
+    let n = read_u32(t.checked_add(count_at)?)? as usize & 0xffff;
     let (mut lo, mut hi) = (0usize, n);
     while lo < hi {
         let mid = (lo + hi) / 2;
-        let k = read_u32(base + mid * 32)?;
+        let entry = base.checked_add(mid * 32)?;
+        let k = read_u32(entry)?;
         if k == key {
-            return Some(base + mid * 32 + 8);
+            return entry.checked_add(8);
         }
         if k < key { lo = mid + 1 } else { hi = mid }
     }

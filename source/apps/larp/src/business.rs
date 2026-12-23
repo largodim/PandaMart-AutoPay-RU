@@ -314,6 +314,8 @@ struct State {
     retry_at: u64,
     hold_until: u64,
     daily: Option<Payday>,
+    // Inert receipts. These never become payment requests again.
+    reserved: Vec<String>,
     job: Option<Job>,
     /// Which business, the displayed dollars and when they were counted.
     shown: Option<(usize, u32, i64)>,
@@ -430,6 +432,7 @@ fn account_lines(s: &State) -> Vec<String> {
         let rest = if s.unpaid[i] > 0 { format!(" {}", s.unpaid[i]) } else { String::new() };
         format!("b {key:08x} 1 {} {private}{rest} # {name}", s.last[i])
     }).collect();
+    lines.extend(s.reserved.iter().cloned());
     if let Some(p) = &s.daily {
         lines.push(p.record());
     } else if s.retry_at == u64::MAX {
@@ -457,6 +460,7 @@ fn restore_accounts(s: &mut State, lines: &[String]) {
     s.retry_at = 0;
     s.hold_until = 0;
     s.daily = None;
+    s.reserved = lines.iter().filter(|line| line.starts_with("b reserved ")).cloned().collect();
     s.job = None;
     s.shown = None;
     s.said = None;
@@ -612,30 +616,26 @@ fn booked(s: &mut State, batch: &[Takings], paid: u32, due: u64, clock: i64, alt
     menu::status_args(message, &[&larp_i18n::money(i64::from(paid))]);
 }
 
-// A pre-fix receipt can outlive its original cash item. Do not infer a
-// credit from the player's current cash, a timeout or a presumed slot cap.
-// A local support build can carry a fingerprint of one receipt and the
-// separately observed credit. No save identifiers go in the public source.
-// The matching key is generated with this toolchain by the read-only test.
-fn recovery_key(p: &Payday, credit: u32) -> String {
-    use std::hash::{DefaultHasher, Hash, Hasher};
-    let mut h = DefaultHasher::new();
-    (p.record(), credit).hash(&mut h);
-    format!("{:016x}", h.finish())
-}
-
-fn reconcile_capped(s: &mut State, credit: u32, verified: Option<&str>, now: u64) -> bool {
+// Reconcile only after loading a save, when no old request can still
+// complete. Keep the original receipt for audit. Reserve the maximum
+// possible credit, never calculate a shortfall from today's balance.
+fn isolate_restored(s: &mut State, capped: Option<u32>, now: u64) -> bool {
     let Some(p) = &s.daily else { return false };
-    if !p.receipt.held || !p.receipt.alternate() || credit == 0 || credit >= p.receipt.amount
-        || verified.is_none_or(|key| key != recovery_key(p, credit)) { return false; }
-    // Only move the paid-through dates. Never send an income request here
-    // or report a new deposit for the part the player has already received.
-    let remaining = p.receipt.amount - credit;
-    settle(&p.batch, credit, &mut s.last, &mut s.unpaid);
+    if !p.receipt.held || !p.receipt.restored() || s.retry_at == u64::MAX { return false; }
+    let requested = p.receipt.amount;
+    let reserve = capped.filter(|&n| n > 0 && n < requested && p.receipt.alternate())
+        .unwrap_or(requested);
+    let original = p.record();
+    let archived = format!("b reserved {reserve} {original}");
+    if s.reserved.iter().any(|line| line.ends_with(&original)) { return false; }
+    // Same catalogue order as a real deposit. Unrequested proceeds and
+    // subsequent game days stay available to BOTH automatic and door collection.
+    settle(&p.batch, reserve, &mut s.last, &mut s.unpaid);
+    s.reserved.push(archived);
     s.daily = None;
     s.shown = None;
     s.retry_at = now.saturating_add(1000);
-    tracing::info!("business: reconciled capped receipt, already credited {credit}, remaining {remaining}");
+    tracing::warn!("business: old deposit isolated without replay, reserved {reserve} of {requested}, eligible remainder {}", requested - reserve);
     true
 }
 
@@ -945,11 +945,9 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
         let sample_ms = crate::shop::now_ms();
         if let Some(p) = &s.daily && sample_ms >= s.retry_at {
             let observed = p.receipt.poll(image, inventory, sample_ms);
-            let audit = option_env!("PANDAMART_VERIFIED_CREDIT");
-            let capped = if observed == daily::Result::Uncertain && audit.is_some() {
-                p.receipt.held_limit(image, inventory)
-            } else { None };
-            if !capped.is_some_and(|n| reconcile_capped(s, n, audit, sample_ms)) {
+            let restored = observed == daily::Result::Uncertain && p.receipt.restored() && p.receipt.held;
+            let cap = if restored { p.receipt.held_limit(image, inventory) } else { None };
+            if !restored || !isolate_restored(s, cap, sample_ms) {
                 finish_daily(s, observed, sample_ms);
             }
         }
@@ -1324,19 +1322,15 @@ mod daily_tests {
         }
         s.daily = Some(Payday { receipt, batch, at: DAY * 2 + 7200 });
         let lines = account_lines(&s);
-        let key = recovery_key(s.daily.as_ref().unwrap(), 1250);
         restore_accounts(&mut s, &lines);
-        assert!(!reconcile_capped(&mut s, 1250, None, 1));
-        assert!(!reconcile_capped(&mut s, 1250, Some("wrong"), 1));
-        assert!(!reconcile_capped(&mut s, 1249, Some(&key), 1));
-        assert_eq!(account_lines(&s), lines);
-        assert!(reconcile_capped(&mut s, 1250, Some(&key), 2));
+        assert!(isolate_restored(&mut s, Some(1250), 2));
         assert_eq!(s.last[..3], [DAY * 2; 3]);
         assert_eq!(s.unpaid[..3], [0, 0, 640]);
         assert_eq!(s.retry_at, 1002);
         let saved = account_lines(&s);
         restore_accounts(&mut s, &saved);
-        assert!(!reconcile_capped(&mut s, 1250, Some(&key), 3));
+        assert!(!isolate_restored(&mut s, Some(1250), 3));
+        assert_eq!(s.reserved.len(), 1);
         assert!(s.daily.is_none());
         assert_eq!(s.unpaid[..3], [0, 0, 640]);
         let next = |s: &State, at| [350, 840, 700].into_iter().enumerate()
@@ -1352,32 +1346,36 @@ mod daily_tests {
         assert_eq!(next(&s, DAY * 3), 1890);
     }
 
-    // Accept business rows only, through the test process environment.
-    // Exercise the real parser and serializer without ever writing a save.
     #[test]
-    fn audited_credit_round_trip() {
-        let Ok(rows) = std::env::var("PANDAMART_TEST_BUSINESS_ROWS") else { return };
-        let lines: Vec<_> = rows.lines().filter(|l| l.starts_with("b ")).map(str::to_owned).collect();
-        let mut s = State::default();
-        restore_accounts(&mut s, &lines);
-        let p = s.daily.as_ref().expect("valid pending receipt");
-        let n = p.receipt.legacy_limit(0x2645_7c8e).unwrap();
-        assert_eq!((n, p.receipt.amount), (1250, 1890));
-        assert_eq!(p.batch.iter().map(|t| t.due).sum::<u32>(), 1890);
-        let before = s.last;
-        let key = recovery_key(p, n);
-        let audit = option_env!("PANDAMART_VERIFIED_CREDIT");
-        if let Some(k) = audit { assert_eq!(k, key); }
-        eprintln!("receipt check {key}");
-        assert!(reconcile_capped(&mut s, n, Some(&key), 10));
-        assert_eq!(s.unpaid.iter().sum::<u32>(), 640);
-        assert_eq!(s.last.iter().zip(before).filter(|(a, b)| **a > *b).count(), 3);
-        let saved = account_lines(&s);
-        restore_accounts(&mut s, &saved);
-        assert!(s.daily.is_none());
-        assert!(!reconcile_capped(&mut s, n, Some(&key), 20));
-        assert_eq!(account_lines(&s), saved);
-        assert_eq!(s.unpaid.iter().sum::<u32>(), 640);
+    fn masked_credit_never_replays_and_future_days_resume() {
+        for alternate in [false, true] {
+            for amount in [1, 350, 499, 500] {
+                let mut s = State::default();
+                s.owned[0] = true;
+                s.last[0] = DAY;
+                let mut batch = [Takings::default(); ACCOUNTS];
+                batch[0] = Takings { waiting: 500, due: 500, through: DAY * 2 };
+                let text = format!("80000000000000000000000000000001 80000000000000000000000000000002 7 1000 {amount}{}",
+                    if alternate { " alternate" } else { "" });
+                let receipt = daily::Receipt::parse(&text.split_whitespace().collect::<Vec<_>>()).unwrap();
+                s.daily = Some(Payday { receipt, batch, at: DAY * 2 });
+                assert!(!isolate_restored(&mut s, None, 1));
+                finish_daily(&mut s, daily::Result::Uncertain, 2);
+                assert!(isolate_restored(&mut s, None, 5003));
+                for _ in 0..3 {
+                    let rows = account_lines(&s);
+                    restore_accounts(&mut s, &rows);
+                    assert!(s.daily.is_none() && s.reserved.len() == 1);
+                    assert_eq!(account_lines(&s), rows);
+                    let same = accrued(s.last[0], s.unpaid[0], 2 * DAY, 500, 4);
+                    assert_eq!(same.waiting, 500 - amount);
+                    assert_eq!(same.due, 500 - amount);
+                    assert_eq!(accrued(s.last[0], s.unpaid[0], 3 * DAY, 500, 4).due, 1000 - amount);
+                }
+                restore_accounts(&mut s, &[]);
+                assert!(s.reserved.is_empty());
+            }
+        }
     }
 
     #[test]

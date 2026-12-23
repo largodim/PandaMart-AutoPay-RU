@@ -190,10 +190,10 @@ pub(crate) unsafe fn begin(image: usize, inventory: u32, all: &[Item], due: u64,
 }
 
 impl Receipt {
-    // A held receipt is not a new request. The old code could ask for
-    // more than this slot can hold and subsequently wait forever for an
-    // impossible balance. This is only a bound. The caller also checks a
-    // separate, audited receipt before releasing any historical difference.
+    pub(crate) fn restored(self) -> bool { self.live.is_none() }
+
+    // Use the fixed starter slot only when its original stack is still
+    // present at the ceiling and the active card is also full.
     pub(crate) fn legacy_limit(self, kind: u32) -> Option<u32> {
         let c = self.target;
         if !self.alternate || !self.held || self.live.is_some() || kind != SMALL
@@ -211,13 +211,22 @@ impl Receipt {
         let account = unsafe { crate::shop::get_item(image, inventory, target.parent) }?;
         if account.guid != target.parent || account.id != SMALL { return None; }
         let balances = unsafe { super::shown_bank(image) }?;
-        if !(0..=CARD_CAP).contains(&balances[0]) { return None; }
+        let all = unsafe { super::stacks(image, inventory) };
+        let after = all.iter().copied().find(|&c| self.matches_target(c))?;
+        if !self.full_original(after, balances[0]) || !valid_target(after, &all)
+            || unsafe { super::find(image, inventory, target.parent, CASH, target.slot) } != Some(target.guid) {
+            return None;
+        }
         let paths = unsafe { super::bank_paths::card_paths(image, balances) }?;
         if paths.iter().filter(|&&(parent, slot)| parent == target.parent
             && (slot == target.slot || slot == super::TOP_SLOT)).count() != 1
             || !crate::modsave::ready() || save != crate::modsave::generation() { return None; }
         if unsafe { super::shown_bank(image) } != Some(balances) { return None; }
         Some(limit)
+    }
+
+    fn full_original(self, item: Item, total: i64) -> bool {
+        self.matches_target(item) && total == CARD_CAP && item.count == SMALL_CAP
     }
 
     fn matches_target(self, item: Item) -> bool {
@@ -358,6 +367,11 @@ mod tests {
         assert_eq!(r.legacy_limit(SMALL), None);
         let r = Receipt { live: None, ..r };
         assert_eq!(r.legacy_limit(SMALL), Some(1250));
+        let full = Item { count: SMALL_CAP, ..c };
+        assert!(r.full_original(full, CARD_CAP));
+        assert!(!r.full_original(full, CARD_CAP - 1));
+        assert!(!r.full_original(Item { count: 2000, ..full }, CARD_CAP));
+        assert!(!r.full_original(Item { guid: c.parent, ..full }, CARD_CAP));
         assert_eq!(r.legacy_limit(super::super::PRIMARY), None);
         assert_eq!(Receipt { held: false, ..r }.legacy_limit(SMALL), None);
         assert_eq!(Receipt { amount: 1250, ..r }.legacy_limit(SMALL), None);

@@ -2,17 +2,17 @@
 
 Понадобятся Windows x64, Rust через rustup, Visual Studio Build Tools с компонентами C++ для x64 (MSVC) и Windows SDK. Версия Rust 1.98.1 и целевая платформа заданы в `source/rust-toolchain.toml`. При первом запуске Cargo и rustup могут потребовать интернет для загрузки зависимостей.
 
-Для сборки с фотографиями распакуйте `PandaMart-AutoPay-RU-v0.2-by-DK.zip` и `PandaMart-AutoPay-RU-v0.2-build-assets.zip` в один короткий путь, например `C:\PM`. Рядом с папкой `source` должна появиться папка `build-assets`. Проверьте, что в `build-assets\pandakea` лежат `manifest.csv` и 662 PNG. Этот архив ресурсов совпадает с оригинальным PandaMart-v7-build-assets.zip от Leering. Откройте PowerShell в каталоге с этим документом и выполните команды.
+Для Windows x64 достаточно исходников. Фотографии загружаются из папки `mods/catalog/pandakea` во время игры. Откройте PowerShell в каталоге с этим документом.
 
 ```powershell
 Set-Location .\source
 $env:PANDAMART_BANK_TRACE = $null
-$env:PANDAKEA_PHOTOS = (Resolve-Path ..\build-assets\pandakea).Path
+
 $env:CARGO_TARGET_DIR = $null
 cargo build --locked --release -p phonemod --target x86_64-pc-windows-msvc
 ```
 
-Результат находится в `source\target\x86_64-pc-windows-msvc\release\phonemod.dll`. Для установки дайте копии имя `phonemod-v7.dll`. Трассировка банка отключена. Для полной сборки используйте 662 изображения из build-assets/pandakea. Папку mods/catalog копируйте рядом с DLL отдельно.
+Готовый файл `source/target/x86_64-pc-windows-msvc/release/phonemod.dll` скопируйте в `mods` под именем `phonemod-v7.dll`. Папку `mods/catalog` целиком возьмите из игрового архива. Для проверки галереи перед тестами задайте `$env:PANDAMART_TEST_CATALOG = (Resolve-Path ../mods/catalog).Path` из папки `source`.
 
 Вместо команды `cargo build` можно запустить [BUILD-AUTOPAY.ps1](source/BUILD-AUTOPAY.ps1) из папки `source`. Скрипт дополнительно создаёт копию `source\build-output\phonemod-v7-autopay.dll`. Он не устанавливает мод.
 

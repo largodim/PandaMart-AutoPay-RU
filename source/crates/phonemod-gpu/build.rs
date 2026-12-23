@@ -1,5 +1,4 @@
-//! Private builds can supply the prepared 16:9 catalogue PNGs. The DLL embeds
-//! the images so its users never need the build machine's photo directory.
+//! Windows releases load photos from mods/catalog/pandakea at runtime.
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::{env, fs};
@@ -7,7 +6,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=PANDAKEA_PHOTOS");
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let mut rows = String::from("&[\n");
-    if let Some(folder) = env::var_os("PANDAKEA_PHOTOS") {
+    if let Some(folder) = env::var_os("PANDAKEA_PHOTOS").filter(|_| env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows")) {
         let folder = PathBuf::from(folder);
         let mut unique = HashSet::new();
         // IDs append in save order. Refuse gaps and unrelated PNG files

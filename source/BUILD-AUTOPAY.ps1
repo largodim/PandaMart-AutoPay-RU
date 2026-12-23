@@ -3,11 +3,7 @@ Set-Location -LiteralPath $PSScriptRoot
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
     throw 'Cargo was not found. Install Rust with rustup and Visual Studio C++ Build Tools, then reopen PowerShell.'
 }
-if ($env:PANDAKEA_PHOTOS) {
-    if (-not (Test-Path -LiteralPath $env:PANDAKEA_PHOTOS -PathType Container)) { throw 'PANDAKEA_PHOTOS is not a directory.' }
-} else {
-    Write-Warning 'PANDAKEA_PHOTOS is not set. The optional embedded furniture photos will be omitted.'
-}
+# Furniture photos are read at runtime from mods/catalog/pandakea.
 cargo build --locked --release -p phonemod --target x86_64-pc-windows-msvc
 if ($LASTEXITCODE -ne 0) { throw 'Build failed. No DLL was installed.' }
 $source = Join-Path $PSScriptRoot 'target\x86_64-pc-windows-msvc\release\phonemod.dll'

@@ -50,7 +50,7 @@ impl Shop<'_> {
             c.paint_photo(&photo, x0, y0, x1, y1, c.u * 3.);
             return;
         }
-        // Source-only builds use the flat-pack box and the article number.
+        // Missing or damaged picture: show the box and the article number.
         self.block(x, y, w, h, 3., 0xe2ebf4);
         self.block(x + 0.21 * w, y + 0.2 * h, w * 0.58, h * 0.64, 1., 0xddac6e);
         self.block(x + 0.44 * w, y + 0.2 * h, w * 0.12, h * 0.64, 0., 0xf5cf94);
@@ -330,6 +330,16 @@ pub(super) fn paint(canvas: &mut Canvas, p: &Page, view: &Showroom) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn external_gallery_decodes_by_id() {
+        let Some(dir) = std::env::var_os("PANDAMART_TEST_CATALOG") else { return };
+        let dir = std::path::Path::new(&dir);
+        for id in 0..662 {
+            assert!(super::super::furniture_photo(dir, id).is_some(), "photo {id}");
+        }
+        assert!(super::super::furniture_photo(dir, 9999).is_none());
+    }
+
     #[test]
     fn all_packaged_photos_decode() {
         let photos = super::super::super::FURNITURE_PHOTOS;

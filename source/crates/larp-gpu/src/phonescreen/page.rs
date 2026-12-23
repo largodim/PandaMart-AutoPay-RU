@@ -1410,7 +1410,7 @@ type Photo = std::sync::Arc<super::png::Image>;
 
 #[derive(Default)]
 struct PhotoCache {
-    entries: std::collections::HashMap<PhotoKey, (u64, Option<Photo>)>,
+    entries: std::collections::HashMap<PhotoKey, (u64, Option<Photo>, std::time::Instant)>,
     tick: u64,
 }
 
@@ -1420,7 +1420,8 @@ impl PhotoCache {
     // Retain cached misses too. Opening one more product should never
     // evict the rest of the visible page and decode it all over again.
     fn get(&mut self, key: &PhotoKey) -> Option<Option<Photo>> {
-        let (seen, photo) = self.entries.get_mut(key)?;
+        let (seen, photo, loaded) = self.entries.get_mut(key)?;
+        if photo.is_none() && loaded.elapsed().as_secs() >= 5 { return None; }
         self.tick += 1;
         *seen = self.tick;
         Some(photo.clone())
@@ -1428,7 +1429,7 @@ impl PhotoCache {
 
     fn put(&mut self, key: PhotoKey, photo: Option<Photo>) {
         self.tick += 1;
-        self.entries.insert(key, (self.tick, photo));
+        self.entries.insert(key, (self.tick, photo, std::time::Instant::now()));
         if self.entries.len() > Self::LIMIT {
             // Scan only on a new size or product once the cache is full.
             if let Some(oldest) = self.entries.iter().min_by_key(|(_, entry)| entry.0).map(|(k, _)| k.clone()) {
@@ -1436,6 +1437,19 @@ impl PhotoCache {
             }
         }
     }
+}
+
+// Use the article number directly. Gaps never shift subsequent products.
+fn furniture_photo(dir: &std::path::Path, id: u16) -> Option<super::png::Image> {
+    use std::io::Read;
+    let file = std::fs::File::open(dir.join("pandakea").join(format!("{id:02}.png"))).ok()?;
+    let mut bytes = Vec::new();
+    file.take(1_048_577).read_to_end(&mut bytes).ok()?;
+    if bytes.len() > 1_048_576 || bytes.len() < 45
+        || bytes[16..20] != 480u32.to_be_bytes() || bytes[20..24] != 270u32.to_be_bytes()
+        || !bytes.ends_with(b"\0\0\0\0IEND\xae\x42\x60\x82") { return None; }
+    let img = super::png::decode(&bytes).ok()?;
+    (img.width == 480 && img.height == 270).then_some(img)
 }
 
 fn scaled_photo(source: Source, w: u32, h: u32) -> Option<Photo> {
@@ -1446,7 +1460,10 @@ fn scaled_photo(source: Source, w: u32, h: u32) -> Option<Photo> {
     }
     let image = match &key.0 {
         Source::File(path) => std::fs::read(path).ok().and_then(|bytes| super::png::decode(&bytes).ok()),
-        Source::Furniture(id) => super::FURNITURE_PHOTOS.get(*id as usize).and_then(|png| super::png::decode(png).ok()),
+        Source::Furniture(id) => std::env::var_os("LARP_SHOP_PICTURES")
+            .filter(|p| !p.is_empty())
+            .and_then(|dir| furniture_photo(std::path::Path::new(&dir), *id))
+            .or_else(|| super::FURNITURE_PHOTOS.get(*id as usize).and_then(|png| super::png::decode(png).ok())),
     };
     let made = image.map(|img| {
         // Cover: the larger scale, centred; each target pixel the average

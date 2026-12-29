@@ -332,7 +332,7 @@ mod tests {
     fn each_app_owns_only_its_own_page_and_releases_on_exit() {
         let mut h = Host::new();
         let mut c = Control::default();
-        for (id, label) in [(MART, "PandaMart"), (KEA, "Pandakea")] {
+        for (id, label) in [(MART, "SideDeal"), (KEA, "Pandakea")] {
             h.s.focused_tile_id = id;
             assert_eq!(h.tick(&mut c, None, false), None);
             assert!(h.writes.is_empty());

@@ -160,14 +160,24 @@ fn run(dir: &Path) {
                 larp_hle::input::set_test_call_clock(crate::shopphonepage::test_call_age);
             }
         }
+        Err(e) if file.as_deref().is_some_and(crate::tequila_input::native) => {
+            tracing::warn!("phonemod: input: {e}, using Tequila Native phone controls");
+            crate::tequila_input::start();
+        }
         Err(e) => tracing::warn!("phonemod: input: {e}; the shop page cannot be opened from the pad"),
     }
     if let Ok(d) = std::env::var("PHONEMOD_PANEL_DUMP") {
         larp_hle::overlay::dump_to(home(dir).join(d));
     }
-    match larp_hle::modules::xgamesave::install(base, home(dir).join("phonemod-saves")) {
-        Ok(()) => {}
-        Err(e) => tracing::warn!("phonemod: saves: {e}; businesses and the empire are not kept per save"),
+    let saves = home(dir).join("phonemod-saves");
+    let watch = if file.as_deref().is_some_and(crate::tequila_input::native) {
+        crate::modsave::use_story_events();
+        larp_hle::modules::xgamesave::install_tequila(saves)
+    } else {
+        larp_hle::modules::xgamesave::install(base, saves)
+    };
+    if let Err(e) = watch {
+        tracing::warn!("phonemod: saves: {e}; businesses and the empire are not kept per save");
     }
     if !crate::vicehook::install(base) {
         tracing::warn!("phonemod: off: the shop did not start");

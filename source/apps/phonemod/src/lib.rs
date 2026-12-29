@@ -85,6 +85,8 @@ mod vicehook;
 mod world;
 #[cfg(windows)]
 mod xinput;
+#[cfg(windows)]
+mod tequila_input;
 
 #[cfg(windows)]
 use std::ffi::c_void;

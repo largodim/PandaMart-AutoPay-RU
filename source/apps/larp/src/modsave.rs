@@ -56,6 +56,16 @@ const KEEP: usize = 40;
 
 /// The state of the save in play has been read (or there is no save).
 static READY: AtomicBool = AtomicBool::new(false);
+// Native reports story loads explicitly, including reloads that reuse the same ped.
+static STORY_EVENTS: AtomicBool = AtomicBool::new(false);
+
+pub(crate) fn use_story_events() {
+    STORY_EVENTS.store(true, Ordering::Release);
+}
+
+fn story_write_allowed(applied: u64, reported: u64, existing: bool) -> bool {
+    applied == reported && (reported != 0 || !existing)
+}
 // The title saves on another thread. Post the warning from a game tick.
 static WRITE_FAILED: AtomicBool = AtomicBool::new(false);
 /// Counts the loads applied (each owner restores once per new value).
@@ -174,6 +184,14 @@ fn saved(seen: &SaveSeen) {
     }
     let from = {
         let s = STORE.lock().unwrap_or_else(|e| e.into_inner());
+        if STORY_EVENTS.load(Ordering::Acquire) {
+            let reported = xgamesave::last_load().0;
+            let existing = s.container.is_none() && file_of(seen).try_exists().unwrap_or(true);
+            if !story_write_allowed(s.loads, reported, existing) {
+                tracing::warn!("mod state: protecting {} until its story load is applied", seen.name);
+                return;
+            }
+        }
         s.container.as_ref().map_or_else(|| "-".to_owned(), |c| format!("{c} version {}", s.version))
     };
     let mut lines = owners_lines();
@@ -539,7 +557,7 @@ pub(crate) unsafe fn tick(image: usize, handler: usize, now: u64) {
             tracing::info!("mod state: a save was read whole ({:?}) while in the world; waiting for the world to be made anew", seen.as_ref().map(|v| (&v.name, v.version)));
             Instant::now()
         });
-        if me != s.ped {
+        if me != s.ped || STORY_EVENTS.load(Ordering::Acquire) {
             // A new world: nothing is acted on until its state is read.
             READY.store(false, Ordering::Release);
             if since.elapsed().as_secs() < 5 {
@@ -646,6 +664,67 @@ pub(crate) fn field<T: std::str::FromStr>(words: &[&str], name: &str) -> Option<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[ignore = "run alone with PANDAMART_IMPORT_TEST pointing at a copy of state-SARC0015.txt"]
+    fn story_import_roundtrip() {
+        let source = std::env::var_os("PANDAMART_IMPORT_TEST").unwrap();
+        with_slots(|dll, _| {
+            let input = SaveSeen { version: 4042, ..dll.clone() };
+            std::fs::copy(source, file_of(&input)).unwrap();
+            let old = read_state(&input, Some(20077), None).unwrap();
+            assert!(old.buckme.is_none());
+            crate::business::install();
+            crate::shopempire::install();
+            crate::business::restore(&old.lines);
+            crate::shopempire::restore(&old.lines);
+            crate::business::upgrades::restore(&old.lines);
+            let records = |lines: &[String]| lines.iter().filter(|l| l.starts_with("b ") || l.starts_with("e ") || l.starts_with("u "))
+                .map(|l| strip(l).to_string()).collect::<std::collections::BTreeSet<_>>();
+            let expected = records(&old.lines);
+            assert_eq!(expected.iter().filter(|l| l.starts_with("b ")).count(), 6);
+            assert!(expected.iter().any(|l| l.starts_with("e op 1 owned 1") && l.contains("equipment 1 staff 1 security 1")));
+            assert!(expected.contains("u o 0 7"));
+            assert_eq!(records(&owners_lines()), expected);
+            READY.store(true, Ordering::Release);
+            for (name, version) in [("SARC0000", 3), ("SARC0015", 4043)] {
+                let dst = SaveSeen { name: name.into(), version, ..dll.clone() };
+                saved(&dst);
+                assert_eq!(parse(&std::fs::read_to_string(file_of(&dst)).unwrap()).written, Some(version));
+                assert_eq!(records(&read_state(&dst, None, None).unwrap().lines), expected);
+            }
+        });
+    }
+
+    #[test]
+    fn story_commits_wait_for_load_and_protect_unidentified_existing_slots() {
+        assert!(!story_write_allowed(0, 0, true));
+        assert!(story_write_allowed(0, 0, false));
+        assert!(!story_write_allowed(1, 2, false));
+        assert!(story_write_allowed(2, 2, true));
+    }
+
+    #[test]
+    fn native_import_and_save_as_keep_the_original_slot() {
+        with_slots(|dll, _| {
+            let old = SaveSeen { version: 3045, ..dll.clone() };
+            let native = SaveSeen { version: 4042, ..dll.clone() };
+            let lines = vec!["b 4d4a6161 1 1571990488 0".to_string(),
+                "e op 1 owned 1 supplies 0 stock 75 progress 0 equipment 1 staff 1 security 1".to_string(),
+                "u o 0 7".to_string()];
+            let previous = compose(&old, "-", &lines, Some(184493), &[]);
+            std::fs::write(file_of(&old), &previous).unwrap();
+            let imported = read_state(&native, Some(20077), None).unwrap();
+            assert_eq!(imported.lines, lines);
+            assert!(imported.buckme.is_none());
+            let manual = SaveSeen { name: "SARC0000".into(), version: 3, ..dll.clone() };
+            let mut changed = imported.lines;
+            changed.push("s amount 500".into());
+            std::fs::write(file_of(&manual), compose(&manual, "SARC0015 version 4042", &changed, Some(19577), &[])).unwrap();
+            assert_eq!(read_state(&manual, Some(19577), None).unwrap().lines, changed);
+            assert_eq!(std::fs::read_to_string(file_of(&old)).unwrap(), previous);
+        });
+    }
 
     fn with_slots(test: impl FnOnce(&SaveSeen, &SaveSeen)) {
         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();

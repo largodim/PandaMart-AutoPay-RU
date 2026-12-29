@@ -36,6 +36,7 @@ const fn look(name: &'static str, legacy: u32) -> Entry {
 }
 
 pub static ENTRIES: &[Entry] = &[
+    native("DISABLE_CONTROL_ACTION", 0x4bc94f0, "phone_input", 0xf863094301664992),
     native("SET_VEHICLE_STRONG", 0x4a949c0, "rescue", 0x36077fc254ceaaea),
     native("SET_VEHICLE_TYRES_CAN_BURST", 0x4a94d40, "rescue", 0xcaef901a142f5b16),
     // Optional. An unresolved shop operation disables checkout for that product.

@@ -1,4 +1,4 @@
-# Сборка PandaMart AutoPay RU v0.2 by DK
+# Сборка PandaMart AutoPay RU v0.3 by DK
 
 Понадобятся Windows x64, Rust через rustup, Visual Studio Build Tools с компонентами C++ для x64 (MSVC) и Windows SDK. Версия Rust 1.98.1 и целевая платформа заданы в `source/rust-toolchain.toml`. При первом запуске Cargo и rustup могут потребовать интернет для загрузки зависимостей.
 
@@ -21,8 +21,7 @@ cargo build --locked --release -p phonemod --target x86_64-pc-windows-msvc
 Из каталога `source` выполните команду.
 
 ```powershell
-cargo test --locked -p phonemod -p larp-i18n -p phonemod-gpu -p phonemod-hle --target x86_64-pc-windows-msvc -- --test-threads=1
+cargo test --locked -p phonemod -p larp-i18n -p phonemod-gpu -p phonemod-hle -p modsig --target x86_64-pc-windows-msvc -- --test-threads=1
 ```
 
 Контрольные суммы игрового архива приведены в файле SHA256SUMS.txt внутри архива. При повторной сборке контрольная сумма DLL может измениться из-за путей сборки и метаданных компоновщика.
-

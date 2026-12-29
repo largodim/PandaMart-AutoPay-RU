@@ -407,6 +407,12 @@ Could not verify the waypoint. Check your map.	Не удалось провер�
 This listing has no confirmed entrance.	Для этого объекта вход не найден.
 Waypoints are unavailable.	Метки сейчас недоступны.
 Fill	Пополнить
+Sell locally (-30%)	Продать местным (−30%)
+Confirm sale	Подтвердить продажу
+Sell all stock at {0} for {1}? Confirm within 15 seconds.	Продать всю партию с {0} за {1}? Подтвердите за 15 секунд.
+Offer expired. Check the new price.	Предложение устарело. Проверьте новую цену.
+Collect outstanding funds first.	Сначала заберите остаток выплаты.
+Local sale unavailable. Check stock and step away from the pickup.	Продажа недоступна. Проверьте запас и отойдите от точки погрузки.
 Fill supplies	Пополнить сырьё
 After buying	После покупки
 Equipment	Оборудование
@@ -434,3 +440,13 @@ Could not verify your BuckMe balance. Try again.	Не удалось подтв�
 No bank account found. Nothing was taken.	Банковский счёт не найден. Деньги не списаны.
 Your accounts are full.	На банковских счетах нет свободного места.
 The game cannot charge this balance.	Игра не может списать деньги с этого баланса.
+Goods · {0} m · {1}	Товар · {0} м · {1}
+Stash bag · {0} m · {1}	Сумка · {0} м · {1}
+north	север
+north-east	северо-восток
+east	восток
+south-east	юго-восток
+south	юг
+south-west	юго-запад
+west	запад
+north-west	северо-запад

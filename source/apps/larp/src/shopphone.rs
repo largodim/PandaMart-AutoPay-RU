@@ -1141,7 +1141,12 @@ fn live_tick(image: usize, handler: usize, now: u64) {
                 ..Default::default()
             },
         ));
+        let mut local_hidden = Vec::new();
         for op in &v.ops {
+            for n in [5, 6] {
+                let id = op.key | n;
+                if !op.owned || !op.actions.iter().any(|a| a.0 == id) { local_hidden.push(id); }
+            }
             let mut l = menu::Live::default();
             let index = (op.key >> 4 & 0xfff) as usize;
             if op.owned {
@@ -1175,6 +1180,7 @@ fn live_tick(image: usize, handler: usize, now: u64) {
                 live.push((*key, a));
             }
         }
+        menu::set_hidden_part("local_sale", local_hidden);
     }
     // The cash (a walk of every stack: every 3 s at most, and at once after
     // the shop's status line changed: a purchase ended).

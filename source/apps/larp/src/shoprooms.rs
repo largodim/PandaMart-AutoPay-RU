@@ -130,6 +130,7 @@ pub(crate) mod islandgym;
 mod stretch;
 #[path = "shoppalmer.rs"]
 mod palmer;
+pub(crate) use palmer::has_local_gang;
 /// Yachts: delivery to a berth, the crew aboard (shopyacht.rs).
 #[path = "shopyacht.rs"]
 pub(crate) mod yacht;
@@ -3053,6 +3054,9 @@ static STARTED: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
 static BUSY: AtomicBool = AtomicBool::new(false);
 static OFF: AtomicBool = AtomicBool::new(false);
 static NEXT_MS: AtomicU64 = AtomicU64::new(0);
+// A different script can claim every regular room scan. Reserve just
+// the next maker callback for a missed production patrol in that case.
+static PATROL_THREAD: AtomicU32 = AtomicU32::new(0);
 
 // The title can skip PLAYER_PED_ID while still reading world entities.
 // Cover active voyages and island walks only. Never tick the shop or
@@ -3132,9 +3136,30 @@ pub(crate) fn tick(image: usize, handler: usize) {
     // The lot test's walk (shoplottest.rs; nothing without LARP_LOT_TEST).
     // SAFETY: as above.
     unsafe { lottest::frame(image, now) };
-    if now < NEXT_MS.load(Ordering::Relaxed) || BUSY.swap(true, Ordering::Acquire) {
+    if now < NEXT_MS.load(Ordering::Relaxed) {
+        let wanted = PATROL_THREAD.load(Ordering::Relaxed);
+        if wanted != 0 && !BUSY.load(Ordering::Relaxed) && image + THREAD_ID != 0
+            && image + GET_ENTITY_COORDS != 0 && larp_hle::settings::shop::world_ms().is_some() {
+            // SAFETY: validate the executing script, re-read the current
+            // player and position here, and never retain a handle between worlds.
+            unsafe {
+                if call(image + THREAD_ID, &[])[0] as u32 == wanted
+                    && let Ok(mut guard) = STATE.try_lock()
+                    && let Some(s) = guard.as_mut()
+                    && s.maker.is_some_and(|m| m.thread == wanted)
+                    && PATROL_THREAD.compare_exchange(wanted, 0, Ordering::Relaxed, Ordering::Relaxed).is_ok() {
+                    let h = call(handler, &[]);
+                    let me = [h[0], h[1]];
+                    if me != [0; 2] {
+                        let pos = unplace(&call(image + GET_ENTITY_COORDS, &[me[0], me[1], 1]));
+                        s.palmer.tick(image, me, pos, now);
+                    }
+                }
+            }
+        }
         return;
     }
+    if BUSY.swap(true, Ordering::Acquire) { return; }
     let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
     if guard.is_none() {
         let table = table().to_vec();
@@ -3902,6 +3927,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut Rooms, now: u64) -> bool {
                 s.programs.push(prog);
                 let t = types(prog);
                 let script = call(image + SCRIPT_HASH, &[])[0] as u32;
+                palmer::note_park_script(script, thread);
                 let ped = t.iter().find(|x| x.2 == PED_TASK).map(|x| x.0);
                 let obj = t.iter().find(|x| x.2 == PROP_TASK).map(|x| x.0);
                 tracing::info!("rooms types: program {prog:#x} name {:#010x} script {script:#010x} thread {thread:#x} ({}): {} types; Task<Ped> {ped:x?}; Task<Prop> {obj:x?}", program_name(prog), thread_kind(image), t.len());
@@ -4733,6 +4759,8 @@ unsafe fn step(image: usize, handler: usize, s: &mut Rooms, now: u64) -> bool {
         }
         rooms(image, me, pos, s, now);
         sync_extras(image, s, me, pos, now);
+        let patrol = s.maker.filter(|m| m.thread != thread && s.palmer.needs_patrol(pos));
+        PATROL_THREAD.store(patrol.map_or(0, |m| m.thread), Ordering::Relaxed);
         // Tests on the maker thread (the script camera must be its own).
         if s.maker.is_some_and(|m| m.thread == thread) {
             if let Some(world) = larp_hle::settings::shop::world_ms() {
@@ -5427,13 +5455,22 @@ unsafe fn unaccompanied_guest(image: usize, me: [u64; 2], ped: [u64; 2], model: 
 /// # Safety
 /// As `call`, on a script thread.
 unsafe fn people_within(image: usize, at: [f32; 3], r: f32) -> Vec<([u64; 2], u64, [f32; 3])> {
+    // SAFETY: caller supplies a live player-centred search.
+    unsafe { people_in_radius(image, at, r, true) }
+}
+
+/// # Safety
+/// Same as people_within. A site scan includes its centre; the caller
+/// must still exclude the player's actual handle.
+unsafe fn people_in_radius(image: usize, at: [f32; 3], r: f32, skip_centre: bool) -> Vec<([u64; 2], u64, [f32; 3])> {
     let mut v = Vec::new();
     let Some(p) = read_u64(image + PED_POOL).and_then(|o| pool_from(PED_POOL.0, o as usize)) else { return v };
     for i in live(&p) {
         let e = p.storage + i * p.stride;
         let Some(b) = read(e, 0x90) else { continue };
         let place = entity_place(&b);
-        if b.get(0x30) != Some(&3) || dist(place, at) > r || dist(place, at) < 0.3 {
+        let d = dist(place, at);
+        if b.get(0x30) != Some(&3) || !d.is_finite() || d > r || (skip_centre && d < 0.3) {
             continue;
         }
         let mut h = [0u64; 2];

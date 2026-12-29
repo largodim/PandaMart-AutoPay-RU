@@ -42,6 +42,11 @@ static LOADED: Mutex<(u64, Option<SaveSeen>)> = Mutex::new((0, None));
 static ON_WRITE: OnceLock<fn(&SaveSeen)> = OnceLock::new();
 static MOD_DIR: OnceLock<PathBuf> = OnceLock::new();
 
+#[cfg(windows)]
+mod tequila;
+#[cfg(windows)]
+pub use tequila::install_tequila;
+
 /// How many loads there were, and the last one.
 pub fn last_load() -> (u64, Option<SaveSeen>) {
     LOADED.lock().unwrap_or_else(|e| e.into_inner()).clone()

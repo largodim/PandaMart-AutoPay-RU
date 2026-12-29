@@ -17,6 +17,8 @@ static CLOCK: AtomicU64 = AtomicU64::new(0);
 
 /// On the shop's hook (a script thread, inside a native call).
 pub fn tick(image: usize, original: usize) {
+    #[cfg(windows)]
+    crate::tequila_input::isolate_grid(image);
     if larp_gpu::frametimes::world_began_at().is_some() {
         return;
     }

@@ -295,6 +295,10 @@ pub(crate) fn rows() -> Vec<menu::Entry> {
         for (a, what) in ACTIONS.iter().enumerate().skip(1) {
             v.push(menu::Entry { key: key(i, a), name: format!("  {} {what}", op.name) });
         }
+        if !crate::shoprooms::has_local_gang(i) { continue; }
+        for a in [5, 6] {
+            v.push(menu::Entry { key: key(i, a), name: format!("  {} {}", op.name, if a == 5 { "Sell locally" } else { "Confirm sale" }) });
+        }
     }
     v
 }
@@ -379,6 +383,7 @@ struct Empire {
     spent: i64,
     sales: i64,
     /// Sale money that did not come in (a full account): paid in later.
+    local_quote: Option<(usize, u32, i64, std::time::Instant)>,
     owed: i64,
     /// Cash already earned on the island order. Each operation's share
     /// stays here until its courier reaches the safe, even across loads.
@@ -465,6 +470,7 @@ impl Empire {
             earned: 0,
             spent: 0,
             sales: 0,
+            local_quote: None,
             owed: 0,
             island_pending: [0; OPS.len()],
             island_safe: 0,
@@ -510,6 +516,7 @@ impl Empire {
         self.earned = 0;
         self.spent = 0;
         self.sales = 0;
+        self.local_quote = None;
         self.owed = 0;
         self.island_pending = [0; OPS.len()];
         self.island_safe = 0;
@@ -548,6 +555,38 @@ impl Empire {
     /// What the operation's stock would fetch at a buyer (no bonus).
     fn stock_value(&self, i: usize) -> i64 {
         i64::from(self.ops[i].stock) * crate::business::upgrades::unit(&OPS[i])
+    }
+
+    fn local_price(&self, i: usize) -> i64 {
+        if !crate::shoprooms::has_local_gang(i) || !self.ops[i].owned { return 0; }
+        (self.stock_value(i).saturating_mul(7).saturating_add(5) / 10).max(0)
+    }
+
+    fn quoted(&self, i: usize) -> bool {
+        self.local_quote.is_some_and(|(site, qty, price, at)| site == i && qty == self.ops[i].stock &&
+            price == self.local_price(i) && at.elapsed().as_secs() < 15)
+    }
+
+    fn local_sale(&mut self, i: usize, confirm: bool) -> Result<i64, &'static str> {
+        let valid = self.quoted(i);
+        self.local_quote = None;
+        let amount = self.local_price(i);
+        if amount <= 0 || self.job.is_some() || self.bag.is_some() || self.pile_seen[i].is_some()
+            || self.island_pending[i] != 0 {
+            return Err("Local sale unavailable. Check stock and step away from the pickup.");
+        }
+        if !confirm {
+            self.local_quote = Some((i, self.ops[i].stock, amount, std::time::Instant::now()));
+            return Ok(0);
+        }
+        if !valid { return Err("Offer expired. Check the new price."); }
+        self.owed = self.owed.checked_add(amount).ok_or("Collect outstanding funds first.")?;
+        self.ops[i].stock = 0;
+        self.ops[i].full_since = 0;
+        self.earned = self.earned.saturating_add(amount);
+        self.sales = self.sales.saturating_add(1);
+        self.next_rows_ms = 0;
+        Ok(amount)
     }
 
     /// The phone's buyer price includes Premium product. Take 20% off
@@ -1480,6 +1519,21 @@ fn apply(e: &mut Empire, i: usize, action: usize, units: u32, paid: &str) -> Str
 /// # Safety
 /// As `call`.
 unsafe fn act(image: usize, inventory: u32, e: &mut Empire, k: u32) {
+    if matches!(k & 15, 5 | 6) {
+        let i = ((k >> 4) & 0xfff) as usize;
+        if i >= OPS.len() || !crate::modsave::ready() { return; }
+        match e.local_sale(i, k & 15 == 6) {
+            Err(msg) => menu::status(larp_i18n::tr(msg)),
+            Ok(0) => menu::status(larp_i18n::tr_args("Sell all stock at {0} for {1}? Confirm within 15 seconds.", &[OPS[i].name, &money(e.local_price(i))])),
+            Ok(amount) => {
+                tracing::info!("empire: local sale {} for {amount}", OPS[i].name);
+                // SAFETY: same script tick and inventory as the summary button.
+                unsafe { act(image, inventory, e, SUMMARY) };
+            }
+        }
+        return;
+    }
+    e.local_quote = None;
     let text = if k == SUMMARY {
         if e.owed > 0 && e.job.is_none() {
             // SAFETY: by contract.
@@ -1773,6 +1827,18 @@ fn best_sale(l: Load) -> i64 {
     (0..SELL_POINTS.len()).map(|s| sale_value(l, s).0).max().unwrap_or(0)
 }
 
+fn pickup_hint(i: usize, pos: [f32; 3], bag: bool) -> Option<(f32, String)> {
+    let p = OPS[i].spot;
+    let t = if bag { pile_at(i) } else { [p[0], p[1], p[2]] };
+    let (x,y) = (t[0]-pos[0], t[1]-pos[1]);
+    let d = x.hypot(y);
+    if d > 65. || (t[2]-pos[2]).abs() >= NEAR_Z || (bag && d < 2.2) { return None; }
+    let k = ((x.atan2(y) / std::f32::consts::FRAC_PI_4).round() as i32).rem_euclid(8) as usize;
+    let dir = larp_i18n::tr(["north","north-east","east","south-east","south","south-west","west","north-west"][k]);
+    let key = if bag { "Goods · {0} m · {1}" } else { "Stash bag · {0} m · {1}" };
+    Some((d, larp_i18n::tr_args(key, &[&format!("{d:.0}"), &dir])))
+}
+
 /// The line where the player stands, and what a held Y does there.
 ///
 /// # Safety
@@ -1799,7 +1865,12 @@ unsafe fn prompt(image: usize, me: [u64; 2], inventory: u32, pos: [f32; 3], e: &
             pressed = false;
         }
         let Some((kind, i)) = spot else {
-            crate::shopprompt::offer(Source::Empire, None);
+            let guide = if !in_vehicle && larp_hle::settings::shop::world_ms().is_some()
+                && e.load.is_none() && e.job.is_none() && e.bag.is_none() {
+                (0..OPS.len()).filter(|&i| e.ops[i].owned && e.ops[i].stock > 0 && PILES[i].pickup.is_some())
+                    .find_map(|i| pickup_hint(i, pos, e.pile_bag))
+            } else { None };
+            crate::shopprompt::offer(Source::Empire, guide);
             return;
         };
         let dist = if kind == 0 { flat([OPS[i].spot[0], OPS[i].spot[1], OPS[i].spot[2]]) } else { flat(SELL_POINTS[i].spot) };
@@ -1857,7 +1928,7 @@ unsafe fn prompt(image: usize, me: [u64; 2], inventory: u32, pos: [f32; 3], e: &
         let line = match line {
             _ if near_pile => None,
             Some(l) if pickup_op && l.starts_with("Hold Y   Load") => Some(if e.pile_bag {
-                format!("Pick up the {} from the pile.", OPS[i].product)
+                pickup_hint(i, pos, true).map(|p| p.1).unwrap_or_else(|| format!("Pick up the {} from the pile.", OPS[i].product))
             } else {
                 format!("Hold Y   Take a Stash Bag for the {}", OPS[i].product)
             }),
@@ -2260,6 +2331,53 @@ mod tests {
     }
 
     #[test]
+    fn local_sale_only_on_mapped_territories() {
+        let mut e = Empire::new();
+        for (i, op) in OPS.iter().enumerate() {
+            e.ops[i].owned = true;
+            e.ops[i].stock = 3;
+            let mapped = matches!(op.name, "Sunrise RV Park Trailer" | "Northern Weed Grow" |
+                "June Warehouse" | "Farm Fix Lab" | "Palmer Fishing Dock");
+            assert_eq!(e.local_sale(i, false).is_ok(), mapped, "{}", op.name);
+            if !mapped {
+                assert!(e.local_sale(i, true).is_err());
+                assert!(e.island_prices()[i] > 0);
+            }
+            assert_eq!(e.ops[i].stock, 3);
+        }
+        assert_eq!((e.owed, e.sales, e.earned), (0,0,0));
+    }
+
+    #[test]
+    fn sunrise_guides_to_bag_then_goods() {
+        let p = OPS[0].spot;
+        assert!((pickup_hint(0, [-3467.9,-4472.9,3.3], false).unwrap().0 - 24.15).abs() < 0.1);
+        assert_eq!(pickup_hint(0, [p[0],p[1],p[2]], true).unwrap().0, 3.5);
+        assert!(pickup_hint(0, pile_at(0), true).is_none());
+    }
+
+    #[test]
+    fn local_stock_requires_current_confirmation() {
+        let mut e = Empire::new();
+        e.ops[0].stock = 75;
+        assert!(e.local_sale(0, false).is_err());
+        e.ops[0].owned = true;
+        e.ops[1].owned = true;
+        e.ops[1].stock = 2;
+        assert_eq!(e.local_sale(0,false), Ok(0));
+        assert!(e.local_sale(1,true).is_err());
+        e.local_sale(0,false).unwrap();
+        e.ops[0].stock -= 1;
+        assert!(e.local_sale(0,true).is_err());
+        e.ops[0].stock += 1;
+        let value = (e.stock_value(0)*7+5)/10;
+        e.local_sale(0,false).unwrap();
+        assert_eq!(e.local_sale(0,true),Ok(value));
+        assert!(e.local_sale(0,true).is_err());
+        assert_eq!((e.owed,e.earned,e.sales,e.ops[0].stock,e.ops[1].stock),(value,value,1,0,2));
+    }
+
+    #[test]
     fn a_short_sale_keeps_the_rest_owed_and_nothing_is_lost() {
         let mut e = Empire::new();
         let load = Load { op: 0, units: 24 };
@@ -2358,6 +2476,11 @@ pub(crate) fn phone_view() -> Option<View> {
             for (a, (have, what)) in [(s.equipment, "Equipment"), (s.staff, "Staff"), (s.security, "Security")].into_iter().enumerate() {
                 let a = a + 2;
                 actions.push((key(i, a), what, (s.owned && !have).then(|| upgrade_price(i, a)), have));
+            }
+            if crate::shoprooms::has_local_gang(i) {
+                let confirm = e.quoted(i);
+                let payout = e.local_price(i);
+                actions.push((key(i, if confirm { 6 } else { 5 }), if confirm { "Confirm sale" } else { "Sell locally (-30%)" }, (payout > 0).then_some(payout), false));
             }
             OpView {
                 key: key(i, 0),

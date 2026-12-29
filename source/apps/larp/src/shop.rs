@@ -2362,6 +2362,30 @@ const PHONE_CHANNEL: u32 = 0xc44a_10d7;
 /// The phone UI's message to its script that the home screen's cursor moved
 /// (run 237: then the slot and the app's id).
 const PHONE_FOCUS: u32 = 0x9847_50e7;
+const PHONE_PRESSED: u32 = 0xb841_988c;
+static GRID_ISOLATION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub(crate) fn enable_grid_isolation() {
+    GRID_ISOLATION.store(true, Ordering::Release);
+}
+
+fn owns_grid(fallback: bool, open: bool, screen: impl FnOnce() -> menu::Screen) -> bool {
+    fallback && open && screen() == menu::Screen::Home
+}
+
+pub(crate) fn isolating_grid() -> bool {
+    owns_grid(GRID_ISOLATION.load(Ordering::Acquire), menu::phone_page_open(), menu::screen)
+}
+
+#[test]
+fn native_grid_only_while_mod_owns_home() {
+    use menu::Screen::*;
+    assert!(owns_grid(true, true, || Home));
+    assert!(!owns_grid(false, true, || unreachable!()));
+    assert!(!owns_grid(true, false, || unreachable!()));
+    assert!(!owns_grid(true, true, || App(123)));
+    assert!(!owns_grid(true, true, || Away));
+}
 static PHONE_PEEK_ORIGINAL: AtomicUsize = AtomicUsize::new(0);
 pub(crate) static PHONE_PEEK: AtomicU64 = AtomicU64::new(0);
 
@@ -2402,6 +2426,13 @@ pub(crate) unsafe fn on_phone_event(argc: i32, args: *mut u64, results: *mut u64
             let msg = *args.add(1) as usize;
             if let Some(m) = Some(raw(msg, 16)).filter(|m| m.len() == 16) {
                 let [kind, slot, id, list] = std::array::from_fn(|i| u32::from_le_bytes([m[i * 4], m[i * 4 + 1], m[i * 4 + 2], m[i * 4 + 3]]));
+                // A UI press can already be queued when the script disables
+                // controls. Report no press to the underlying phone app.
+                if kind == PHONE_PRESSED && isolating_grid() {
+                    *results = 0;
+                    tracing::debug!("phone grid: ignored underlying press on slot {slot}");
+                    return;
+                }
                 crate::shopphonepage::banktrace::event(kind, slot);
                 if let Some(open) = reminders(kind, id, list) {
                     menu::set_reminders(open);
@@ -2428,13 +2459,12 @@ pub(crate) unsafe fn on_phone_event(argc: i32, args: *mut u64, results: *mut u64
 /// home screen: the button that opens them or Back was pressed, or the
 /// cursor moved, in their list or in another.
 fn reminders(kind: u32, id: u32, list: u32) -> Option<bool> {
-    const PRESSED: u32 = 0xb841_988c;
     const REMINDERS: u32 = 0x42ab_4b87;
     const BACK: u32 = 0x728e_4b44;
     const REMINDER_LIST: u32 = 0x2f36_5538;
     match (kind, id) {
-        (PRESSED, REMINDERS) => Some(true),
-        (PRESSED, BACK) => Some(false),
+        (PHONE_PRESSED, REMINDERS) => Some(true),
+        (PHONE_PRESSED, BACK) => Some(false),
         (PHONE_FOCUS, _) => Some(list == REMINDER_LIST),
         _ => None,
     }

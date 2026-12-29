@@ -44,6 +44,12 @@ macro_rules! forward {
 }
 
 forward!(XInputGetState, b"XInputGetState\0", (user: u32, state: *mut c_void) -> u32, NOT_CONNECTED);
+
+pub(crate) fn read_pad(user: u32) -> Option<windows_sys::Win32::UI::Input::XboxController::XINPUT_GAMEPAD> {
+    use windows_sys::Win32::UI::Input::XboxController::XINPUT_STATE;
+    let mut state = XINPUT_STATE::default();
+    (XInputGetState(user, std::ptr::from_mut(&mut state).cast()) == 0).then_some(state.Gamepad)
+}
 forward!(XInputSetState, b"XInputSetState\0", (user: u32, vibration: *mut c_void) -> u32, NOT_CONNECTED);
 forward!(XInputGetCapabilities, b"XInputGetCapabilities\0", (user: u32, flags: u32, caps: *mut c_void) -> u32, NOT_CONNECTED);
 forward!(XInputEnable, b"XInputEnable\0", (enable: i32) -> (), ());

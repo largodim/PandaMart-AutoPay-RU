@@ -34,9 +34,9 @@ struct App {
 
 const PANDAMART: App = App {
     name: c"pandamart.phone",
-    label: c"PandaMart",
-    icon: c"pandamart-icon.png",
-    picture: c"pandamart_phone_icon",
+    label: c"SideDeal",
+    icon: c"sidedeal-icon.png",
+    picture: c"sidedeal_phone_icon",
     png: larp_gpu::phonescreen::panda_icon_png,
 };
 const PANDAKEA: App = App {
@@ -663,7 +663,7 @@ mod tests {
         h.adds += 1;
         let name = unsafe { CStr::from_ptr(name) };
         let label = unsafe { CStr::from_ptr(label) };
-        let app_id = if name == c"pandamart.phone" && label == c"PandaMart" {
+        let app_id = if name == c"pandamart.phone" && label == c"SideDeal" {
             h.icon = icon;
             h.replacement.unwrap_or(ID)
         } else if name == c"pandakea.phone" && label == c"Pandakea" {
@@ -691,7 +691,7 @@ mod tests {
         h.loads += 1;
         let path = unsafe { CStr::from_ptr(path) };
         let name = unsafe { CStr::from_ptr(name) };
-        let picture = if path == c"pandamart-icon.png" && name == c"pandamart_phone_icon" {
+        let picture = if path == c"sidedeal-icon.png" && name == c"sidedeal_phone_icon" {
             PICTURE
         } else if path == c"pandakea-icon.png" && name == c"pandakea_phone_icon" {
             KEA_PICTURE
@@ -939,7 +939,7 @@ mod tests {
         }
         let kea = dir.join("scripts/pandakea-icon.png");
         assert_eq!(fs::read(&kea).unwrap(), (PANDAKEA.png)());
-        let path = dir.join("scripts").join("pandamart-icon.png");
+        let path = dir.join("scripts").join("sidedeal-icon.png");
         let mut changed = fs::read(&path).unwrap();
         changed[0] ^= 1;
         fs::write(&path, &changed).unwrap();

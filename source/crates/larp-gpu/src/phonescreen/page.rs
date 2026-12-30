@@ -152,7 +152,7 @@ const BADGE_AT: (f32, f32, f32) = (30.0, -30.0, 14.0);
 /// pill centred at 254, 882): the strip drawn anew with our app's name.
 pub const LABEL_BOX: [u32; 4] = [80, 844, 432, 922];
 /// The app's name in the label.
-pub const APP_NAME: &str = "SideDeal";
+pub const APP_NAME: &str = "PandaMart";
 
 /// The PandaMart badge's background (looked at over the title's home screen:
 /// a green no app next to it uses; `LARP_PHONE_ICON_BG=rrggbb` to try another).
@@ -161,21 +161,45 @@ fn badge_colour() -> u32 {
     *C.get_or_init(|| std::env::var("LARP_PHONE_ICON_BG").ok().and_then(|v| u32::from_str_radix(v.trim_start_matches('#'), 16).ok()).unwrap_or(0x3fae6a))
 }
 
-/// SideDeal: a cut-corner tag with a lightning bolt.
+/// The PandaMart badge: a panda face (an original drawing: white face, black
+/// ears, eye patches and nose) on a round badge of `bg`, in the title's flat
+/// icon style. Drawn straight into RGBA `px` (w x h) at centre (cx, cy),
+/// radii (rx, ry), 4 x 4 samples a pixel, over what is there.
 fn panda(px: &mut [[u8; 4]], w: u32, h: u32, (cx, cy): (f32, f32), (rx, ry): (f32, f32), bg: u32) {
+    const BLACK: u32 = 0x1c1c1e;
+    const WHITE: u32 = 0xf8f8f6;
+    // One sample in badge units (the badge is the unit circle): its colour,
+    // or none outside the badge.
     let shade = |u: f32, v: f32| -> Option<u32> {
-        if u*u + v*v > 1.0 { return None; }
-        let dark = 0x10192b;
-        let (x,y) = (0.707107*(u-v),0.707107*(u+v));
-        if x.abs() > 0.77 || y.abs() > 0.46 || x + y.abs() > 0.91
-            || (x-0.565).powi(2)+y*y < 0.0064 { return Some(dark); }
-        let mut inside = false;
-        let mut last = (-0.28,0.46);
-        for (a,b) in [(0.01,0.06),(-0.28,0.06),(0.16,-0.46),(0.01,-0.09),(0.26,-0.09),(-0.28,0.46)] {
-            if (v<b) != (v<last.1) && u < a+(v-b)*(last.0-a)/(last.1-b) { inside = !inside; }
-            last = (a,b);
+        if u * u + v * v > 1.0 {
+            return None;
         }
-        Some(if inside { 0xf8f8f6 } else { bg | 0x00dcc0 })
+        let ell = |x: f32, y: f32, ex: f32, ey: f32, rx: f32, ry: f32, turn: f32| {
+            let (s, c) = turn.to_radians().sin_cos();
+            let (dx, dy) = (x - ex, y - ey);
+            let (a, b) = (dx * c + dy * s, -dx * s + dy * c);
+            (a / rx) * (a / rx) + (b / ry) * (b / ry) <= 1.0
+        };
+        let side = if u < 0.0 { -1.0 } else { 1.0 };
+        let au = u.abs();
+        if ell(u, v, 0.0, 0.25, 0.105, 0.075, 0.0) {
+            return Some(BLACK);
+        }
+        if ell(au, v, 0.215, -0.02, 0.05, 0.05, 0.0) {
+            return Some(WHITE);
+        }
+        // Eye patches, tilted outward and down.
+        if ell(au, v, 0.235, 0.01, 0.15, 0.205, 32.0) {
+            return Some(BLACK);
+        }
+        let _ = side;
+        if ell(u, v, 0.0, 0.1, 0.66, 0.57, 0.0) {
+            return Some(WHITE);
+        }
+        if ell(au, v, 0.5, -0.45, 0.24, 0.24, 0.0) {
+            return Some(BLACK);
+        }
+        Some(bg)
     };
     const S: usize = 4;
     let (x0, x1) = ((cx - rx - 1.0).floor().max(0.0) as u32, ((cx + rx + 1.0).ceil() as u32).min(w.saturating_sub(1)));

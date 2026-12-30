@@ -1,6 +1,6 @@
 # Сохранения PandaMart в Tequila Native
 
-При запуске через `native\tequila.exe` мод подписывается на [события сюжетных сохранений Tequila](https://github.com/recompdev/tequila/pull/147). Обычный режим и VODKA продолжают использовать XGameSave.
+В Tequila Native мод подписывается на [события сюжетных сохранений Tequila](https://github.com/recompdev/tequila/pull/147). С версии 0.3.1 мод ищет функцию `tequila_story_subscribe_v1` в загруженной библиотеке Tequila Native. В Tequila 1.0.0 путь может указывать на корневой `tequila.exe`. Наличие GameInput не мешает подписке. В VODKA сохранён XGameSave.
 
 Мод хранит прогресс отдельно от файлов игры. Для стандартной установки Tequila откройте в проводнике `%APPDATA%\app.tequila.launcher\data\phonemod-saves`. Если задана другая папка данных, её путь будет в строке `Story v1 subscribed` в журнале `phonemod.log`.
 

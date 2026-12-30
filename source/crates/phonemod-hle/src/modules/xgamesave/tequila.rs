@@ -7,24 +7,33 @@ use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress
 type Listener = extern "system" fn(u32, u32, u64, u64, u64);
 type Subscribe = unsafe extern "system" fn(Listener, u32) -> u32;
 
-pub fn install_tequila(dir: PathBuf) -> Result<(), String> {
+fn story_api() -> Result<Subscribe, &'static str> {
     let dll: Vec<_> = "tequila_native.dll\0".encode_utf16().collect();
     // SAFETY: both names are terminated. Native is loaded for the process lifetime.
     let address = unsafe {
         let module = GetModuleHandleW(dll.as_ptr());
         if module.is_null() {
-            return Err("tequila_native.dll is not loaded".into());
+            return Err("tequila_native.dll is not loaded");
         }
         GetProcAddress(module, c"tequila_story_subscribe_v1".as_ptr().cast())
     }
     .ok_or("Tequila Native has no Story events v1")?;
+    // SAFETY: this named v1 export takes a listener and a subscription mode.
+    Ok(unsafe { std::mem::transmute::<unsafe extern "system" fn() -> isize, Subscribe>(address) })
+}
+
+pub fn has_tequila_story_api() -> bool {
+    story_api().is_ok()
+}
+
+pub fn install_tequila(dir: PathBuf) -> Result<(), String> {
+    let subscribe = story_api()?;
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     // Registering can replay the last load synchronously.
     MOD_DIR
         .set(dir.clone())
         .map_err(|_| "save directory already set")?;
     // SAFETY: the v1 export takes a process-lifetime listener and mode 1 to register.
-    let subscribe: Subscribe = unsafe { std::mem::transmute(address) };
     if unsafe { subscribe(listener, 1) } != 1 {
         return Err("Tequila Native refused the Story listener (only one is supported)".into());
     }

@@ -1,4 +1,4 @@
-# Сборка PandaMart AutoPay RU v0.3 by DK
+# Сборка PandaMart AutoPay RU v0.3.1 by DK
 
 Понадобятся Windows x64, Rust через rustup, Visual Studio Build Tools с компонентами C++ для x64 (MSVC) и Windows SDK. Версия Rust 1.98.1 и целевая платформа заданы в `source/rust-toolchain.toml`. При первом запуске Cargo и rustup могут потребовать интернет для загрузки зависимостей.
 

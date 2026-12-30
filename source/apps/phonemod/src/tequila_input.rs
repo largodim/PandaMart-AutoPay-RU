@@ -1,4 +1,4 @@
-//! Native Tequila has no title GameInput import. Only poll the open mod page.
+//! Fallback for Native Tequila when GameInput is unavailable.
 use larp_hle::settings::{menu, shop};
 use std::time::{Duration, Instant};
 use windows_sys::Win32::UI::{
@@ -6,7 +6,11 @@ use windows_sys::Win32::UI::{
     WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId},
 };
 
-pub fn native(path: &std::path::Path) -> bool {
+pub fn native(path: Option<&std::path::Path>, story_api: bool) -> bool {
+    if story_api {
+        return true;
+    }
+    let Some(path) = path else { return false };
     path.file_name()
         .is_some_and(|n| n.eq_ignore_ascii_case("tequila.exe"))
         && path
@@ -152,9 +156,12 @@ mod tests {
     use super::*;
     #[test]
     fn only_native_tequila() {
-        assert!(native("Native/Tequila.exe".as_ref()));
-        assert!(!native("bin/tequila.exe".as_ref()));
-        assert!(!native("native/vodka.exe".as_ref()));
+        assert!(native(Some("Native/Tequila.exe".as_ref()), false));
+        assert!(native(Some("tequila-win64/tequila.exe".as_ref()), true));
+        assert!(native(None, true));
+        assert!(!native(Some("tequila-win64/tequila.exe".as_ref()), false));
+        assert!(!native(Some("native/vodka.exe".as_ref()), false));
+        assert!(!native(None, false));
     }
 
     #[test]

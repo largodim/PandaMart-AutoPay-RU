@@ -154,13 +154,16 @@ fn run(dir: &Path) {
         tracing::warn!("phonemod: off: {e}");
         return;
     }
+    // Tequila 1.0 may report the root executable and offer GameInput in Native.
+    // Its loaded Story API identifies the save backend independently of input.
+    let native = crate::tequila_input::native(file.as_deref(), larp_hle::modules::xgamesave::has_tequila_story_api());
     match larp_hle::input::install(base) {
         Ok(()) => {
             if crate::shopphonepage::enable_test_dnd() {
                 larp_hle::input::set_test_call_clock(crate::shopphonepage::test_call_age);
             }
         }
-        Err(e) if file.as_deref().is_some_and(crate::tequila_input::native) => {
+        Err(e) if native => {
             tracing::warn!("phonemod: input: {e}, using Tequila Native phone controls");
             crate::tequila_input::start();
         }
@@ -170,7 +173,7 @@ fn run(dir: &Path) {
         larp_hle::overlay::dump_to(home(dir).join(d));
     }
     let saves = home(dir).join("phonemod-saves");
-    let watch = if file.as_deref().is_some_and(crate::tequila_input::native) {
+    let watch = if native {
         crate::modsave::use_story_events();
         larp_hle::modules::xgamesave::install_tequila(saves)
     } else {

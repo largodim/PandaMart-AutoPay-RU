@@ -1299,7 +1299,7 @@ fn redraw() {
             }
             let ring_off = if grid { None } else { chosen() };
             let selected = if grid { cursor() == home_slot } else { ring_off.is_some() };
-            return (a.icon && on_home()).then(|| Page { title: "SideDeal".into(), home_icon: true, home_slot, lucia: shop::lucia(), home_selected: selected, ring_off, game_ring: grid, no_badge: grid || dpad(), ..Page::default() });
+            return (a.icon && on_home()).then(|| Page { title: "PandaMart".into(), home_icon: true, home_slot, lucia: shop::lucia(), home_selected: selected, ring_off, game_ring: grid, no_badge: grid || dpad(), ..Page::default() });
         }
         let notice = a.notice.as_ref().map(|(t, _)| t.clone());
         let notice_refused = notice.is_some() && a.notice_refused;
@@ -1348,7 +1348,7 @@ fn redraw() {
                 }
                 let chosen = a.home_at + usize::from(empty);
                 Page {
-                    title: "SideDeal".into(),
+                    title: "PandaMart".into(),
                     title_mark: true,
                     back: true,
                     back_to: Some(tr("Phone")),
@@ -1357,7 +1357,7 @@ fn redraw() {
                     } else {
                         "Private Clients"
                     })),
-                    footer: Some(tr(FOOT).replace("PandaMart", "SideDeal")),
+                    footer: Some(tr(FOOT)),
                     chosen: Some(chosen.min(rows.len() - 1)),
                     rows,
                     notice,
@@ -1394,7 +1394,7 @@ fn redraw() {
                     tr_args("{0} of {1}", &[at.as_str(), of.as_str()])
                 });
                 let kicker = Some(tr_n("1 listing", "{0} listings", n as u64, &[]));
-                Page { title: group_word(&g.name), back: true, back_to: Some("SideDeal".into()), kicker, chosen: Some(a.list_at.min(rows.len() - 1)), rows, notice, notice_refused, footer, money: cash, ..Page::default() }
+                Page { title: group_word(&g.name), back: true, back_to: Some("PandaMart".into()), kicker, chosen: Some(a.list_at.min(rows.len() - 1)), rows, notice, notice_refused, footer, money: cash, ..Page::default() }
             }
             Level::Item => {
                 let name = groups.iter().flat_map(|g| &g.items).find(|i| i.0 == a.item).map_or_else(|| title_of(a.item), |i| i.1.clone());
@@ -1515,7 +1515,7 @@ fn redraw() {
                     back: true,
                     back_to,
                     kicker,
-                    footer: Some(tr(FOOT).replace("PandaMart", "SideDeal")),
+                    footer: Some(tr(FOOT)),
                     chosen,
                     rows,
                     picture: d.and_then(|d| d.picture.clone()),

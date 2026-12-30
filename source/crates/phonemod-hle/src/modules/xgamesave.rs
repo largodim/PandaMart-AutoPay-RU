@@ -45,7 +45,7 @@ static MOD_DIR: OnceLock<PathBuf> = OnceLock::new();
 #[cfg(windows)]
 mod tequila;
 #[cfg(windows)]
-pub use tequila::install_tequila;
+pub use tequila::{has_tequila_story_api, install_tequila};
 
 /// How many loads there were, and the last one.
 pub fn last_load() -> (u64, Option<SaveSeen>) {

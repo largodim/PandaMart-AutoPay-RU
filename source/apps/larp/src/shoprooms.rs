@@ -4917,8 +4917,9 @@ unsafe fn rooms(image: usize, me: [u64; 2], pos: [f32; 3], s: &mut Rooms, now: u
         // let go beyond 60 m.
         // (A room bound to a home is pinned by shopentry.rs's door logic, not
         // here: run 150, unpinning it here made every later entry wait 8 s.)
-        let near = s.table.iter().position(|r| r.home.is_none() && dist(pos, r.at) < r.radius + 40.0);
-        if let Some((i, interior)) = s.pinned {
+        let native = crate::shopentry::native_streaming();
+        let near = s.table.iter().position(|r| !native && r.home.is_none() && dist(pos, r.at) < r.radius + 40.0);
+        if !native && let Some((i, interior)) = s.pinned {
             if dist(pos, s.table[i].at) > s.table[i].radius + 60.0 && s.room.is_none() {
                 if interior != 0 {
                     call(image + UNPIN_INTERIOR, &[u64::from(interior)]);

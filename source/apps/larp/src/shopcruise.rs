@@ -1466,7 +1466,11 @@ unsafe fn ship_tick(image: usize, me: [u64; 2], s: &mut Rooms, now: u64) {
             let q = place(room.at);
             let id = call(image + GET_INTERIOR_AT_COORDS, &[q[0], q[1]])[0] as u32;
             if id != 0 && id != pinned {
-                call(image + PIN_INTERIOR, &[u64::from(id)]);
+                if crate::shopentry::native_streaming() {
+                    call(image + REQUEST_COLLISION, &[q[0], q[1]]);
+                } else {
+                    call(image + PIN_INTERIOR, &[u64::from(id)]);
+                }
                 w.travel = Some((to, since, back, id));
             }
             let a = room.arrive;

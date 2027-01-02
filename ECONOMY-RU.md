@@ -1,4 +1,4 @@
-# Экономика PandaMart AutoPay RU v0.3.1
+# Экономика PandaMart AutoPay RU v0.3.2
 
 ## Легальные предприятия
 

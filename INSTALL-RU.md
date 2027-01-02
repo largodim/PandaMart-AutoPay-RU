@@ -1,16 +1,16 @@
-# Установка PandaMart AutoPay RU v0.3.1 by DK
+# Установка PandaMart AutoPay RU v0.3.2 by DK
 
 ## Установка с нуля
 
 1. Нужны Windows x64, VODKA или Tequila в режиме Native и [VISE](https://github.com/letilav0/VISE/releases). Перед установкой закройте игру и сохраните копию настроек и сохранений.
-2. Скачайте [PandaMart-AutoPay-RU-v0.3.1-by-DK.zip](https://github.com/largodim/PandaMart-AutoPay-RU/releases/download/v0.3.1/PandaMart-AutoPay-RU-v0.3.1-by-DK.zip). Распакуйте архив во временную папку.
+2. Скачайте [PandaMart-AutoPay-RU-v0.3.2-by-DK.zip](https://github.com/largodim/PandaMart-AutoPay-RU/releases/download/v0.3.2/PandaMart-AutoPay-RU-v0.3.2-by-DK.zip). Распакуйте архив во временную папку.
 3. Скопируйте папку `mods` из архива в корень загрузчика. В VODKA это каталог рядом с `vodka.exe`. В Tequila это каталог рядом с `tequila-launcher.exe`. Для Tequila используйте корневую папку `mods`, вторую копию DLL в `native/mods` класть не нужно.
 4. Проверьте наличие `mods/phonemod-v7.dll`, `mods/pandamart.ini` и `mods/catalog`. В `catalog/pandakea` должно быть 662 файла PNG. Если фотографии нет, карточка покажет коробку.
-5. Включите мод и VISE, запустите игру и откройте **PandaMart** в телефоне. Для Tequila выберите режим Native. В версии 0.3.1 плитка с пандой заменяет SideDeal. Каталог мебели называется PandaKea.
+5. Включите мод и VISE, запустите игру и откройте **PandaMart** в телефоне. Для Tequila выберите режим Native. Ищите иконку с пандой. Каталог мебели называется PandaKea.
 
 ## Обновление
 
-- **С v0.3 или полной v0.2** достаточно заменить `mods/phonemod-v7.dll`. Если у вас ранняя сборка без фотографий PandaKea, скопируйте также папку `mods/catalog`.
+- **С v0.3.1, v0.3 или полной v0.2** достаточно заменить `mods/phonemod-v7.dll`. Если у вас ранняя сборка без фотографий PandaKea, скопируйте также папку `mods/catalog`.
 - **С v0.1 или оригинального PandaMart v7** обновите DLL, каталог и `pandamart.ini`. Сохраните копию своих настроек и перенесите нужные значения в новый INI.
 - Не удаляйте всю папку `mods`. Резервную копию DLL храните вне неё. Оставьте только одну активную копию мода.
 

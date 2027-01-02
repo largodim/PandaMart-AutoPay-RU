@@ -533,6 +533,22 @@ fn patient_entry(pending: &mut Option<Patient>, session: (u64, [u64; 2]), door: 
     true
 }
 static OFF: AtomicBool = AtomicBool::new(false);
+// On Tequila Native 2.0 both pin and unpin can fault when the world is
+// streaming. Select this before installing the shop, never during a visit.
+static NATIVE_STREAMING: AtomicBool = AtomicBool::new(false);
+
+pub(crate) fn use_native_streaming() {
+    NATIVE_STREAMING.store(true, Ordering::Release);
+    tracing::info!("shop entry: Tequila Native streaming, no proximity pins, wait for a ready interior on entry");
+}
+
+pub(crate) fn native_streaming() -> bool {
+    NATIVE_STREAMING.load(Ordering::Acquire)
+}
+
+fn entry_timed_out(native: bool, key: u32, ready: bool, elapsed: u64) -> bool {
+    (native || needs_ready_room(key)) && !ready && elapsed >= READY_WAIT_MS
+}
 static BUSY: AtomicBool = AtomicBool::new(false);
 static NEXT_MS: AtomicU64 = AtomicU64::new(0);
 static STARTED: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
@@ -894,7 +910,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
                 // must lead to the street, never back onto the balcony.
                 crate::shopprompt::offer(Source::Door, Some((0.0, format!("Hold Y   Enter {}", w.name))));
                 if pressed {
-                    if s.pinned != Some((i, shell)) {
+                    if !native_streaming() && s.pinned != Some((i, shell)) {
                         if let Some((_, old)) = s.pinned.take().filter(|p| p.1 != 0) {
                             call(image + UNPIN_INTERIOR, &[old as u32 as u64]);
                         }
@@ -933,7 +949,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
                 // The interior of the owned way within 40 m is pinned; the
                 // one pinned before is let go when that changes (a move from
                 // one way to another, run 94).
-                if near != s.pinned.map(|p| p.0) {
+                if !native_streaming() && near != s.pinned.map(|p| p.0) {
                     if let Some((i, interior)) = s.pinned.take() {
                         if interior != 0 {
                             call(image + UNPIN_INTERIOR, &[interior as u32 as u64]);
@@ -958,7 +974,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
                         crate::shopprompt::offer(Source::Door, Some((distance, format!("Hold Y   Enter {}", WAYS[i].name))));
                         if pressed || medical {
                             let mut interior = s.pinned.filter(|p| p.0 == i).map_or(0, |p| p.1);
-                            if interior == 0 {
+                            if !native_streaming() && interior == 0 {
                                 let p = place(WAYS[i].inside());
                                 interior = call(image + GET_INTERIOR_AT_COORDS, &[p[0], p[1]])[0] as i32;
                                 if interior != 0 {
@@ -980,12 +996,17 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
             }
             Where::Entering { i, since, mut interior, from } => {
                 crate::shopprompt::offer(Source::Door, Some((0.0, format!("Entering {}.", WAYS[i].name))));
-                if WAYS[i].key == WATSON {
+                let native = native_streaming();
+                if native || WAYS[i].key == WATSON {
                     // The gate may stream before the house. An initial zero
                     // is not a pinned shell, so resolve it again while waiting.
                     let p = place(WAYS[i].inside());
                     call(image + REQUEST_COLLISION_AT_COORD, &[p[0], p[1]]);
-                    if interior == 0 {
+                    if native {
+                        // The streamed shell can change while the request is pending.
+                        interior = call(image + GET_INTERIOR_AT_COORDS, &[p[0], p[1]])[0] as i32;
+                        s.at = Where::Entering { i, since, interior, from };
+                    } else if interior == 0 {
                         interior = call(image + GET_INTERIOR_AT_COORDS, &[p[0], p[1]])[0] as i32;
                         if interior != 0 {
                             call(image + PIN_INTERIOR, &[interior as u32 as u64]);
@@ -996,7 +1017,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
                 }
                 let ready = interior != 0 && call(image + IS_INTERIOR_READY, &[interior as u32 as u64])[0] & 0xff != 0;
                 let furnished = crate::shoprooms::prepared(WAYS[i].key);
-                if needs_ready_room(WAYS[i].key) && !ready && now >= since + READY_WAIT_MS {
+                if entry_timed_out(native, WAYS[i].key, ready, now.saturating_sub(since)) {
                     crate::shoprooms::cancel_prepare(WAYS[i].key);
                     s.at = Where::Outside;
                     crate::shopprompt::offer(Source::Door, None);
@@ -1072,6 +1093,17 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
 #[cfg(test)]
 mod resume_tests {
     use super::*;
+
+    #[test]
+    fn native_timeout_never_moves_into_an_unloaded_penthouse_or_garage() {
+        for key in [PENTHOUSE, 0x03a8_c82a, WATSON] {
+            assert!(!entry_timed_out(true, key, false, READY_WAIT_MS - 1));
+            assert!(entry_timed_out(true, key, false, READY_WAIT_MS));
+            assert!(!entry_timed_out(true, key, true, READY_WAIT_MS));
+        }
+        assert!(!entry_timed_out(false, 0x03a8_c82a, false, READY_WAIT_MS));
+        assert!(entry_timed_out(false, WATSON, false, READY_WAIT_MS));
+    }
 
     #[test]
     fn medical_entry_is_one_shot_and_limited_to_the_same_patient_at_the_owned_door() {

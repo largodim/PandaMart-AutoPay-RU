@@ -157,6 +157,9 @@ fn run(dir: &Path) {
     // Tequila 1.0 may report the root executable and offer GameInput in Native.
     // Its loaded Story API identifies the save backend independently of input.
     let native = crate::tequila_input::native(file.as_deref(), larp_hle::modules::xgamesave::has_tequila_story_api());
+    if native {
+        crate::shopentry::use_native_streaming();
+    }
     match larp_hle::input::install(base) {
         Ok(()) => {
             if crate::shopphonepage::enable_test_dnd() {
